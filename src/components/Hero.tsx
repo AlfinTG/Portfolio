@@ -1,6 +1,8 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { profile } from '../data/portfolio';
+import { useEffect, useRef, useState } from 'react';
+import { profile, projects } from '../data/portfolio';
 import { useSmoothScroll } from '../hooks/smoothScroll';
+import { useReducedMotionPref } from '../hooks/useMedia';
+import { MoonGlyph, StarField, getMoonPhase } from './Sky';
 
 function ArrowUpRight() {
   return (
@@ -44,7 +46,7 @@ function useIndiaClock() {
 }
 
 /** Magnetic pull for a button. Small, soft, desktop pointer only. */
-function useMagnetic<T extends HTMLElement>(strength = 0.18) {
+function useMagnetic<T extends HTMLElement>(strength = 0.16) {
   const ref = useRef<T | null>(null);
   useEffect(() => {
     const el = ref.current;
@@ -71,82 +73,173 @@ function useMagnetic<T extends HTMLElement>(strength = 0.18) {
   return ref;
 }
 
-const editorLines: { n: number; jsx: ReactNode }[] = [
-  {
-    n: 1,
-    jsx: (
-      <>
-        <span className="tok-prompt">$</span> <span className="tok-cmd">whoami</span>
-      </>
-    ),
-  },
-  {
-    n: 2,
-    jsx: <span className="tok-ok">alfin tom george — b.tech cse, second year</span>,
-  },
-  { n: 3, jsx: <span className="tok-dim">&nbsp;</span> },
-  {
-    n: 4,
-    jsx: (
-      <>
-        <span className="tok-key">const</span> <span className="tok-val">focus</span> ={' '}
-        <span className="tok-str">[research, writing, documentation]</span>
-      </>
-    ),
-  },
-  {
-    n: 5,
-    jsx: (
-      <>
-        <span className="tok-key">const</span> <span className="tok-val">builds</span> ={' '}
-        <span className="tok-str">[civic, accessibility, ai workflows]</span>
-      </>
-    ),
-  },
-  { n: 6, jsx: <span className="tok-dim">&nbsp;</span> },
-  {
-    n: 7,
-    jsx: (
-      <>
-        <span className="tok-prompt">$</span> <span className="tok-cmd">cat status.txt</span>
-      </>
-    ),
-  },
-  {
-    n: 8,
-    jsx: <span className="tok-ember" style={{ color: 'var(--ember)' }}>open to part-time work alongside studies</span>,
-  },
-  {
-    n: 9,
-    jsx: (
-      <>
-        <span className="tok-prompt">$</span> <span className="tok-cmd">cat currently.txt</span>
-      </>
-    ),
-  },
-  {
-    n: 10,
-    jsx: (
-      <>
-        <span className="tok-val">GATE 2028 prep</span> <span className="tok-dim">·</span>{' '}
-        <span className="tok-val">CS50</span> <span className="tok-dim">·</span>{' '}
-        <span className="tok-val">building projects</span>
-        <span className="caret" aria-hidden="true" />
-      </>
-    ),
-  },
+/** Star chart positions for the seven selected projects, in a 460 × 520 view box. */
+type ChartPoint = { x: number; y: number; lx: number; ly: number; anchor: 'start' | 'middle' | 'end' };
+const chartLayout: Record<string, ChartPoint> = {
+  'hotspot-311': { x: 96, y: 148, lx: 114, ly: 166, anchor: 'start' },
+  nivara: { x: 224, y: 92, lx: 224, ly: 70, anchor: 'middle' },
+  codesentinel: { x: 350, y: 150, lx: 336, ly: 184, anchor: 'end' },
+  signaliq: { x: 360, y: 252, lx: 368, ly: 292, anchor: 'start' },
+  dayvoice: { x: 282, y: 352, lx: 282, ly: 392, anchor: 'middle' },
+  savra: { x: 140, y: 316, lx: 140, ly: 356, anchor: 'middle' },
+  'nexus-data-ai': { x: 86, y: 452, lx: 86, ly: 492, anchor: 'middle' },
+};
+const chartLines: [string, string][] = [
+  ['hotspot-311', 'nivara'],
+  ['nivara', 'codesentinel'],
+  ['codesentinel', 'signaliq'],
+  ['signaliq', 'dayvoice'],
+  ['dayvoice', 'savra'],
+  ['savra', 'hotspot-311'],
+  ['dayvoice', 'nexus-data-ai'],
 ];
+const chartDust: [number, number, number][] = [
+  [38, 64, 0.9],
+  [150, 44, 0.8],
+  [306, 52, 1],
+  [420, 96, 0.8],
+  [428, 200, 0.9],
+  [300, 190, 0.7],
+  [196, 252, 0.9],
+  [60, 268, 0.8],
+  [402, 400, 0.9],
+  [200, 436, 0.8],
+  [318, 468, 0.9],
+  [32, 380, 0.8],
+  [240, 150, 0.6],
+];
+
+function StarChart() {
+  return (
+    <svg
+      className="sky-chart"
+      viewBox="0 0 460 520"
+      role="img"
+      aria-label="A star chart that connects Alfin's seven main projects: Hotspot 311, NIVARA, CodeSentinel, SignalIQ, DayVoice, SAVRA and Nexus Data AI."
+    >
+      {chartDust.map(([x, y, r], i) => (
+        <circle key={i} className="chart-dust" cx={x} cy={y} r={r} />
+      ))}
+
+      {/* a quiet moon in the corner */}
+      <g>
+        <circle cx="406" cy="44" r="12" fill="#f6eee1" opacity="0.92" />
+        <circle cx="411" cy="40" r="11" fill="#151b47" />
+      </g>
+
+      {/* an orbit around NIVARA */}
+      <ellipse className="chart-line orbit" cx="224" cy="92" rx="52" ry="25" transform="rotate(-18 224 92)" />
+      <ellipse className="chart-line orbit" cx="140" cy="316" rx="44" ry="44" opacity="0.7" />
+
+      {chartLines.map(([a, b]) => {
+        const p = chartLayout[a];
+        const q = chartLayout[b];
+        return <line key={`${a}-${b}`} className="chart-line" x1={p.x} y1={p.y} x2={q.x} y2={q.y} />;
+      })}
+
+      {projects.map((p, i) => {
+        const pt = chartLayout[p.id];
+        if (!pt) return null;
+        const core = i === 1 || i === 4;
+        return (
+          <g key={p.id}>
+            <circle className="chart-glow" cx={pt.x} cy={pt.y} r={core ? 13 : 10} />
+            <circle className={core ? 'chart-star core' : i % 2 ? 'chart-star' : 'chart-star alt'} cx={pt.x} cy={pt.y} r={core ? 4 : 3.2} />
+            <text className="chart-no" x={pt.lx} y={pt.ly - 19} textAnchor={pt.anchor}>
+              {String(i + 1).padStart(2, '0')}
+            </text>
+            <text className="chart-label" x={pt.lx} y={pt.ly} textAnchor={pt.anchor}>
+              {p.title}
+            </text>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+function OrbitSystem() {
+  return (
+    <div className="hero-orbit" aria-hidden="true">
+      <svg viewBox="0 0 600 600" focusable="false">
+        <defs>
+          <radialGradient id="hero-planet" cx="0.34" cy="0.3" r="0.8">
+            <stop offset="0" stopColor="#ffd6a6" />
+            <stop offset="0.6" stopColor="#f5a86f" />
+            <stop offset="1" stopColor="#d9784f" />
+          </radialGradient>
+          <radialGradient id="hero-glow" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stopColor="#f5a86f" stopOpacity="0.28" />
+            <stop offset="1" stopColor="#f5a86f" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+
+        <circle cx="300" cy="300" r="290" className="orbit-ring" />
+        <circle cx="300" cy="300" r="210" className="orbit-ring dashed" />
+        <circle cx="300" cy="300" r="130" className="orbit-ring" />
+
+        {/* the ringed planet, resting off the edge of the chart */}
+        <circle cx="498" cy="118" r="92" fill="url(#hero-glow)" />
+        <circle cx="498" cy="118" r="34" fill="url(#hero-planet)" />
+        <ellipse cx="498" cy="118" rx="62" ry="15" fill="none" stroke="#ffe0be" strokeOpacity="0.7" strokeWidth="1.4" transform="rotate(-24 498 118)" />
+        <ellipse cx="498" cy="118" rx="74" ry="19" fill="none" stroke="#ffe0be" strokeOpacity="0.25" strokeWidth="1" transform="rotate(-24 498 118)" />
+
+        <g className="orbit-spin">
+          <circle cx="300" cy="90" r="6" fill="#a6adff" />
+          <circle cx="300" cy="90" r="14" fill="#a6adff" opacity="0.16" />
+        </g>
+        <g className="orbit-spin reverse">
+          <circle cx="300" cy="510" r="4.5" fill="#f6d78b" />
+          <circle cx="300" cy="510" r="11" fill="#f6d78b" opacity="0.16" />
+        </g>
+      </svg>
+    </div>
+  );
+}
 
 export default function Hero() {
   const time = useIndiaClock();
   const { scrollTo } = useSmoothScroll();
+  const reduced = useReducedMotionPref();
+  const heroRef = useRef<HTMLElement | null>(null);
   const primaryRef = useMagnetic<HTMLAnchorElement>();
   const secondaryRef = useMagnetic<HTMLAnchorElement>();
+  const moon = getMoonPhase(new Date());
+
+  // Subtle scroll parallax: one rAF-throttled listener writing two CSS variables.
+  // Transform only. Off for reduced motion. The layers read --sy / --sy-soft in CSS.
+  useEffect(() => {
+    const el = heroRef.current;
+    if (!el || reduced) return;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const y = Math.min(window.scrollY, window.innerHeight * 1.15);
+      el.style.setProperty('--sy', `${(y * 0.22).toFixed(1)}px`);
+      el.style.setProperty('--sy-soft', `${(y * 0.1).toFixed(1)}px`);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, [reduced]);
 
   return (
-    <section id="about" className="hero" aria-label="About">
-      <div className="blueprint" aria-hidden="true" />
-      <div className="hero-glow" aria-hidden="true" />
+    <section id="about" className="hero" aria-label="About" ref={heroRef}>
+      <div className="hero-sky" aria-hidden="true">
+        <div className="hero-stars">
+          <StarField seed={11} count={120} />
+        </div>
+        <div className="nebula nebula-a" />
+        <div className="nebula nebula-b" />
+        <div className="nebula nebula-c" />
+        <OrbitSystem />
+      </div>
 
       <div className="wrap hero-inner">
         <div>
@@ -155,20 +248,21 @@ export default function Hero() {
           </p>
 
           <h1 data-reveal style={{ ['--d' as string]: '70ms' }}>
-            I turn complex ideas into clear writing, careful research, and <span className="ember">working software.</span>
+            I turn complex ideas into clear writing, careful research, and <em>working software.</em>
           </h1>
 
-          <p className="hero-serif" data-reveal style={{ ['--d' as string]: '140ms' }}>
+          <p className="hero-serif" data-reveal style={{ ['--d' as string]: '130ms' }}>
             still learning, still building.
           </p>
 
-          <p className="hero-intro" data-reveal style={{ ['--d' as string]: '200ms' }}>
-            I&rsquo;m <strong>Alfin</strong>, a second-year Computer Science student in Indore. I build and document projects across civic
-            technology, accessibility, productivity, and AI-enabled workflows. I like turning dense ideas into reports, presentations,
-            and step-by-step explanations that people can actually use.
+          <p className="hero-intro" data-reveal style={{ ['--d' as string]: '190ms' }}>
+            I&rsquo;m <strong>Alfin</strong>, a second-year Computer Science student in Indore. Most of my work starts after class,
+            at a hostel desk late at night — small civic tools, accessibility prototypes, data apps — and I write each one up so
+            the work is easy to follow. I care about clear explanations, honest evidence, and software that actually helps
+            someone.
           </p>
 
-          <div className="hero-actions" data-reveal style={{ ['--d' as string]: '260ms' }}>
+          <div className="hero-actions" data-reveal style={{ ['--d' as string]: '250ms' }}>
             <a ref={primaryRef} className="btn btn-primary" href={`mailto:${profile.email}`}>
               Email me <ArrowUpRight />
             </a>
@@ -177,58 +271,54 @@ export default function Hero() {
             </a>
           </div>
 
-          <div className="currently" data-reveal style={{ ['--d' as string]: '330ms' }}>
-            <div className="currently-list">
-              <span className="currently-label">CURRENTLY</span>
-              {profile.currently.map((item) => (
-                <span key={item}>{item}</span>
+          <div className="starlog" data-reveal style={{ ['--d' as string]: '320ms' }}>
+            <div className="starlog-list">
+              <span className="starlog-label">Lately</span>
+              {profile.currently.map((item, i) => (
+                <span className="item" key={item}>
+                  {i > 0 ? ' ' : ''}
+                  {item}
+                </span>
               ))}
             </div>
-            <span className="clock">
-              <span className="live-dot" aria-hidden="true" />
-              Indore, India · {time} IST
-            </span>
+            <div className="starlog-meta">
+              <span className="clock">
+                <span className="live-dot" aria-hidden="true" />
+                Indore · {time} IST
+              </span>
+              <span className="moon-meta">
+                <MoonGlyph phase={moon.phase} />
+                {moon.name}
+              </span>
+            </div>
           </div>
         </div>
 
-        <div
-          className="editor"
-          data-reveal
-          style={{ ['--d' as string]: '180ms' }}
-          role="img"
-          aria-label="A terminal showing Alfin's profile: B.Tech CSE second year, focus on research, writing and documentation, open to part-time work alongside studies."
-        >
-          <div className="editor-bar" aria-hidden="true">
-            <span className="editor-dots">
-              <i />
-              <i />
-              <i />
+        <figure className="sky-card" data-reveal style={{ ['--d' as string]: '220ms' }}>
+          <div className="sky-card-top">
+            <span>
+              <b>Plate 01</b> · Star atlas
             </span>
-            <span className="editor-tab">alfin.sh</span>
-            <span style={{ marginLeft: 'auto' }}>bash</span>
+            <span>Indore · 22.7° N 75.9° E</span>
           </div>
-          <div className="editor-body" aria-hidden="true">
-            {editorLines.map((line) => (
-              <div className="editor-line" key={line.n}>
-                <span className="editor-ln">{line.n}</span>
-                <span>{line.jsx}</span>
-              </div>
-            ))}
-          </div>
-        </div>
+          <StarChart />
+          <figcaption className="sky-card-foot">
+            <span>Seven stars, seven projects — all on GitHub.</span>
+            <span>Fig. 1</span>
+          </figcaption>
+        </figure>
       </div>
 
-      <div className="wrap" style={{ marginTop: 48 }}>
+      <div className="wrap">
         <a
           href="#work"
-          className="to-top"
-          style={{ display: 'inline-flex' }}
+          className="hero-cue"
           onClick={(e) => {
             e.preventDefault();
             scrollTo('#work', { offset: -76 });
           }}
         >
-          Selected work <ArrowDown />
+          See the work <ArrowDown />
         </a>
       </div>
     </section>
