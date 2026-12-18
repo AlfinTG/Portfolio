@@ -1,529 +1,336 @@
 /**
- * Central portfolio data for Alfin Tom George.
- * Source of truth: verified resume (Alfin_Resume.docx) and project repositories.
- * All details reflect authentic student experience, hackathon leadership, and practical prototypes.
+ * Portfolio data for Alfin Tom George.
+ * Source: resume dated 18 Dec 2026. No invented facts, metrics or links.
  */
 
-export type Palette = { from: string; via: string; to: string; accent: string };
-
 export const profile = {
-  fullName: 'Alfin Tom George',
-  displayName: 'Alfin Tom George',
-  firstName: 'Alfin',
-  eyebrow: 'Computer Science Student · Indore, India',
-  role: 'AI Engineering & Python Developer',
-  tagline: ['AI Engineering', 'Python Backend', 'Practical Software'],
-  headline: "Hey, I'm Alfin.",
-  supportingHeadline: 'I like turning ideas into things that work.',
-  intro:
-    'I’m a Computer Science undergraduate interested in Python development and AI-powered software. I enjoy building practical projects, exploring new ideas, and learning through hands-on development and collaborative work.',
-  location: 'Indore, Madhya Pradesh, India',
+  name: 'Alfin Tom George',
+  shortName: 'Alfin',
+  role: 'B.Tech CSE Undergraduate',
+  location: 'Indore, India',
   email: 'alfintomgeorge10747@gmail.com',
-  phone: '+91-8085936133',
+  phone: '8085936133',
+  phoneHref: 'tel:+918085936133',
   links: {
-    linkedin: 'https://www.linkedin.com/in/alfin-tom-george',
     github: 'https://github.com/AlfinTG',
+    linkedin: 'https://www.linkedin.com/in/alfin-tom-george',
+    portfolio: 'https://github.com/AlfinTG/Portfolio',
   },
-  avatar: `${import.meta.env.BASE_URL}assets/profile/alfin.webp`,
-  avatarFallback: `${import.meta.env.BASE_URL}assets/profile/alfin.png`,
-  avatarThumb: `${import.meta.env.BASE_URL}assets/profile/alfin-thumb.webp`,
-  resumeFile: `${import.meta.env.BASE_URL}assets/Alfin_Resume.docx`,
-  resumeFileName: 'Alfin_Resume.docx',
-  interests: ['AI Engineering', 'Retrieval-Augmented Generation (RAG)', 'Backend Systems', 'Edge Machine Learning'],
+  currently: ['GATE 2028 prep', 'CS50', 'building projects'],
 };
 
-export const education = [
-  {
-    school: 'Acropolis Institute of Technology and Research (AITR)',
-    place: 'Indore, Madhya Pradesh',
-    degree: 'Bachelor of Technology — Computer Science',
-    period: '2025 – Expected 2029',
-    status: 'In Progress',
-    focus: 'Core Computer Science, AI Systems, Algorithms & Object-Oriented Design',
-  },
+export const navItems = [
+  { id: 'about', label: 'About' },
+  { id: 'work', label: 'Work' },
+  { id: 'research', label: 'Research' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'contact', label: 'Contact' },
 ];
 
-export type Metric = { value: string; label: string };
+export type CategoryId = 'all' | 'civic' | 'devtools' | 'data' | 'mobile';
 
-export type ProjectCategory = 'all' | 'ai' | 'civic' | 'systems';
+export const categories: { id: CategoryId; label: string }[] = [
+  { id: 'all', label: 'All' },
+  { id: 'civic', label: 'Civic & GovTech' },
+  { id: 'devtools', label: 'Developer tools' },
+  { id: 'data', label: 'Data & AI' },
+  { id: 'mobile', label: 'Mobile & Access' },
+];
+
+export type Motif = 'map' | 'nodes' | 'diff' | 'bars' | 'wave' | 'pulse' | 'docs';
 
 export type Project = {
   id: string;
   title: string;
   subtitle: string;
-  year: string;
-  genre: string;
-  category: ProjectCategory;
-  role: string;
-  status: string;
-  logline: string;
-  stack: string[];
-  problem: string;
-  solution: string;
-  contribution: string[];
-  features: string[];
-  metrics: Metric[];
-  github?: string;
-  image?: string;
-  resultsImage?: string;
-  palette: Palette;
-  motif: 'rag-graph' | 'geo-radar' | 'tree-flow' | 'realtime-pulse' | 'sound-wave' | 'arcade-vector';
+  category: Exclude<CategoryId, 'all'>;
+  tags: string[];
+  summary: string;
+  detail: string;
+  points: string[];
+  repo: string;
+  demo?: string;
+  motif: Motif;
+  command: string;
+  output: string[];
 };
 
 export const projects: Project[] = [
   {
-    id: 'nexus-data-ai',
-    title: 'Nexus-Data AI',
-    subtitle: 'EPC Project Intelligence Platform',
-    year: '2026',
-    genre: 'RAG Architecture • Multi-Agent Systems • FastAPI',
-    category: 'ai',
-    role: 'Team Lead (4-person team | 25-day hackathon)',
-    status: 'Working Prototype (Deployment in progress)',
-    logline:
-      'An AI-powered document intelligence and question-answering platform built for complex construction-project workflows and regulatory documentation.',
-    stack: ['Python', 'FastAPI', 'Next.js', 'LangGraph', 'ChromaDB', 'GPT-4o-mini', 'Sentence-Transformers'],
-    problem:
-      'Engineering and construction teams deal with thousands of pages of engineering specifications, compliance standards, and schedule dependencies, making manual search error-prone and slow.',
-    solution:
-      'Architected a three-module AI intelligence platform combining a RAG document knowledge agent, a specification compliance validator, and a LangGraph-powered schedule risk assessment agent.',
-    contribution: [
-      'Served as Team Lead for a 4-person engineering team during a 25-day hackathon, coordinating sprint deliverables and module boundaries.',
-      'Designed the FastAPI backend architecture and integrated ChromaDB with sentence-transformer embeddings for semantic chunk retrieval.',
-      'Implemented page-level PDF metadata extraction and structured risk-analysis endpoints.',
-      'Conducted a backend optimization pass to streamline embedding lookups and response latency.',
-    ],
-    features: [
-      'Document Q&A with page-level reference metadata',
-      'RAG knowledge agent powered by ChromaDB & sentence-transformers',
-      'Specification compliance verification module',
-      'Schedule risk assessment workflows modeled in LangGraph',
-      'FastAPI REST endpoints integrated with a Next.js client',
-    ],
-    metrics: [
-      { value: '4', label: 'Team members led' },
-      { value: '25-Day', label: 'Hackathon sprint' },
-      { value: '3', label: 'Specialized AI agents' },
-      { value: 'RAG', label: 'ChromaDB vector search' },
-    ],
-    github: 'https://github.com/AlfinTG',
-    image: `${import.meta.env.BASE_URL}assets/projects/nexus-data-ai.png`,
-    palette: { from: '#EEF2FF', via: '#E0E7FF', to: '#C7D2FE', accent: '#4263CC' },
-    motif: 'rag-graph',
-  },
-  {
-    id: 'civiclens',
-    title: 'CivicLens',
-    subtitle: 'AI Public Infrastructure Monitor',
-    year: '2026',
-    genre: 'Computer Vision • Civic Tech • Full-Stack',
+    id: 'hotspot-311',
+    title: 'Hotspot 311',
+    subtitle: 'Civic Service and Complaint Resolution Platform',
     category: 'civic',
-    role: 'Backend Engineering & AI Integration (2-person team)',
-    status: 'Working Prototype (Hacktoberfest ’26)',
-    logline:
-      'An AI-assisted civic issue reporting and prioritization prototype that uses Gemini Vision to classify infrastructure damage from citizen photo submissions.',
-    stack: ['Python', 'FastAPI', 'SQLAlchemy', 'SQLite', 'Google Gemini Vision', 'React', 'Vite', 'Leaflet'],
-    problem:
-      'Municipal authorities receive fragmented, non-standardized reports for civic issues (potholes, broken streetlights, water leaks) with duplicate submissions and no automated severity ranking.',
-    solution:
-      'Created an end-to-end reporting system where citizens submit photos with GPS coordinates. Gemini Vision classifies the issue, estimates severity, identifies the responsible department, and flags duplicates within 50 metres.',
-    contribution: [
-      'Engineered the FastAPI backend and SQLAlchemy database schemas for issue lifecycles and geographic coordinates.',
-      'Integrated Google Gemini Vision API with structured JSON output validation and resilient fallback handling.',
-      'Built a 50-metre radius duplicate detection algorithm to prevent redundant reports from cluttering city queues.',
-      'Developed priority scoring that dynamically ranks issues based on AI severity, report age, and duplicate report count.',
-      'Connected the administrative React/Vite dashboard with interactive Leaflet map markers and real-time status management.',
+    tags: ['Civic tech', 'AI-assisted triage', 'Team project'],
+    summary:
+      'A civic-service workflow for photo- and location-based complaint reporting, AI-assisted issue triage, and evidence-backed closure.',
+    detail:
+      'Team Synapse AI · Problem Statement PS-06 · Collaborative project. Worked as part of a team developing a civic-service workflow for photo- and location-based complaint reporting, AI-assisted issue triage, case ownership, officer resolution, and evidence-backed closure. The project emphasises clear communication between citizens and municipal teams.',
+    points: [
+      'Photo- and location-based complaint reporting',
+      'AI-assisted issue triage',
+      'Case ownership and officer resolution',
+      'Evidence-backed closure',
+      'Clear communication between citizens and municipal teams',
     ],
-    features: [
-      'Citizen photo upload with automatic GPS extraction',
-      'Gemini Vision automated classification and severity estimation',
-      'Responsible municipal department recommendation',
-      '50-metre radius geographic duplicate detection',
-      'Priority scoring based on severity, age, and duplicate volume',
-      'Administrative map-based visualization with status update workflows',
-    ],
-    metrics: [
-      { value: '50m', label: 'Duplicate radius filter' },
-      { value: 'Vision', label: 'Gemini multi-modal AI' },
-      { value: 'FastAPI', label: 'Async Python backend' },
-      { value: 'Leaflet', label: 'Geo-tagged map UI' },
-    ],
-    github: 'https://github.com/AlfinTG',
-    image: `${import.meta.env.BASE_URL}assets/projects/civiclens-preview.png`,
-    palette: { from: '#ECFDF5', via: '#D1FAE5', to: '#A7F3D0', accent: '#059669' },
-    motif: 'geo-radar',
+    repo: 'https://github.com/AlfinTG/Hotspot-311',
+    motif: 'map',
+    command: '$ hotspot311 report --photo --location',
+    output: ['issue triaged → case owner assigned', 'officer resolves → closure backed by evidence'],
   },
   {
-    id: 'careerx',
-    title: 'CareerX',
-    subtitle: 'AI Student Career-Path Simulator',
-    year: '2026',
-    genre: 'Structured AI • Next.js • Product Design',
-    category: 'ai',
-    role: 'Creator & Full-Stack Prototyping',
-    status: 'Working Prototype',
-    logline:
-      'An AI-powered career roadmap simulator that translates a student’s academic year, current skillset, and interests into three realistic trajectory paths.',
-    stack: ['Next.js', 'TypeScript', 'Anthropic Claude API', 'Zod Validation', 'Tailwind CSS'],
-    problem:
-      'Undergraduate students frequently struggle to identify actionable milestones and bridge the gap between academic coursework and industry skill requirements.',
-    solution:
-      'Developed a responsive simulator that generates 3 customized career pathways with milestone timelines, identified skill gaps, and curated project concepts, guarded by strict schema validation.',
-    contribution: [
-      'Authored the complete product and technical specification for the simulator.',
-      'Integrated the Anthropic Claude API using strict Zod schema validation to guarantee structured JSON output.',
-      'Implemented exponential backoff retry logic and safe local fallback payloads to ensure zero UI crashes on API rate limits.',
-      'Designed an engaging multi-step career exploration interface with step-by-step roadmap comparisons.',
-    ],
-    features: [
-      '3 parallel career pathway recommendations from student profile',
-      'Skill gap analysis highlighting missing fundamentals and modern tools',
-      'Actionable milestone timelines and portfolio project suggestions',
-      'Robust Zod schema validation and normalized responses',
-      'Local fallback data pipeline handling edge-case API outages',
-    ],
-    metrics: [
-      { value: '3', label: 'Custom career paths' },
-      { value: 'Zod', label: 'Schema validation' },
-      { value: 'Claude', label: 'Anthropic LLM API' },
-      { value: 'Zero', label: 'UI crash fallback' },
-    ],
-    github: 'https://github.com/AlfinTG',
-    image: `${import.meta.env.BASE_URL}assets/projects/careerx-landing.png`,
-    resultsImage: `${import.meta.env.BASE_URL}assets/projects/careerx-results.png`,
-    palette: { from: '#EFF6FF', via: '#DBEAFE', to: '#BFDBFE', accent: '#2563EB' },
-    motif: 'tree-flow',
-  },
-  {
-    id: 'cricket-ai',
-    title: 'IPL Fan Experience App',
-    subtitle: 'GDG Indore Vibe-Coding Project',
-    year: '2026',
-    genre: 'Generative AI • Real-time DB • Full-Stack',
+    id: 'nivara',
+    title: 'NIVARA',
+    subtitle: 'Public Grievance Root-Cause Intelligence',
     category: 'civic',
-    role: 'Developer (GDG Indore Vibe-Coding Competition)',
-    status: 'Deployed on Vercel',
-    logline:
-      'An interactive fan engagement app featuring AI-generated match memes, multi-style match commentary, and real-time live audience sentiment polling.',
-    stack: ['React', 'Vite', 'Google Gemini 1.5 Flash', 'Firebase Realtime DB', 'Cursor', 'Vercel'],
-    problem:
-      'Traditional cricket broadcast feeds offer static commentary with little real-time interactive engagement or fan-driven humor during matches.',
-    solution:
-      'Created a vibe-coded fan application that generates humorous commentary in selected styles (enthusiastic, satirical, technical) and pairs live match situations with AI memes and sentiment leaderboards.',
-    contribution: [
-      'Built and shipped the complete application during the GDG Indore vibe-coding competition using AI-assisted workflows in Cursor.',
-      'Integrated Google Gemini 1.5 Flash for dynamic meme prompt generation and stylistic match commentary.',
-      'Configured Firebase Realtime Database to track fan sentiment meters and live match leaderboards.',
-      'Deployed the production frontend on Vercel with responsive touch-friendly mobile layouts.',
+    tags: ['GovTech', 'NLP', 'Analytics'],
+    summary:
+      'A grievance analytics prototype that groups recurring complaints and surfaces likely service-delivery root causes.',
+    detail:
+      'GovTech / NLP / analytics. Developed a grievance analytics prototype that groups recurring complaints, surfaces likely service-delivery root causes, identifies repeat patterns, and supports alerts and preventive interventions. Demo and evaluation data are treated as prototype evidence, not as verified government-service outcomes.',
+    points: [
+      'Groups recurring complaints',
+      'Surfaces likely service-delivery root causes',
+      'Identifies repeat patterns',
+      'Supports alerts and preventive interventions',
+      'Prototype evidence, not verified government-service outcomes',
     ],
-    features: [
-      'Style-conditioned commentary generated via Gemini 1.5 Flash',
-      'AI meme generator reacting to live match scenarios',
-      'Firebase Realtime Database live sentiment pulse',
-      'Interactive fan leaderboard and voting mechanics',
-      'Optimized lightweight bundle deployed on Vercel',
+    repo: 'https://github.com/AlfinTG/NIVARA',
+    demo: 'https://nivara-sigma-two.vercel.app',
+    motif: 'nodes',
+    command: '$ nivara analyze complaints.csv',
+    output: ['recurring complaints grouped', 'likely root causes surfaced → alerts prepared'],
+  },
+  {
+    id: 'codesentinel',
+    title: 'CodeSentinel',
+    subtitle: 'Evidence-Led Regression Diagnosis',
+    category: 'devtools',
+    tags: ['Developer tools', 'GitHub automation', 'Testing'],
+    summary:
+      'A workflow that connects GitHub changes with controlled test execution, traceable failure evidence, and AI-assisted diagnosis.',
+    detail:
+      'Developer tools / GitHub automation. Built a workflow connecting GitHub changes with controlled test execution, traceable failure evidence, and AI-assisted diagnosis. The design keeps observed test results separate from model-generated explanations.',
+    points: [
+      'Connects GitHub changes with controlled test execution',
+      'Keeps failure evidence traceable',
+      'Adds AI-assisted diagnosis',
+      'Keeps observed test results separate from model-generated explanations',
     ],
-    metrics: [
-      { value: 'Vercel', label: 'Production deploy' },
-      { value: 'Gemini', label: '1.5 Flash LLM' },
-      { value: 'Realtime', label: 'Firebase DB sync' },
-      { value: 'GDG', label: 'Competition build' },
+    repo: 'https://github.com/AlfinTG/CodeSentinel',
+    motif: 'diff',
+    command: '$ codesentinel check --change HEAD',
+    output: ['controlled tests executed', 'failure evidence traced · diagnosis attached'],
+  },
+  {
+    id: 'signaliq',
+    title: 'SignalIQ',
+    subtitle: 'Customer Feedback Intelligence Platform',
+    category: 'data',
+    tags: ['Customer analytics', 'Sentiment', 'Web app'],
+    summary:
+      'A feedback-analysis app for importing comments, exploring sentiment and themes, and tracking recommended actions.',
+    detail:
+      'Customer analytics. Developed a feedback-analysis application for importing comments, exploring sentiment and themes, grouping issues, prioritising customer problems, and tracking recommended actions. The documented local quality run included 21 passing backend tests and 24 passing frontend tests.',
+    points: [
+      'Imports customer comments',
+      'Explores sentiment and themes',
+      'Groups issues and prioritises customer problems',
+      'Tracks recommended actions',
+      'Documented local quality run: 21 passing backend tests and 24 passing frontend tests',
     ],
-    github: 'https://github.com/AlfinTG',
-    image: '/assets/projects/cricket-preview.png',
-    palette: { from: '#FFFBEB', via: '#FEF3C7', to: '#FDE68A', accent: '#D97706' },
-    motif: 'realtime-pulse',
+    repo: 'https://github.com/AlfinTG/SignalIQ',
+    demo: 'https://signal-iq-hazel.vercel.app',
+    motif: 'bars',
+    command: '$ signaliq review feedback/',
+    output: ['sentiment + themes mapped', 'issues grouped → actions tracked'],
+  },
+  {
+    id: 'dayvoice',
+    title: 'DayVoice',
+    subtitle: 'Voice-First Android Diary',
+    category: 'mobile',
+    tags: ['Android', 'Kotlin', 'Privacy-focused'],
+    summary:
+      'A voice-first journaling app that turns spoken reflections into editable diary entries and keeps the original transcription.',
+    detail:
+      'Android / Kotlin / privacy-focused writing experience. Designed and built a voice-first journaling app concept that turns spoken reflections into editable diary entries, supports optional writing assistance, and retains the original transcription. The project includes local data protection and export-oriented features.',
+    points: [
+      'Turns spoken reflections into editable diary entries',
+      'Optional writing assistance',
+      'Retains the original transcription',
+      'Local data protection',
+      'Export-oriented features',
+    ],
+    repo: 'https://github.com/AlfinTG/DayVoice',
+    motif: 'wave',
+    command: '$ dayvoice record',
+    output: ['speech → editable diary entry', 'original transcription kept · data stays local'],
   },
   {
     id: 'savra',
     title: 'SAVRA',
-    subtitle: 'Sound Alert & Vibration Recognition Assistant',
-    year: '2026',
-    genre: 'Edge AI • TensorFlow.js • Accessibility PWA',
-    category: 'ai',
-    role: 'Hackathon Submission / Open-Source Project',
-    status: 'Open-Source Prototype',
-    logline:
-      'A browser-based sound-recognition progressive web app designed for deaf and hard-of-hearing individuals, running real-time on-device audio classification.',
-    stack: ['TensorFlow.js', 'YAMNet', 'Web Audio API', 'PWA', 'Service Workers', 'Vibration API'],
-    problem:
-      'Deaf and hard-of-hearing people often miss critical environmental sound cues such as fire alarms, sirens, microwave pings, and door knocks when away from specialized hardware.',
-    solution:
-      'Engineered an on-device accessibility PWA that captures environmental microphone audio in real time, classifies acoustic events using YAMNet/TensorFlow.js, and triggers high-contrast visual and haptic alerts.',
-    contribution: [
-      'Designed the system architecture prioritizing local, on-device audio inference with zero server data transmission for privacy.',
-      'Implemented Web Audio API streams and connected the TensorFlow.js YAMNet pre-trained classifier.',
-      'Built a high-visibility command center interface with urgent color states and device vibration triggers.',
-      'Packaged the application as an offline-capable Progressive Web App with service worker caching.',
-    ],
-    features: [
-      '100% on-device audio classification preserving user privacy',
-      'TensorFlow.js & YAMNet transfer learning for acoustic events',
-      'Multi-level visual alert states (Normal, High, Critical)',
-      'Haptic feedback integration via the Vibration API',
-      'Progressive Web App installation for desktop and mobile devices',
-    ],
-    metrics: [
-      { value: '100%', label: 'On-device / private' },
-      { value: 'YAMNet', label: 'Acoustic model' },
-      { value: 'Haptic', label: 'Vibration alerts' },
-      { value: 'PWA', label: 'Offline capable' },
-    ],
-    github: 'https://github.com/AlfinTG',
-    image: `${import.meta.env.BASE_URL}assets/projects/savra-preview.png`,
-    palette: { from: '#FEF2F2', via: '#FEE2E2', to: '#FECACA', accent: '#DC2626' },
-    motif: 'sound-wave',
-  },
-  {
-    id: 'space-war',
-    title: 'Space War',
-    subtitle: 'Classic 2D Arcade Space Shooter',
-    year: '2024',
-    genre: 'Game Physics • Python • Pygame Engine',
-    category: 'systems',
-    role: 'Personal Project (Built in Class XII)',
-    status: 'Completed Project',
-    logline:
-      'A 2D arcade shooter built from scratch in Python and Pygame, featuring a custom 60fps game loop, collision physics, health states, and score mechanics.',
-    stack: ['Python', 'Pygame', 'Vector Mathematics', 'Sprite Animation'],
-    problem:
-      'Building foundational programming skills requires understanding state management, real-time event loops, frame timing, and mathematical coordinate transformations.',
-    solution:
-      'Created a complete arcade shooter implementing keyboard input handling, enemy attack formations, bullet collision detection, a lives/health tracking system, and game-over states.',
-    contribution: [
-      'Implemented an optimized 60fps Pygame event loop with delta-time motion calculations.',
-      'Coded bounding-box collision detection between player lasers, incoming hazards, and enemy ships.',
-      'Created sprite animation sequences and sound effect triggers for hits and explosions.',
-      'Structured clean modular Python classes for Player, Enemy, Laser, and GameEngine entities.',
-    ],
-    features: [
-      'Smooth 2D spaceship movement with border clamping',
-      'Enemy wave spawning algorithms with increasing difficulty',
-      'Bounding-box collision detection and particle explosion effects',
-      'Health bar, lives counter, and persistent high score tracking',
-      'Clean object-oriented architecture in vanilla Python',
-    ],
-    metrics: [
-      { value: '60 FPS', label: 'Target frame rate' },
-      { value: 'Python', label: 'Pygame engine' },
-      { value: 'OOP', label: 'Entity architecture' },
-      { value: 'Class XII', label: 'Foundational build' },
-    ],
-    github: 'https://github.com/AlfinTG',
-    image: `${import.meta.env.BASE_URL}assets/projects/spacewar-preview.png`,
-    palette: { from: '#F5F3FF', via: '#EDE9FE', to: '#DDD6FE', accent: '#7C3AED' },
-    motif: 'arcade-vector',
-  },
-];
-
-export type Skill = {
-  name: string;
-  mono: string;
-  context: string;
-};
-
-export type SkillCategory = {
-  id: string;
-  title: string;
-  subtitle: string;
-  description: string;
-  skills: Skill[];
-};
-
-export const skillCategories: SkillCategory[] = [
-  {
-    id: 'languages',
-    title: 'Programming Languages',
-    subtitle: 'Core Foundation',
-    description: 'The two programming languages I actively use and study for algorithms and systems.',
-    skills: [
-      { name: 'Python', mono: 'Py', context: 'FastAPI backends, RAG pipelines, Pygame game development, data workflows' },
-      { name: 'C++', mono: 'C++', context: 'Data structures, algorithm problem solving, object-oriented concepts' },
-    ],
-  },
-  {
-    id: 'ai-llm',
-    title: 'AI & LLM Development',
-    subtitle: 'Intelligent Systems',
-    description: 'Practical APIs, vector search databases, and structured prompt engineering pipelines.',
-    skills: [
-      { name: 'Gemini API', mono: 'Ge', context: 'Gemini Vision (CivicLens) & Gemini Flash (IPL Fan App, SkillPath AI)' },
-      { name: 'Anthropic / Claude API', mono: 'Cl', context: 'Structured prompt workflows and career simulation in CareerX' },
-      { name: 'OpenAI API', mono: 'Oa', context: 'GPT-4o-mini integration in EPC Project Intelligence Platform' },
-      { name: 'Retrieval-Augmented Generation (RAG)', mono: 'Rg', context: 'Document indexing, chunking, and grounded Q&A in Nexus-Data AI' },
-      { name: 'ChromaDB', mono: 'Ch', context: 'Vector store for document embeddings and semantic similarity queries' },
-      { name: 'Sentence-Transformers', mono: 'St', context: 'Local embedding generation for semantic document search' },
-      { name: 'Structured Output Validation', mono: 'Val', context: 'Zod schemas, JSON mode enforcement, and safe LLM error fallbacks' },
-      { name: 'Machine Learning Fundamentals', mono: 'ML', context: 'Transfer learning, classification, audio models (YAMNet/TensorFlow.js)' },
-    ],
-  },
-  {
-    id: 'backend-web',
-    title: 'Web & Backend Technologies',
-    subtitle: 'Application Stack',
-    description: 'Frameworks and databases used across hackathon prototypes and web projects.',
-    skills: [
-      { name: 'FastAPI', mono: 'Fa', context: 'High-performance async REST backends for Nexus-Data AI and CivicLens' },
-      { name: 'REST APIs', mono: 'Api', context: 'Endpoint architecture, route versioning, request validation, CORS' },
-      { name: 'React', mono: 'Re', context: 'Component-driven frontends for CivicLens dashboard and IPL Fan App' },
-      { name: 'Next.js', mono: 'Nx', context: 'App router architecture for CareerX and Nexus-Data AI client' },
-      { name: 'Vite', mono: 'Vt', context: 'Fast build tooling for modern React client development' },
-      { name: 'SQLAlchemy & SQLite', mono: 'Sql', context: 'Relational data modeling, migrations, and query filters in CivicLens' },
-      { name: 'Firebase', mono: 'Fb', context: 'Realtime Database for IPL sentiment counters and Firestore storage' },
-    ],
-  },
-  {
-    id: 'tools-workflows',
-    title: 'Development Tools',
-    subtitle: 'Engineering Workflow',
-    description: 'Version control, containers, CI/CD, and modern developer environments.',
-    skills: [
-      { name: 'Git & GitHub', mono: 'Git', context: 'Version control, branch management, pull requests, hackathon collaboration' },
-      { name: 'Docker', mono: 'Dk', context: 'Containerizing backend services and reproducible runtimes' },
-      { name: 'pytest', mono: 'PyT', context: 'Unit testing backend endpoints and validator logic' },
-      { name: 'GitHub Actions', mono: 'GHA', context: 'Automated CI linting and testing pipelines' },
-      { name: 'VS Code & Cursor', mono: 'Ide', context: 'Primary developer environments with AI-augmented coding workflows' },
-      { name: 'Vercel', mono: 'Vc', context: 'Cloud deployment target for Next.js and Vite web applications' },
-    ],
-  },
-  {
-    id: 'learning',
-    title: 'Currently Learning',
-    subtitle: 'Active Exploration',
-    description: 'Areas of active coursework and continuous engineering improvement.',
-    skills: [
-      { name: 'Full-Stack MERN Development', mono: 'Mern', context: 'NASSCOM certified curriculum covering MongoDB, Express, React, and Node' },
-      { name: 'Generative AI Workflows', mono: 'Gen', context: 'Multi-agent orchestration (LangGraph), memory management, and evaluation' },
-    ],
-  },
-];
-
-export type ExperienceItem = {
-  id: string;
-  role: string;
-  organization: string;
-  period: string;
-  badge: string;
-  type: 'community' | 'leadership';
-  summary: string;
-  bullets: string[];
-};
-
-export const experiences: ExperienceItem[] = [
-  {
-    id: 'pydata-indore',
-    role: 'Volunteer and Co-organizer',
-    organization: 'PyData Indore',
-    period: '2025 – Present',
-    badge: 'Community Leadership',
-    type: 'community',
+    subtitle: 'Accessibility-Focused Sound Alert System',
+    category: 'mobile',
+    tags: ['Progressive Web App', 'Accessibility', 'Prototype'],
     summary:
-      'Active contributor to the local Python and data science developer community in Indore, organizing hackathons and technical knowledge-sharing sessions.',
-    bullets: [
-      'Co-organized the Hack Days Indore mini hackathon, coordinating a volunteer team of approximately 12 members across logistics and track operations.',
-      'Structured technical challenge tracks, coordinated venue operations, and supported attendee guidance.',
-      'Created interactive quiz and feedback materials for a dedicated agentic AI technical session.',
-      'Regularly support PyData Indore community meetups and developer workshops.',
+      'A browser-based prototype that recognises selected environmental sounds and sends visual and vibration alerts.',
+    detail:
+      'Progressive Web App / accessibility prototype. Developed an experimental browser-based application that recognises selected environmental sounds and communicates alerts through visual and vibration-based feedback. The project explores accessible, multimodal interaction; it is not intended as a certified safety device.',
+    points: [
+      'Recognises selected environmental sounds in the browser',
+      'Visual alert feedback',
+      'Vibration-based feedback',
+      'Explores accessible, multimodal interaction',
+      'Experimental prototype, not a certified safety device',
     ],
+    repo: 'https://github.com/AlfinTG/SAVRA',
+    motif: 'pulse',
+    command: '$ savra listen',
+    output: ['selected sound recognised', 'visual + vibration alert sent'],
   },
   {
-    id: 'epc-team-lead',
-    role: 'Hackathon Team Lead',
-    organization: 'EPC Project Intelligence Platform Sprint',
-    period: '2026',
-    badge: '4-Person Team · 25 Days',
-    type: 'leadership',
+    id: 'nexus-data-ai',
+    title: 'Nexus Data AI',
+    subtitle: 'EPC Document Intelligence',
+    category: 'data',
+    tags: ['AI-assisted workflows', 'Document search', 'EPC'],
     summary:
-      'Led a 4-person engineering team in designing and building a multi-module AI workflow system for construction documentation during an intensive 25-day sprint.',
-    bullets: [
-      'Spearheaded overall architecture planning, module boundaries, and sprint checkpoints.',
-      'Guided the team through implementing a document RAG knowledge agent, specification compliance checker, and LangGraph schedule risk workflows.',
-      'Coordinated the integration between the Next.js frontend and FastAPI backend microservices.',
-      'Maintained project task boards and facilitated collaborative problem-solving across team members.',
+      'An engineering-document prototype for searching project PDFs and retrieving source-linked information.',
+    detail:
+      'AI-assisted document workflows. Built an engineering-document intelligence prototype for searching project PDFs, retrieving source-linked information, and supporting compliance and risk review across EPC documentation.',
+    points: [
+      'Searches project PDFs',
+      'Retrieves source-linked information',
+      'Supports compliance review',
+      'Supports risk review across EPC documentation',
+    ],
+    repo: 'https://github.com/AlfinTG/Nexus-Data_Ai',
+    motif: 'docs',
+    command: '$ nexus ask "compliance status?"',
+    output: ['searching project PDFs…', 'answer returned with source links'],
+  },
+];
+
+export const moreProjects = [
+  { name: 'CivicLens', note: 'Public-infrastructure reporting', repo: 'https://github.com/AlfinTG/CivicLens' },
+  { name: 'CareerX', note: 'Career-path simulator', repo: 'https://github.com/AlfinTG/CareerX' },
+  { name: 'ARGUS', note: 'Approval and compliance intelligence', repo: 'https://github.com/AlfinTG/ARGUS' },
+  { name: 'SIFT', note: 'Scam-message analysis', repo: 'https://github.com/AlfinTG/SIFT' },
+  { name: 'HotelPro', note: 'Hotel booking and management', repo: 'https://github.com/AlfinTG/HotelPro' },
+  { name: 'Space-War', note: 'Python game', repo: 'https://github.com/AlfinTG/Space-War' },
+  { name: 'KIT', note: 'Voice-first personal assistant', repo: 'https://github.com/AlfinTG/KIT' },
+];
+
+export type Lane = {
+  id: string;
+  index: string;
+  title: string;
+  lead: string;
+  items: string[];
+  tools?: string[];
+};
+
+export const lanes: Lane[] = [
+  {
+    id: 'writing',
+    index: '01',
+    title: 'Writing & Editing',
+    lead: 'I take dense material and make it readable without losing what matters.',
+    items: [
+      'Research-based writing',
+      'Technical documentation',
+      'Report preparation',
+      'Presentation content',
+      'Structured explanations',
+      'Summarising complex topics',
     ],
   },
+  {
+    id: 'documentation',
+    index: '02',
+    title: 'Documentation',
+    lead: 'Clear records of what a project does, how it works, and how to use it.',
+    items: [
+      'Technical and academic documentation',
+      'Report preparation',
+      'Step-by-step explanations',
+      'Learning notes',
+      'Presentation and content support',
+      'Attention to detail',
+    ],
+  },
+  {
+    id: 'teaching',
+    index: '03',
+    title: 'Teaching Support',
+    lead: 'Patient, beginner-friendly help with programming basics and problem solving.',
+    items: [
+      'Explaining beginner-level programming concepts',
+      'Preparing learning notes',
+      'Step-by-step problem solving',
+      'Peer-learning support',
+      'Beginner-level tutoring and teaching assistance',
+    ],
+  },
+  {
+    id: 'development',
+    index: '04',
+    title: 'Project Development',
+    lead: 'Hands-on builds across civic technology, accessibility, productivity, and AI-enabled workflows.',
+    items: [
+      'C++ and Python',
+      'Programming fundamentals',
+      'Data structures and algorithms',
+      'AI-assisted workflows',
+      'Basic full-stack project development',
+    ],
+    tools: ['Git & GitHub', 'VS Code', 'Notion', 'Canva', 'Microsoft PowerPoint', 'Google AI Studio'],
+  },
 ];
 
-export type AchievementItem = {
-  id: string;
-  title: string;
-  event: string;
-  year: string;
-  badge: string;
-  description: string;
+export const rolesOfInterest = [
+  'Content writing and editing',
+  'Technical / academic documentation',
+  'Beginner-level tutoring and teaching assistance',
+  'Research assistance',
+  'Presentation and content support',
+  'Entry-level technology and project support',
+];
+
+export const research = {
+  role: 'First Author',
+  title: 'Renewable Energy Adoption: A Pathway to Global Sustainability',
+  conference:
+    '2nd International Conference on Recent Advancement and Modernization in Sustainable Intelligent Technologies & Applications (RAMSITA-2026)',
+  presented: '6–7 February 2026',
+  published: '28 May 2026',
+  proceedings: 'Advances in Intelligent Systems Research',
+  recognition: 'Certificate of Recognition',
 };
 
-export const achievements: AchievementItem[] = [
-  {
-    id: 'ethics-first',
-    title: 'First Prize',
-    event: 'Business Ethics & Decision-Making Competition',
-    year: '2026',
-    badge: '1st Place',
-    description:
-      'Awarded first prize for structured analysis and articulate presentation on technological ethics, governance, and responsible decision-making frameworks.',
-  },
-  {
-    id: 'quantum-runner-up',
-    title: 'Runner-Up',
-    event: 'Quantum Computing Hackathon / Challenge',
-    year: '2026',
-    badge: '2nd Place',
-    description:
-      'Recognized as runner-up in an engineering challenge exploring quantum computing fundamentals and algorithm applications.',
-  },
-  {
-    id: 'gdg-vibe-coding',
-    title: 'Participant & Builder',
-    event: 'GDG Indore Vibe-Coding Competition',
-    year: '2026',
-    badge: 'GDG Indore',
-    description:
-      'Participated in an intensive live vibe-coding hackathon, building and deploying the IPL Cricket Fan Experience application with Gemini and Firebase.',
-  },
-];
-
-export type CertificationItem = {
-  id: string;
-  name: string;
-  issuer: string;
-  status: 'Completed' | 'In Progress';
+export const education = {
+  degree: 'Bachelor of Technology (B.Tech) — Computer Science and Engineering',
+  school: 'Acropolis Institute of Technology and Research',
+  place: 'Indore, Madhya Pradesh',
+  period: '2025 – Present',
+  year: 'Second Year',
 };
 
-export const certifications: CertificationItem[] = [
+export const certifications = [
+  { name: 'NPTEL Elite — Data Structures and Algorithms Design', meta: '71% · July–October 2026' },
+  { name: 'NPTEL Elite — Programming in Modern C++', meta: '66% · July–October 2026' },
   {
-    id: 'nasscom-mern',
-    name: 'Full Stack MERN with Generative AI',
-    issuer: 'NASSCOM',
-    status: 'In Progress',
+    name: 'Advanced C++ Training',
+    meta: '85% · Acropolis Institute of Technology and Research, with course material from EduPyramids / SINE, IIT Bombay · 18 November 2026',
   },
-  {
-    id: 'ms-aiml',
-    name: 'AI/ML Fundamentals',
-    issuer: 'Microsoft AI Skills',
-    status: 'Completed',
-  },
-  {
-    id: 'python-spec',
-    name: 'Python Specialization',
-    issuer: 'Python Institute / Coursera',
-    status: 'Completed',
-  },
-  {
-    id: 'be10x-ai',
-    name: 'AI Tools and Automation Course',
-    issuer: 'Be10X',
-    status: 'Completed',
-  },
+  { name: 'In-House C++ Programming Training', meta: 'Acropolis Institute of Technology and Research · June–July 2026' },
+  { name: 'Outcome Based Education Awareness Programme', meta: 'Certificate of Completion' },
 ];
 
-export type SectionId = 'about' | 'projects' | 'skills' | 'experience' | 'achievements' | 'resume';
-
-export const navigationSections: { id: SectionId; label: string }[] = [
-  { id: 'about', label: 'About' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'achievements', label: 'Education & Honors' },
-  { id: 'resume', label: 'Resume' },
+export const hackathons = [
+  { name: 'WhyCode.4u Hackathon', meta: 'Certificate of Participation' },
+  { name: 'Build Battle', meta: 'Certificate of Participation · organised by Frontend Arena' },
+  { name: 'Smart India Hackathon (SIH)', meta: 'Worked on an AI-powered EPC Project Intelligence Platform problem concept' },
+  { name: 'Qiskit Fall Fest 2026 Essay Competition', meta: 'Certificate of Participation · Team 515345-B1EHK7W' },
 ];
