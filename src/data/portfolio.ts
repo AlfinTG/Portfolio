@@ -51,8 +51,7 @@ export type Project = {
   repo: string;
   demo?: string;
   motif: Motif;
-  command: string;
-  output: string[];
+  flow: string[];
 };
 
 export const projects: Project[] = [
@@ -75,8 +74,11 @@ export const projects: Project[] = [
     ],
     repo: 'https://github.com/AlfinTG/Hotspot-311',
     motif: 'map',
-    command: '$ hotspot311 report --photo --location',
-    output: ['issue triaged → case owner assigned', 'officer resolves → closure backed by evidence'],
+    flow: [
+      'A complaint arrives with a photo and a location.',
+      'AI-assisted triage sends it to the right desk.',
+      'One officer owns the case, and it closes with evidence.',
+    ],
   },
   {
     id: 'nivara',
@@ -98,8 +100,11 @@ export const projects: Project[] = [
     repo: 'https://github.com/AlfinTG/NIVARA',
     demo: 'https://nivara-sigma-two.vercel.app',
     motif: 'nodes',
-    command: '$ nivara analyze complaints.csv',
-    output: ['recurring complaints grouped', 'likely root causes surfaced → alerts prepared'],
+    flow: [
+      'Recurring complaints are grouped together.',
+      'Likely service-delivery root causes rise to the surface.',
+      'Repeat patterns become alerts and preventive action.',
+    ],
   },
   {
     id: 'codesentinel',
@@ -119,8 +124,11 @@ export const projects: Project[] = [
     ],
     repo: 'https://github.com/AlfinTG/CodeSentinel',
     motif: 'diff',
-    command: '$ codesentinel check --change HEAD',
-    output: ['controlled tests executed', 'failure evidence traced · diagnosis attached'],
+    flow: [
+      'A GitHub change triggers controlled test runs.',
+      'Every failure keeps its evidence traceable.',
+      'AI-assisted diagnosis sits beside the observed results, never mixed in.',
+    ],
   },
   {
     id: 'signaliq',
@@ -142,8 +150,11 @@ export const projects: Project[] = [
     repo: 'https://github.com/AlfinTG/SignalIQ',
     demo: 'https://signal-iq-hazel.vercel.app',
     motif: 'bars',
-    command: '$ signaliq review feedback/',
-    output: ['sentiment + themes mapped', 'issues grouped → actions tracked'],
+    flow: [
+      'Customer comments are imported and read.',
+      'Sentiment and themes are mapped; issues are grouped.',
+      'Recommended actions are tracked to the end.',
+    ],
   },
   {
     id: 'dayvoice',
@@ -164,8 +175,11 @@ export const projects: Project[] = [
     ],
     repo: 'https://github.com/AlfinTG/DayVoice',
     motif: 'wave',
-    command: '$ dayvoice record',
-    output: ['speech → editable diary entry', 'original transcription kept · data stays local'],
+    flow: [
+      'A spoken thought becomes an editable diary entry.',
+      'Writing help is optional; the original words are kept.',
+      'Data stays local, with export options.',
+    ],
   },
   {
     id: 'savra',
@@ -186,8 +200,11 @@ export const projects: Project[] = [
     ],
     repo: 'https://github.com/AlfinTG/SAVRA',
     motif: 'pulse',
-    command: '$ savra listen',
-    output: ['selected sound recognised', 'visual + vibration alert sent'],
+    flow: [
+      'The browser listens for selected environmental sounds.',
+      'A recognised sound sends a visual and a vibration alert.',
+      'An experimental accessibility prototype, not a certified safety device.',
+    ],
   },
   {
     id: 'nexus-data-ai',
@@ -207,8 +224,11 @@ export const projects: Project[] = [
     ],
     repo: 'https://github.com/AlfinTG/Nexus-Data_Ai',
     motif: 'docs',
-    command: '$ nexus ask "compliance status?"',
-    output: ['searching project PDFs…', 'answer returned with source links'],
+    flow: [
+      'Project PDFs are searched with a plain question.',
+      'Answers come back tied to their sources.',
+      'Built for compliance and risk review across EPC documentation.',
+    ],
   },
 ];
 
