@@ -68,10 +68,13 @@ export default function Header() {
             }}
           >
             <span className="brand-mark" aria-hidden="true">
-              atg
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
+                <path d="M15.5 3.6a8.6 8.6 0 1 0 4.9 13.2 7 7 0 0 1-4.9-13.2z" fill="currentColor" />
+                <circle cx="17.6" cy="6.4" r="1.5" fill="currentColor" />
+              </svg>
             </span>
             <span className="brand-name">
-              alfin<span>.tom</span>
+              Alfin <span>Tom George</span>
             </span>
           </a>
 

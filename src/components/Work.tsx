@@ -20,6 +20,7 @@ export default function Work() {
     () => (filter === 'all' ? projects : projects.filter((p) => p.category === filter)),
     [filter],
   );
+  const categoryLabel = (id: string) => categories.find((c) => c.id === id)?.label ?? id;
 
   const openIndex = openId ? visible.findIndex((p) => p.id === openId) : -1;
   const openProject: Project | null = openIndex >= 0 ? visible[openIndex] : null;
@@ -47,8 +48,8 @@ export default function Work() {
             Projects I have built and <em>documented.</em>
           </h2>
           <p className="sec-note" data-reveal style={{ ['--d' as string]: '130ms' }}>
-            Civic platforms, developer tools, data apps, and accessibility prototypes. Pick a filter, then open a card for the full note
-            and the GitHub repository.
+            These are the ones I keep coming back to — civic platforms, developer tools, data apps, and accessibility prototypes.
+            Pick a filter, or open a card for my notes and the repository.
           </p>
         </div>
 
@@ -89,12 +90,9 @@ export default function Work() {
               <div className="card-cover">
                 <CoverArt motif={p.motif} />
                 <span className="cover-top">
-                  <b>{String(i + 1).padStart(2, '0')}</b> {p.category}
+                  <b>{String(i + 1).padStart(2, '0')}</b> {categoryLabel(p.category)}
                 </span>
                 <span className="cover-title">{p.title}</span>
-                <span className="cover-cmd">
-                  <span>$</span> {p.command.replace(/^\$ /, '')}
-                </span>
                 <span className="chip" aria-hidden="true">
                   <ArrowUpRight />
                 </span>
@@ -117,7 +115,7 @@ export default function Work() {
         <div className="more" data-reveal>
           <div className="more-head">
             <h3>More on GitHub</h3>
-            <p>Other portfolio projects · all public repositories</p>
+            <p>Smaller constellations · all public repositories</p>
           </div>
           <div className="more-list">
             {moreProjects.map((p) => (
