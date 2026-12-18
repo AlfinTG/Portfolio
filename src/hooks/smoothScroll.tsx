@@ -21,7 +21,7 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
     // On mobile touchscreens, native inertia touch scrolling runs at hardware 120Hz without JS thread competition
     if (reduced || !fine) return;
     const lenis = new Lenis({
-      duration: 1.15,
+      duration: 1.05,
       smoothWheel: true,
       syncTouch: false,
       easing: (t) => 1 - Math.pow(1 - t, 4),
@@ -41,7 +41,7 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
   }, [reduced, fine]);
 
   const scrollTo = useCallback<ScrollApi['scrollTo']>((target, opts = {}) => {
-    const offset = opts.offset ?? -72;
+    const offset = opts.offset ?? -80;
 
     if (typeof target === 'number') {
       if (lenisRef.current) {
