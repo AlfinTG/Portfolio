@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import type { Project } from '../data/portfolio';
+import { categories, type Project } from '../data/portfolio';
 import CoverArt from './CoverArt';
 import { useScrollLock } from '../hooks/smoothScroll';
 
@@ -66,6 +66,7 @@ export default function ProjectOverlay({ project, index, total, onClose, onPrev,
   }, [project.id]);
 
   const pad = (n: number) => String(n).padStart(2, '0');
+  const categoryLabel = categories.find((c) => c.id === project.category)?.label ?? project.category;
 
   return createPortal(
     <div
@@ -79,12 +80,12 @@ export default function ProjectOverlay({ project, index, total, onClose, onPrev,
     >
       <div className="panel" ref={panelRef} key={project.id}>
         <div className="panel-hero">
-          <div style={{ position: 'absolute', inset: 0, opacity: 0.55, pointerEvents: 'none' }}>
+          <div style={{ position: 'absolute', inset: 0, opacity: 0.5, pointerEvents: 'none' }}>
             <CoverArt motif={project.motif} />
           </div>
           <div className="panel-top">
             <span>
-              <b>PROJECT</b> {pad(index + 1)} / {pad(total)} · {project.category.toUpperCase()}
+              <b>Plate</b> {pad(index + 1)} / {pad(total)} · {categoryLabel}
             </span>
             <button ref={closeRef} type="button" className="panel-close" onClick={onClose} aria-label="Close project details">
               <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -92,14 +93,11 @@ export default function ProjectOverlay({ project, index, total, onClose, onPrev,
               </svg>
             </button>
           </div>
-          <div className="panel-terminal" aria-hidden="true" style={{ marginTop: 30 }}>
-            <div className="cmd">{project.command}</div>
-            {project.output.map((line, i) => (
-              <div className="out" key={i}>
-                <b>→</b> {line}
-              </div>
+          <ul className="panel-flow" aria-label="How it works, in short">
+            {project.flow.map((line) => (
+              <li key={line}>{line}</li>
             ))}
-          </div>
+          </ul>
         </div>
 
         <div className="panel-body panel-fade" key={project.id}>

@@ -27,10 +27,11 @@ export default function Lanes() {
             <b>02 / 04</b> What I do
           </p>
           <h2 id="skills-title" className="sec-title" data-reveal style={{ ['--d' as string]: '70ms' }}>
-            Four lanes of <em>work.</em>
+            Four ways I can <em>help.</em>
           </h2>
           <p className="sec-note" data-reveal style={{ ['--d' as string]: '130ms' }}>
-            The resume work I am looking for, and the skills behind each lane. Switch a lane to see what it covers.
+            Writing, documentation, teaching support, and hands-on building — the work I&rsquo;m looking for, and what sits
+            behind each one. Pick a lane.
           </p>
         </div>
 
@@ -70,7 +71,7 @@ export default function Lanes() {
             </span>
             <div className="lane-content" key={active.id}>
               <p className="lane-kicker">
-                Lane {active.index} / {String(lanes.length).padStart(2, '0')}
+                No. {active.index} of {String(lanes.length).padStart(2, '0')}
               </p>
               <h3 className="lane-title">{active.title}</h3>
               <p className="lane-lead">{active.lead}</p>
