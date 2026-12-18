@@ -213,6 +213,16 @@
   font-size: 15.5px;
   line-height: 1.7;
 }
+.research-actions {
+  margin-top: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.research-actions .research-badge {
+  margin-top: 0;
+}
 .research-badge {
   margin-top: 26px;
   display: inline-flex;

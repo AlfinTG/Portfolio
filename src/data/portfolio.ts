@@ -307,6 +307,7 @@ export const research = {
   published: '28 May 2026',
   proceedings: 'Advances in Intelligent Systems Research',
   recognition: 'Certificate of Recognition',
+  paperUrl: 'https://www.atlantis-press.com/proceedings/ramsita-26/126024641',
 };
 
 export const education = {
