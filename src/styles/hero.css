@@ -1,0 +1,362 @@
+/* ── Hero: night sky, star atlas, quiet parallax ───────────── */
+.hero {
+  position: relative;
+  padding-top: 128px;
+  padding-bottom: 64px;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(180deg, #080b20 0%, #0c102a 45%, #0c102a 100%);
+}
+.hero-sky {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+}
+.hero-stars {
+  position: absolute;
+  inset: -8% 0 0;
+  transform: translate3d(0, var(--sy-soft), 0);
+  will-change: transform;
+}
+.nebula {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.nebula-a {
+  width: 780px;
+  height: 640px;
+  top: -240px;
+  left: -200px;
+  background: radial-gradient(closest-side, rgba(166, 173, 255, 0.2), rgba(166, 173, 255, 0) 70%);
+  transform: translate3d(0, var(--sy-soft), 0);
+}
+.nebula-b {
+  width: 720px;
+  height: 560px;
+  top: 40px;
+  right: -240px;
+  background: radial-gradient(closest-side, rgba(231, 160, 180, 0.15), rgba(231, 160, 180, 0) 70%);
+}
+.nebula-c {
+  width: 560px;
+  height: 360px;
+  bottom: 9%;
+  left: 24%;
+  background: radial-gradient(closest-side, rgba(245, 168, 111, 0.1), rgba(245, 168, 111, 0) 70%);
+}
+
+/* Orbit system behind the star atlas */
+.hero-orbit {
+  position: absolute;
+  top: -40px;
+  right: -190px;
+  width: 760px;
+  height: 760px;
+  z-index: -2;
+  opacity: 0.9;
+  transform: translate3d(0, var(--sy), 0);
+  will-change: transform;
+  pointer-events: none;
+}
+.hero-orbit svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.orbit-ring {
+  fill: none;
+  stroke: rgba(246, 238, 225, 0.11);
+  stroke-width: 1;
+}
+.orbit-ring.dashed {
+  stroke-dasharray: 3 7;
+}
+.orbit-spin {
+  animation: spin 80s linear infinite;
+  transform-origin: 300px 300px;
+  will-change: transform;
+}
+.orbit-spin.reverse {
+  animation-duration: 120s;
+  animation-direction: reverse;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hero-inner {
+  display: grid;
+  gap: 48px;
+  align-items: center;
+}
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--peach);
+}
+.kicker::before {
+  content: '✦';
+  font-size: 10px;
+  line-height: 1;
+}
+.hero h1 {
+  margin-top: 22px;
+  font-size: clamp(2.45rem, 4.9vw, 4.35rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.022em;
+  max-width: 16ch;
+  color: var(--cream);
+  text-wrap: balance;
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--peach);
+}
+.hero-serif {
+  margin-top: 18px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+  line-height: 1.2;
+  color: var(--muted);
+  font-weight: 300;
+}
+.hero-intro {
+  margin-top: 20px;
+  max-width: 52ch;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.7;
+}
+.hero-intro strong {
+  color: var(--cream);
+  font-weight: 600;
+}
+.hero-actions {
+  margin-top: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* "Lately" paper slip */
+.starlog {
+  margin-top: 38px;
+  max-width: 560px;
+  padding: 16px 20px 15px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: rgba(19, 25, 64, 0.5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+}
+.starlog-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 0;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  color: var(--cream-soft);
+}
+.starlog-label {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--peach);
+  margin-right: 14px;
+}
+.starlog-list .item + .item::before {
+  content: '✦';
+  font-family: var(--font-sans);
+  font-size: 8px;
+  color: var(--peach);
+  margin: 0 10px;
+  vertical-align: 2px;
+}
+.starlog-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 0 rgba(246, 215, 139, 0.5);
+  animation: pulse 2.6s ease-out infinite;
+}
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(246, 215, 139, 0.45);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 8px rgba(246, 215, 139, 0);
+  }
+}
+.moon-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+/* Star atlas card */
+.sky-card {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 20px 18px 16px;
+  border-radius: 26px;
+  background:
+    radial-gradient(120% 100% at 20% 0%, rgba(166, 173, 255, 0.16), transparent 55%),
+    linear-gradient(170deg, #161c4a 0%, #0e1334 58%, #0b102d 100%);
+  border: 1px solid rgba(236, 228, 255, 0.16);
+  box-shadow:
+    0 44px 90px -44px rgba(3, 5, 20, 0.95),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  transform: translate3d(0, calc(var(--sy-soft) * -0.45), 0);
+  will-change: transform;
+}
+.sky-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.sky-card-top b {
+  color: var(--peach);
+  font-weight: 600;
+}
+.sky-chart {
+  width: 100%;
+  height: auto;
+  margin: 2px 0 4px;
+  overflow: visible;
+}
+.chart-line {
+  fill: none;
+  stroke: rgba(246, 238, 225, 0.3);
+  stroke-width: 1;
+  stroke-linecap: round;
+}
+.chart-line.orbit {
+  stroke: rgba(246, 238, 225, 0.22);
+  stroke-dasharray: 2 5;
+}
+.chart-glow {
+  fill: var(--peach);
+  opacity: 0.16;
+}
+.chart-star {
+  fill: var(--gold);
+}
+.chart-star.alt {
+  fill: var(--cream);
+}
+.chart-star.core {
+  fill: var(--peach);
+}
+.chart-no {
+  font-family: var(--font-sans);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  fill: var(--peach);
+}
+.chart-label {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 19px;
+  fill: var(--cream);
+}
+.chart-dust {
+  fill: var(--cream);
+  opacity: 0.4;
+}
+.sky-card-foot {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 14px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 15px;
+  color: var(--muted);
+}
+.sky-card-foot span:last-child {
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--peach);
+}
+
+/* Scroll cue */
+.hero-cue {
+  margin-top: 42px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--peach);
+  transition: color 0.3s ease;
+}
+.hero-cue:hover {
+  color: var(--apricot);
+}
+.hero-cue svg {
+  animation: bob 2.6s ease-in-out infinite alternate;
+}
+@keyframes bob {
+  from {
+    transform: translateY(-2px);
+  }
+  to {
+    transform: translateY(3px);
+  }
+}

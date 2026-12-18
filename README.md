@@ -1,85 +1,71 @@
-# Alfin Tom George — Developer Portfolio
+# Alfin Tom George — Portfolio
 
-A modern, polished, interactive developer portfolio for **Alfin Tom George**, a Computer Science undergraduate at Acropolis Institute of Technology and Research (AITR), Indore, interested in AI engineering, Python development, and practical software systems.
+Personal site of **Alfin Tom George**, a B.Tech Computer Science and Engineering undergraduate at Acropolis Institute of Technology and Research, Indore (2025 – present, Second Year). Content follows the resume dated 18 December 2026.
 
----
+Built with Vite, React, TypeScript and Tailwind CSS v4. Animations use CSS transitions and small vanilla JavaScript. Lenis adds smooth wheel scrolling on desktop only.
 
-## 🚀 Run It Locally
+## Run it locally
 
-Requires **Node.js 18+**.
+Requires Node.js 18+.
 
 ```bash
-# Install dependencies
 npm install
-
-# Start local development server
-npm run dev
+npm run dev       # local dev server (http://localhost:5173)
+npm run build     # type check and production bundle
+npm run preview   # preview the production build
 ```
 
-Open the local URL Vite prints (typically `http://localhost:5173`).
+GitHub Pages deploy runs from `.github/workflows/deploy.yml` on pushes to `main`.
 
-### Production Build
+## Under the Same Sky — the palette
 
-```bash
-# Type check and bundle
-npm run build
+A night sky that turns into dawn. Deep midnight indigo, warm starlight cream text, one planet-peach accent, and a sunrise horizon where the contact section begins. No neon, no terminal.
 
-# Preview production build locally
-npm run preview
-```
+| Swatch | Name | Hex | Use |
+| --- | --- | --- | --- |
+| ![#0C102A](https://img.shields.io/badge/-0C102A-0C102A?style=flat-square) | Deep night | `#0C102A` | Page background, night sky |
+| ![#131940](https://img.shields.io/badge/-131940-131940?style=flat-square) | Dusk surface | `#131940` | Cards, panels, inputs |
+| ![#2A3163](https://img.shields.io/badge/-2A3163-2A3163?style=flat-square) | Twilight line | `#2A3163` | Borders, dividers |
+| ![#F6EEE1](https://img.shields.io/badge/-F6EEE1-F6EEE1?style=flat-square) | Starlight cream | `#F6EEE1` | Headlines and body text |
+| ![#B7B3CE](https://img.shields.io/badge/-B7B3CE-B7B3CE?style=flat-square) | Moonlit grey | `#B7B3CE` | Secondary text and metadata |
+| ![#F5A86F](https://img.shields.io/badge/-F5A86F-F5A86F?style=flat-square) | Planet peach | `#F5A86F` | Primary accent, buttons, labels, italic highlights |
+| ![#E7A0B4](https://img.shields.io/badge/-E7A0B4-E7A0B4?style=flat-square) | Nebula rose | `#E7A0B4` | Research card glow, soft highlights |
+| ![#A6ADFF](https://img.shields.io/badge/-A6ADFF-A6ADFF?style=flat-square) | Moonlight | `#A6ADFF` | Orbits and small details |
+| ![#F6D78B](https://img.shields.io/badge/-F6D78B-F6D78B?style=flat-square) | Star gold | `#F6D78B` | Stars and constellations |
+| ![#FBF3E4](https://img.shields.io/badge/-FBF3E4-FBF3E4?style=flat-square) | Dawn cream | `#FBF3E4` | Sunrise contact section and paper card |
+| ![#1B1838](https://img.shields.io/badge/-1B1838-1B1838?style=flat-square) | Ink | `#1B1838` | Text on the dawn side |
 
----
+Typography: **Fraunces** — a warm editorial serif — for headings, project names, and italic accents. **Source Sans 3** — a humanist sans — for body text and small letterspaced labels. No monospace terminal styling.
 
-## 🎨 Visual Identity & Architecture
+## What is on the site
 
-- **Palette**: Natural light color scheme with warm off-white canvas (`#F8F7F4`), white cards (`#FFFFFF`), primary text (`#24262D`), confident primary blue (`#4263CC`), light blue accents (`#EEF2FF`), and warm secondary amber (`#D9A15B`).
-- **Typography**: Inter, Plus Jakarta Sans, and JetBrains Mono for code tokens.
-- **Motion & Interactions**:
-  - Smooth Lenis scrolling with accessible fallbacks.
-  - Interactive Developer Terminal & Architecture Inspector in the Hero.
-  - Project showcase with dynamic architectural motifs and genuine UI screenshots.
-  - Detailed project modals with deep-dive technical breakdowns (Problem, Solution, My Contribution, Stack).
-  - Categorized skill cards revealing project context on hover/tap.
-  - Direct download and interactive preview of the verified resume (`Alfin_Resume.docx`).
-  - Full support for `prefers-reduced-motion` and mobile responsiveness.
+- **Hero** — first-person intro, a star atlas that plots the seven selected projects as a constellation, live Indore clock, current moon phase, a "Lately" slip (GATE 2028 prep · CS50 · building projects), and a slow orbit with a ringed planet behind the chart.
+- **Selected work** — seven resume projects (Hotspot 311, NIVARA, CodeSentinel, SignalIQ, DayVoice, SAVRA, Nexus Data AI) with category filters, hand-drawn star-chart covers, and a detail dialog with a plain-word flow, full resume text, tags, and GitHub links. Keyboard: arrow keys browse, Esc closes. A quieter list links to CivicLens, CareerX, ARGUS, SIFT, HotelPro, Space-War and KIT.
+- **What I do** — four lanes: Writing & Editing, Documentation, Teaching Support, Project Development.
+- **Research & Publication** — first-author paper at RAMSITA-2026, published 28 May 2026, Certificate of Recognition, with a "Read the paper" link to the Atlantis Press proceedings.
+- **Education, Certifications, Hackathons & Competitions** — B.Tech only at Acropolis Institute of Technology and Research, Indore (2025 – present, Second Year), NPTEL and C++ training, four competitions.
+- **Contact** — the night sky gives way to a sunrise horizon and a warm cream "dawn" side: email, phone, GitHub, LinkedIn, and a postcard-style mailto form with no backend. The footer reads "Written from Indore, under the same sky."
 
----
+Motion: twinkling stars, a slow orbit, a gentle scroll parallax on the hero layers, soft scroll reveals, hover lifts, and springy buttons. Transform and opacity only. All of it stops under `prefers-reduced-motion`. Touch devices use native scroll; Lenis runs on desktop with a fine pointer only.
 
-## 📁 Project Structure
+## Project structure
 
 ```
 src/
-  data/
-    portfolio.ts        ← Single source of truth for all projects, skills, and facts
-  components/
-    Navbar.tsx          ← Minimal wordmark (alfin.), smooth section anchors, mobile menu
-    OpeningSequence.tsx ← Refined typographic intro sequence with skip control
-    Hero.tsx            ← Asymmetric layout, story narrative, interactive code terminal
-    About.tsx           ← Background, engineering philosophy, education credentials
-    Projects.tsx        ← Filterable project showcase (All, AI & RAG, Civic, Systems)
-    ProjectCard.tsx     ← 3D tilt cards with status tags, role badges, and architecture preview
-    ProjectModal.tsx    ← Accessible project modal with full technical breakdown
-    Skills.tsx          ← Skill categories (Python & C++ primary languages, AI/LLMs, etc.)
-    Experience.tsx      ← PyData Indore co-organization & 4-person hackathon leadership
-    Achievements.tsx    ← Competition honors and verified coursework
-    ResumeViewer.tsx    ← Direct DOCX download action and structured preview
-    ResumeModal.tsx     ← Full-screen resume modal with keyboard accessibility
-    FinalCTA.tsx        ← Welcoming contact section with verified links & footer
-    CustomCursor.tsx    ← Tactile interactive cursor (desktop only)
-    Poster.tsx          ← SVG architectural system motifs & screenshot cards
-    fx.tsx              ← Magnetic wrappers, 3D tilt, word reveals, particle canvas
-  hooks/
-    smoothScroll.tsx    ← Lenis smooth scroll provider and lock utilities
-    useMedia.ts         ← Media queries and reduced-motion detectors
-public/
-  assets/
-    Alfin_Resume.docx   ← Genuine verified resume document
-    projects/           ← Authentic project screenshots (CareerX, SAVRA)
-    favicon.svg         ← Custom geometric SVG monogram
+  data/portfolio.ts            ← all resume content and links
+  hooks/smoothScroll.tsx       ← Lenis smooth scroll (desktop, fine pointer only)
+  hooks/useRevealOnScroll.ts   ← IntersectionObserver scroll reveals
+  hooks/useMedia.ts            ← media query helpers
+  components/Header.tsx        ← top bar, nav, mobile menu
+  components/Hero.tsx          ← hero, star atlas, orbit, clock, magnetic buttons
+  components/Sky.tsx           ← seeded star field, moon glyph and phase
+  components/Work.tsx          ← filters, project cards, more-projects list
+  components/CoverArt.tsx      ← hand-drawn star-chart covers (no fake screenshots)
+  components/ProjectOverlay.tsx ← accessible project dialog
+  components/Lanes.tsx         ← "What I do" tabs with crossfade
+  components/Research.tsx      ← research and publication block
+  components/Credentials.tsx   ← education, certifications, hackathons
+  components/Contact.tsx       ← sunrise horizon, contact details, mailto form, footer
+  components/Cursor.tsx        ← subtle trailing cursor (desktop only)
+  styles/                      ← palette tokens, layout and motion per section
 ```
-
----
-
-## 📄 License & Ownership
-
-Created for and owned by **Alfin Tom George**.
