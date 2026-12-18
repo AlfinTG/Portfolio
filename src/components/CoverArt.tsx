@@ -1,11 +1,48 @@
 import type { Motif } from '../data/portfolio';
 
-/** Designed abstract cover art for each project. Typographic and geometric only — never fake screenshots. */
+const cream = '#F6EEE1';
+const peach = '#F5A86F';
+const rose = '#E7A0B4';
+const moon = '#A6ADFF';
+const gold = '#F6D78B';
+
+/** A small hand-plotted sparkle. */
+function spark(x: number, y: number, s: number, fill: string, opacity = 1) {
+  const k = s * 0.26;
+  return (
+    <path
+      d={`M ${x} ${y - s} L ${x + k} ${y - k} L ${x + s} ${y} L ${x + k} ${y + k} L ${x} ${y + s} L ${x - k} ${y + k} L ${x - s} ${y} L ${x - k} ${y - k} Z`}
+      fill={fill}
+      opacity={opacity}
+    />
+  );
+}
+
+const dust: [number, number, number, number][] = [
+  [26, 34, 1, 0.5],
+  [62, 76, 0.8, 0.4],
+  [116, 30, 1.1, 0.55],
+  [168, 58, 0.7, 0.4],
+  [212, 26, 0.9, 0.5],
+  [262, 42, 0.8, 0.4],
+  [330, 30, 1, 0.55],
+  [368, 64, 0.9, 0.45],
+  [386, 112, 0.7, 0.4],
+  [352, 152, 0.8, 0.4],
+  [316, 200, 0.7, 0.35],
+  [48, 206, 0.8, 0.45],
+  [88, 158, 0.6, 0.35],
+  [142, 216, 0.7, 0.4],
+  [232, 234, 0.8, 0.45],
+  [372, 216, 0.9, 0.5],
+];
+
+/**
+ * Star-chart covers for each project: constellations, orbits, a warm planet.
+ * Drawn by hand as SVG geometry — never fake screenshots.
+ */
 export default function CoverArt({ motif }: { motif: Motif }) {
-  const blue = '#4D8DFF';
-  const ember = '#FF9E4A';
-  const green = '#3DDC97';
-  const line = '#2A3A52';
+  const pid = `sky-${motif}`;
 
   return (
     <svg
@@ -16,122 +53,184 @@ export default function CoverArt({ motif }: { motif: Motif }) {
       focusable="false"
     >
       <defs>
-        <linearGradient id={`fade-${motif}`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor={blue} stopOpacity="0.22" />
-          <stop offset="100%" stopColor={blue} stopOpacity="0" />
-        </linearGradient>
+        <radialGradient id={`${pid}-planet`} cx="0.34" cy="0.3" r="0.8">
+          <stop offset="0" stopColor="#FFD6A6" />
+          <stop offset="0.6" stopColor={peach} />
+          <stop offset="1" stopColor="#D9784F" />
+        </radialGradient>
+        <radialGradient id={`${pid}-glow`} cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stopColor={peach} stopOpacity="0.32" />
+          <stop offset="1" stopColor={peach} stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id={`${pid}-moon`} cx="0.34" cy="0.3" r="0.8">
+          <stop offset="0" stopColor="#DCDFFF" />
+          <stop offset="0.65" stopColor={moon} />
+          <stop offset="1" stopColor="#6C74D6" />
+        </radialGradient>
       </defs>
 
+      <g fill={cream}>
+        {dust.map(([x, y, r, o], i) => (
+          <circle key={i} cx={x} cy={y} r={r} opacity={o} />
+        ))}
+      </g>
+
       {motif === 'map' && (
-        <g fill="none" strokeWidth="1.2">
-          <circle cx="290" cy="78" r="20" stroke={blue} strokeOpacity="0.9" />
-          <circle cx="290" cy="78" r="48" stroke={line} strokeDasharray="3 5" />
-          <circle cx="290" cy="78" r="78" stroke={line} strokeOpacity="0.6" />
-          <circle cx="290" cy="78" r="110" stroke={line} strokeOpacity="0.35" />
-          <path d="M60 196 L138 170 L214 182 L290 78" stroke={blue} strokeOpacity="0.45" strokeDasharray="2 6" />
-          <path d="M290 58 a12 12 0 0 1 12 12 c0 9 -12 22 -12 22 s-12 -13 -12 -22 a12 12 0 0 1 12 -12 z" fill={ember} stroke="none" />
-          <circle cx="290" cy="70" r="4" fill="#0C1119" />
-          <rect x="48" y="44" width="34" height="34" rx="8" stroke={blue} strokeOpacity="0.5" />
-          <path d="M56 61 h18 M56 68 h10" stroke={blue} strokeOpacity="0.6" />
+        <g>
+          <g fill="none">
+            <circle cx="300" cy="88" r="104" stroke={cream} strokeOpacity="0.1" />
+            <circle cx="300" cy="88" r="70" stroke={cream} strokeOpacity="0.16" strokeDasharray="2 6" />
+            <circle cx="300" cy="88" r="40" stroke={cream} strokeOpacity="0.24" strokeDasharray="2 6" />
+            <path d="M52 196 L120 176 L176 186 L236 150 L300 88" stroke={cream} strokeOpacity="0.42" strokeLinecap="round" />
+          </g>
+          <circle cx="300" cy="88" r="64" fill={`url(#${pid}-glow)`} />
+          <ellipse cx="300" cy="88" rx="42" ry="10" fill="none" stroke="#FFE0BE" strokeOpacity="0.7" transform="rotate(-22 300 88)" />
+          <circle cx="300" cy="88" r="24" fill={`url(#${pid}-planet)`} />
+          <circle cx="52" cy="196" r="8" fill={peach} fillOpacity="0.2" />
+          <circle cx="52" cy="196" r="3" fill={gold} />
+          <circle cx="120" cy="176" r="2.4" fill={cream} />
+          <circle cx="176" cy="186" r="2.6" fill={cream} />
+          <circle cx="236" cy="150" r="8" fill={peach} fillOpacity="0.16" />
+          <circle cx="236" cy="150" r="3" fill={gold} />
+          {spark(70, 118, 5, gold, 0.8)}
         </g>
       )}
 
       {motif === 'nodes' && (
-        <g fill="none" strokeWidth="1.2">
-          <path d="M250 60 L316 96 L292 158 L214 150 L196 96 Z" stroke={line} />
-          <path d="M250 60 L214 150 M196 96 L316 96 M316 96 L214 150" stroke={blue} strokeOpacity="0.5" />
-          <circle cx="250" cy="60" r="6" fill={blue} stroke="none" />
-          <circle cx="316" cy="96" r="5" fill="#0C1119" stroke={blue} />
-          <circle cx="292" cy="158" r="5" fill="#0C1119" stroke={blue} />
-          <circle cx="214" cy="150" r="6" fill={ember} stroke="none" />
-          <circle cx="196" cy="96" r="5" fill="#0C1119" stroke={blue} />
-          <path d="M40 186 L92 168 L136 178 L186 150" stroke={ember} strokeOpacity="0.6" strokeDasharray="2 5" />
-          <rect x="48" y="54" width="66" height="8" rx="4" fill={blue} fillOpacity="0.22" />
-          <rect x="48" y="70" width="42" height="8" rx="4" fill={line} />
-          <rect x="48" y="86" width="54" height="8" rx="4" fill={line} fillOpacity="0.6" />
+        <g>
+          <g fill="none" strokeLinecap="round">
+            <path d="M268 52 L344 92 L322 168 L236 172 L210 92 Z" stroke={cream} strokeOpacity="0.4" />
+            <path d="M268 52 L236 172 M210 92 L344 92 M344 92 L236 172" stroke={cream} strokeOpacity="0.16" strokeDasharray="2 6" />
+            <circle cx="280" cy="112" r="88" stroke={cream} strokeOpacity="0.1" strokeDasharray="2 8" />
+            <path d="M44 186 L98 164 L146 176 L192 150" stroke={peach} strokeOpacity="0.55" strokeDasharray="3 6" />
+          </g>
+          <circle cx="268" cy="52" r="8" fill={peach} fillOpacity="0.2" />
+          <circle cx="268" cy="52" r="3.8" fill={peach} />
+          <circle cx="344" cy="92" r="2.8" fill={cream} />
+          <circle cx="322" cy="168" r="3" fill={rose} />
+          <circle cx="236" cy="172" r="3.4" fill={gold} />
+          <circle cx="210" cy="92" r="2.6" fill={cream} />
+          <circle cx="44" cy="186" r="2.6" fill={gold} />
+          <circle cx="98" cy="164" r="2" fill={cream} />
+          <circle cx="146" cy="176" r="2.4" fill={moon} />
+          <circle cx="192" cy="150" r="2" fill={cream} />
+          {spark(132, 92, 5, gold, 0.75)}
         </g>
       )}
 
       {motif === 'diff' && (
-        <g fill="none" strokeWidth="1.2">
-          <rect x="236" y="40" width="126" height="170" rx="12" stroke={line} />
-          <path d="M254 66 h34" stroke={ember} />
-          <rect x="250" y="80" width="86" height="9" rx="4" fill={ember} fillOpacity="0.25" />
-          <rect x="250" y="98" width="64" height="9" rx="4" fill={line} />
-          <path d="M254 130 h34" stroke={green} />
-          <rect x="250" y="144" width="96" height="9" rx="4" fill={green} fillOpacity="0.22" />
-          <rect x="250" y="162" width="72" height="9" rx="4" fill={line} />
-          <rect x="250" y="180" width="82" height="9" rx="4" fill={line} fillOpacity="0.6" />
-          <path d="M44 96 L78 96 L92 82 L112 82" stroke={blue} strokeOpacity="0.7" />
-          <circle cx="116" cy="82" r="5" fill={blue} stroke="none" />
-          <path d="M44 124 L78 124 L92 138 L126 138" stroke={blue} strokeOpacity="0.35" strokeDasharray="3 5" />
+        <g>
+          <g fill="none" strokeLinecap="round">
+            <ellipse cx="252" cy="118" rx="128" ry="52" stroke={cream} strokeOpacity="0.16" strokeDasharray="2 7" transform="rotate(-18 252 118)" />
+            <ellipse cx="252" cy="118" rx="72" ry="28" stroke={cream} strokeOpacity="0.24" strokeDasharray="2 6" transform="rotate(-18 252 118)" />
+            <path d="M40 92 C 90 92, 112 64, 160 70" stroke={moon} strokeOpacity="0.55" />
+            <path d="M294 150 C 330 176, 352 170, 376 148" stroke={peach} strokeOpacity="0.5" />
+          </g>
+          <circle cx="252" cy="118" r="66" fill={`url(#${pid}-glow)`} />
+          <circle cx="252" cy="118" r="18" fill={`url(#${pid}-planet)`} />
+          <circle cx="188" cy="92" r="14" fill={moon} fillOpacity="0.18" />
+          <circle cx="188" cy="92" r="6" fill={`url(#${pid}-moon)`} />
+          <circle cx="160" cy="70" r="2.8" fill={gold} />
+          <circle cx="294" cy="150" r="3" fill={gold} />
+          <circle cx="330" cy="118" r="2.2" fill={cream} />
+          {spark(322, 196, 5, gold, 0.75)}
         </g>
       )}
 
       {motif === 'bars' && (
-        <g fill="none" strokeWidth="1.2">
-          <path d="M196 196 H356" stroke={line} />
-          <rect x="208" y="136" width="18" height="60" rx="5" fill={blue} fillOpacity="0.25" stroke={blue} strokeOpacity="0.5" />
-          <rect x="236" y="112" width="18" height="84" rx="5" fill={blue} fillOpacity="0.4" stroke={blue} strokeOpacity="0.7" />
-          <rect x="264" y="148" width="18" height="48" rx="5" fill={line} />
-          <rect x="292" y="88" width="18" height="108" rx="5" fill={blue} stroke="none" />
-          <rect x="320" y="122" width="18" height="74" rx="5" fill={ember} fillOpacity="0.75" stroke="none" />
-          <path d="M206 132 L250 102 L286 128 L330 76" stroke={ember} strokeOpacity="0.8" />
-          <circle cx="330" cy="76" r="5" fill={ember} stroke="none" />
-          <path d="M44 76 h54 M44 92 h34 M44 108 h44" stroke={line} />
-          <circle cx="50" cy="146" r="5" fill={green} />
-          <path d="M64 146 h46" stroke={green} strokeOpacity="0.5" />
+        <g>
+          <g fill="none" strokeLinecap="round">
+            <path d="M196 196 H372" stroke={cream} strokeOpacity="0.24" />
+            <path d="M206 196 V190 M232 196 V168 M258 196 V178 M284 196 V138 M310 196 V150 M336 196 V112 M362 196 V122" stroke={cream} strokeOpacity="0.12" />
+            <path d="M44 84 h58 M44 100 h38 M44 116 h48" stroke={cream} strokeOpacity="0.24" />
+          </g>
+          <circle cx="336" cy="112" r="34" fill={`url(#${pid}-glow)`} />
+          <polyline
+            points="206,190 232,168 258,178 284,138 310,150 336,112 362,122"
+            fill="none"
+            stroke={peach}
+            strokeOpacity="0.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <circle cx="206" cy="190" r="2.4" fill={cream} />
+          <circle cx="232" cy="168" r="3" fill={moon} />
+          <circle cx="258" cy="178" r="2.2" fill={rose} />
+          <circle cx="284" cy="138" r="3.6" fill={cream} />
+          <circle cx="310" cy="150" r="2.8" fill={gold} />
+          <circle cx="336" cy="112" r="12" fill="none" stroke="#FFE0BE" strokeOpacity="0.5" />
+          <circle cx="336" cy="112" r="5.5" fill={peach} />
+          <circle cx="362" cy="122" r="3" fill={moon} />
+          {spark(62, 168, 6, gold, 0.75)}
         </g>
       )}
 
       {motif === 'wave' && (
-        <g fill="none" strokeWidth="1.2">
-          {Array.from({ length: 23 }).map((_, i) => {
-            const h = 10 + Math.abs(Math.sin(i * 0.9) * 34) + (i % 5 === 0 ? 14 : 0);
-            const x = 190 + i * 8;
-            return (
-              <rect
-                key={i}
-                x={x}
-                y={112 - h}
-                width="4"
-                height={h * 2}
-                rx="2"
-                fill={i > 7 && i < 14 ? ember : blue}
-                fillOpacity={i > 7 && i < 14 ? 0.85 : 0.45}
-              />
-            );
-          })}
-          <circle cx="76" cy="112" r="26" stroke={blue} strokeOpacity="0.6" />
-          <path d="M68 112 a8 8 0 0 1 8 -8 M76 120 a8 8 0 0 1 -8 -8" stroke={blue} />
-          <path d="M48 112 h8 M96 112 h8" stroke={line} />
+        <g>
+          <g fill="none">
+            <circle cx="96" cy="112" r="30" stroke={cream} strokeOpacity="0.26" />
+            <circle cx="96" cy="112" r="54" stroke={cream} strokeOpacity="0.16" strokeDasharray="2 6" />
+            <circle cx="96" cy="112" r="78" stroke={cream} strokeOpacity="0.1" strokeDasharray="3 8" />
+          </g>
+          <circle cx="96" cy="112" r="46" fill={`url(#${pid}-glow)`} />
+          <circle cx="96" cy="112" r="16" fill={`url(#${pid}-moon)`} />
+          <path
+            d="M188 126 C 200 98, 214 98, 226 126 C 238 154, 252 154, 264 126 C 276 98, 290 98, 302 126 C 314 154, 328 154, 340 126 C 348 108, 360 106, 372 120"
+            fill="none"
+            stroke={cream}
+            strokeOpacity="0.4"
+            strokeLinecap="round"
+          />
+          {[
+            [188, 126, 2.6, gold],
+            [226, 126, 3.4, peach],
+            [264, 126, 2.6, cream],
+            [302, 126, 3.4, rose],
+            [340, 126, 2.6, cream],
+            [372, 120, 3.2, gold],
+          ].map(([x, y, r, c], i) => (
+            <circle key={i} cx={x as number} cy={y as number} r={r as number} fill={c as string} />
+          ))}
+          <circle cx="302" cy="126" r="9" fill="none" stroke={peach} strokeOpacity="0.4" />
+          {spark(340, 190, 5, gold, 0.7)}
         </g>
       )}
 
       {motif === 'pulse' && (
-        <g fill="none" strokeWidth="1.2">
-          <circle cx="292" cy="118" r="16" fill={blue} fillOpacity="0.2" stroke={blue} />
-          <circle cx="292" cy="118" r="38" stroke={blue} strokeOpacity="0.45" strokeDasharray="4 6" />
-          <circle cx="292" cy="118" r="64" stroke={line} />
-          <circle cx="292" cy="118" r="92" stroke={line} strokeOpacity="0.5" />
-          <path d="M270 118 h10 l6 -14 l8 28 l7 -14 h14" stroke={ember} strokeWidth="1.6" />
-          <rect x="46" y="150" width="22" height="22" rx="6" fill={ember} fillOpacity="0.85" />
-          <path d="M52 156 l4 12 l6 -12" stroke="#0C1119" strokeWidth="1.6" />
-          <path d="M80 161 h44 M80 173 h30" stroke={line} />
+        <g>
+          <g fill="none">
+            <circle cx="292" cy="116" r="22" stroke={cream} strokeOpacity="0.42" />
+            <circle cx="292" cy="116" r="48" stroke={cream} strokeOpacity="0.24" strokeDasharray="2 6" />
+            <circle cx="292" cy="116" r="78" stroke={cream} strokeOpacity="0.14" strokeDasharray="3 8" />
+            <circle cx="292" cy="116" r="110" stroke={cream} strokeOpacity="0.08" />
+          </g>
+          <circle cx="292" cy="116" r="48" fill={`url(#${pid}-glow)`} />
+          <circle cx="292" cy="116" r="13" fill={`url(#${pid}-planet)`} />
+          <circle cx="292" cy="116" r="6" fill="none" stroke="#FFE9D2" strokeOpacity="0.65" />
+          {spark(242, 78, 7, gold, 0.9)}
+          {spark(340, 84, 5, rose, 0.9)}
+          {spark(334, 162, 6, moon, 0.85)}
+          {spark(250, 160, 4, gold, 0.75)}
+          {spark(74, 170, 5, gold, 0.6)}
         </g>
       )}
 
       {motif === 'docs' && (
-        <g fill="none" strokeWidth="1.2">
-          <rect x="222" y="64" width="112" height="140" rx="10" stroke={line} />
-          <rect x="238" y="48" width="112" height="140" rx="10" fill="#0D131C" stroke={blue} strokeOpacity="0.55" />
-          <path d="M256 76 h52 M256 92 h74 M256 108 h60 M256 124 h70" stroke={line} />
-          <rect x="256" y="142" width="46" height="10" rx="5" fill={blue} fillOpacity="0.5" />
-          <rect x="256" y="160" width="62" height="10" rx="5" fill={line} />
-          <circle cx="316" cy="128" r="20" fill="#0A0D12" stroke={green} strokeOpacity="0.8" />
-          <path d="M310 128 l4 4 l8 -9" stroke={green} strokeWidth="1.6" />
-          <path d="M44 84 h82 M44 100 h56 M44 116 h68" stroke={line} />
-          <path d="M44 150 l14 -14 l14 14 l-14 14 z" stroke={ember} strokeOpacity="0.8" />
+        <g>
+          <g fill="none">
+            <rect x="236" y="70" width="120" height="150" rx="12" stroke={cream} strokeOpacity="0.18" transform="rotate(6 296 145)" />
+            <rect x="224" y="54" width="120" height="150" rx="12" fill="#121741" stroke={cream} strokeOpacity="0.3" />
+            <path d="M248 104 L282 84 L308 108 L290 142 L258 152 Z" stroke={cream} strokeOpacity="0.4" strokeLinejoin="round" />
+            <circle cx="290" cy="142" r="26" stroke={peach} strokeOpacity="0.45" strokeDasharray="2 5" />
+            <path d="M44 92 h70 M44 108 h48 M44 124 h60" stroke={cream} strokeOpacity="0.24" strokeLinecap="round" />
+          </g>
+          <circle cx="282" cy="84" r="2.8" fill={gold} />
+          <circle cx="308" cy="108" r="2.4" fill={cream} />
+          <circle cx="290" cy="142" r="3.4" fill={peach} />
+          <circle cx="258" cy="152" r="2.6" fill={moon} />
+          <circle cx="248" cy="104" r="2.4" fill={cream} />
+          {spark(70, 178, 9, peach, 0.9)}
+          {spark(338, 196, 5, gold, 0.7)}
         </g>
       )}
     </svg>
