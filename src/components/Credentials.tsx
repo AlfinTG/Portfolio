@@ -9,7 +9,7 @@ export default function Credentials() {
             <b>04 / 04</b> Education, certifications, hackathons
           </p>
           <h2 id="credentials-title" className="sec-title" data-reveal style={{ ['--d' as string]: '70ms' }}>
-            Paperwork that backs the <em>work.</em>
+            What I&rsquo;ve studied, trained in, and <em>entered.</em>
           </h2>
         </div>
 
