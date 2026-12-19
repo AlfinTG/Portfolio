@@ -3,10 +3,10 @@ import { useRevealOnScroll } from './hooks/useRevealOnScroll';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import Ticker from './components/Ticker';
+import Writing from './components/Writing';
 import Work from './components/Work';
 import Events from './components/Events';
 import Journey from './components/Journey';
-import Writing from './components/Writing';
 import Clients from './components/Clients';
 import Services from './components/Services';
 import Contact from './components/Contact';
@@ -21,10 +21,10 @@ function Site() {
       <main id="content">
         <Hero />
         <Ticker />
+        <Writing />
         <Work />
         <Events />
         <Journey />
-        <Writing />
         <Clients />
         <Services />
         <Contact />
