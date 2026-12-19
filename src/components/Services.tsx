@@ -1,0 +1,48 @@
+import { services, tools } from '../data/portfolio';
+
+export default function Services() {
+  return (
+    <section id="services" className="section band-lilac" aria-labelledby="services-title">
+      <div className="wrap">
+        <div className="sec-head">
+          <p className="kicker" data-reveal>
+            06 — Work with me
+          </p>
+          <h2 id="services-title" className="sec-title" data-reveal style={{ ['--d' as string]: '60ms' }}>
+            Open to part-time work <em>alongside my studies.</em>
+          </h2>
+          <p className="sec-note" data-reveal style={{ ['--d' as string]: '120ms' }}>
+            Writing, documentation, teaching support, research help, and entry-level tech support. If you need one of these,
+            tell me what you&rsquo;re working on.
+          </p>
+        </div>
+
+        <div className="service-grid">
+          {services.map((s, i) => (
+            <article key={s.title} className={`service tone-${s.tone}`} data-reveal style={{ ['--d' as string]: `${i * 55}ms` }}>
+              <span className="service-n" aria-hidden="true">
+                0{i + 1}
+              </span>
+              <h3>{s.title}</h3>
+              <p className="service-lead">{s.lead}</p>
+              <ul className="service-list">
+                {s.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+
+        <div className="tools-row" data-reveal>
+          <span className="hand">Tools I reach for:</span>
+          {tools.map((t) => (
+            <span className="tool-pill" key={t}>
+              {t}
+            </span>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
