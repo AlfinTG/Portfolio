@@ -1,5 +1,6 @@
 import { SmoothScrollProvider } from './hooks/smoothScroll';
 import { useRevealOnScroll } from './hooks/useRevealOnScroll';
+import { Connector } from './components/DrawOnScroll';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import Ticker from './components/Ticker';
@@ -21,8 +22,11 @@ function Site() {
         <Hero />
         <Ticker />
         <Writing />
+        <Connector />
         <Work />
+        <Connector />
         <Events />
+        <Connector />
         <Journey />
         <Services />
         <Contact />

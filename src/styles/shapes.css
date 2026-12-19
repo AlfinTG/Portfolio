@@ -1,0 +1,102 @@
+/* ── Irregular shapes (scrapbook + engineering) ───────────── */
+
+/* Cards */
+.pcard { border-radius: 26px 8px 30px 10px; }
+.pcard:nth-child(2n) { border-radius: 10px 28px 8px 32px; }
+.event { border-radius: 24px 6px 28px 12px; }
+.event:nth-child(3n) { border-radius: 8px 26px 12px 30px; }
+.article { border-radius: 22px 6px 26px 10px; }
+.research-card { border-radius: 30px 8px 24px 12px; }
+.record-card { border-radius: 24px 10px 28px 8px; }
+.service { border-radius: 22px 8px 28px 10px; }
+.service:nth-child(2n) { border-radius: 10px 24px 8px 30px; }
+.contact-card { border-radius: 20px 6px 24px 8px; }
+.stat-card { border-radius: 18px 6px 22px 8px; }
+.note-card { border-radius: 24px 8px 20px 12px; }
+.modal-panel { border-radius: 28px 8px 24px 12px; }
+.more-row { border-radius: 8px 4px 8px 4px; }
+
+/* Portraits */
+.hero-portrait { border-radius: 48% 52% 42% 58% / 52% 46% 54% 48%; }
+.contact-portrait { border-radius: 28px 8px 34px 10px; }
+
+/* Buttons and nav */
+.btn { border-radius: 16px 6px 16px 6px; }
+.filter-btn { border-radius: 12px 4px 14px 4px; }
+.tool-pill { border-radius: 12px 4px 12px 4px; }
+.plink { border-radius: 12px 4px 12px 4px; }
+.nav a { border-radius: 12px 4px 12px 4px; }
+.header-cta { border-radius: 14px 4px 14px 4px; }
+.menu-btn { border-radius: 14px 4px 16px 6px; }
+.modal-close { border-radius: 14px 4px 14px 4px; }
+.to-top { border-radius: 6px 3px 6px 3px; }
+
+/* Small chips/tags */
+.r-pill { border-radius: 8px 12px 6px 14px; }
+.pcard-tags span { border-radius: 8px 4px 10px 4px; }
+.event-tag { border-radius: 6px 12px 4px 10px; }
+.ck-key { border-radius: 8px 4px 10px 4px; }
+.mobile-menu a.m-link i {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 2px solid currentColor;
+  border-radius: 10px 4px 12px 4px;
+  margin-right: 12px;
+}
+
+/* Decorative line art in empty space */
+.sec-head {
+  position: relative;
+}
+.sec-head::after {
+  content: '';
+  position: absolute;
+  right: -6px;
+  top: -10px;
+  width: 44px;
+  height: 44px;
+  border: 2px dashed currentColor;
+  border-radius: 12px 4px 14px 6px;
+  transform: rotate(12deg);
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+.section {
+  overflow: hidden;
+}
+.section::before {
+  content: '';
+  position: absolute;
+  left: -28px;
+  bottom: 46px;
+  width: 74px;
+  height: 74px;
+  border: 2px solid currentColor;
+  border-radius: 8px 2px 10px 4px;
+  transform: rotate(18deg);
+  opacity: 0.08;
+  pointer-events: none;
+}
+.section::after {
+  content: '';
+  position: absolute;
+  right: -46px;
+  top: 18%;
+  width: 118px;
+  height: 118px;
+  border-radius: 50%; 
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+/* Keep text safe: cards already have padding; no clip-path on content containers. */
+@media (max-width: 639px) {
+  .section::before,
+  .section::after,
+  .sec-head::after {
+    opacity: 0.05;
+  }
+}
