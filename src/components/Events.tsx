@@ -1,50 +1,46 @@
 import { events } from '../data/portfolio';
-import { CircledNum, StrokeDraw } from './DrawOnScroll';
+import { Tone } from '../data/portfolio';
 
-function StarIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-      <path
-        d="M10 2l2.1 5.4L18 9.5l-5.9 2.1L10 17l-2.1-5.4L2 9.5l5.9-2.1L10 2z"
-        stroke="currentColor"
-        strokeWidth="1.7"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
+const toneClass: Record<Tone, string> = {
+  mustard: 'tone-mustard',
+  rust: 'tone-rust',
+  indigo: 'tone-indigo',
+  teal: 'tone-teal',
+  plum: 'tone-plum',
+  coral: 'tone-coral',
+  mint: 'tone-mint',
+  lilac: 'tone-lilac',
+  sky: 'tone-sky',
+  rose: 'tone-rose',
+  cream: 'tone-cream',
+};
 
-export default function Events() {
+export function Events() {
   return (
-    <section id="events" className="section band-mustard" aria-labelledby="events-title">
-      <div className="wrap">
-        <div className="sec-head">
-          <p className="kicker" data-reveal>
-            <CircledNum n="03" /> Events &amp; hackathons
-          </p>
-          <h2 id="events-title" className="sec-title" data-reveal style={{ ['--d' as string]: '60ms' }}>
-            Rooms full of ideas, <em>and real results.</em>
-          </h2>
-          <StrokeDraw className="sec-draw" viewBox="0 0 240 24" path="M2 13 C 38 5, 82 21, 122 11 S 182 3, 238 13" duration={900} />
-          <p className="sec-note" data-reveal style={{ ['--d' as string]: '120ms' }}>
-            Eight events and competitions so far. Some are finished, one is happening right now — Round 2 of HACKxCRAFT is on
-            20–21 December 2026.
+    <section id="events" className="section events-section">
+      <div className="section-head">
+        <div className="section-num">03</div>
+        <div>
+          <h2 className="section-title">Events &amp; hackathons</h2>
+          <p className="section-sub">
+            Rooms full of ideas, and real results.
           </p>
         </div>
+      </div>
 
-        <div className="event-grid">
-          {events.map((e, i) => (
-            <article key={e.name} className={`event tone-${e.tone}`} data-reveal style={{ ['--d' as string]: `${i * 45}ms` }}>
-              <span className="event-tag">{e.tag}</span>
-              <h3>{e.name}</h3>
-              <p>{e.detail}</p>
-            </article>
-          ))}
-        </div>
+      <p className="events-intro">
+        Ten events and competitions so far. Some are finished, one is happening right now — Round 2 of HACKxCRAFT is on
+        20–21 December 2026.
+      </p>
 
-        <p className="events-note" data-reveal>
-          <StarIcon /> Every one of these is real — ask me about any of them.
-        </p>
+      <div className="events-grid">
+        {events.map((e) => (
+          <article key={e.name} className={`event ${toneClass[e.tone]}`}>
+            <div className="event-tag">{e.tag}</div>
+            <h3 className="event-name">{e.name}</h3>
+            <p className="event-detail">{e.detail}</p>
+          </article>
+        ))}
       </div>
     </section>
   );
