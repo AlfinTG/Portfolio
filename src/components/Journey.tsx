@@ -1,5 +1,6 @@
 import { certifications, chapters, education } from '../data/portfolio';
 import { CircledNum, StrokeDraw } from './DrawOnScroll';
+import { TypeText } from './TypeText';
 
 export default function Journey() {
   return (
@@ -9,13 +10,12 @@ export default function Journey() {
           <p className="kicker" data-reveal>
             <CircledNum n="04" /> How it came together
           </p>
-          <h2 id="journey-title" className="sec-title" data-reveal style={{ ['--d' as string]: '60ms' }}>
-            A few things <em>that really happened.</em>
+          <h2 id="journey-title" className="sec-title" style={{ ['--d' as string]: '60ms' }}>
+            <TypeText text="A few things that really happened." speed={28} pointer />
           </h2>
           <StrokeDraw className="sec-draw" viewBox="0 0 240 24" path="M4 12 C 42 4, 80 20, 120 10 S 180 2, 236 12" duration={900} />
-          <p className="sec-note" data-reveal style={{ ['--d' as string]: '120ms' }}>
-            In the order they happened: a degree, a paper, a publication, a hackathon, and a lot of practice in between. And on
-            the right, the record sheet behind it all.
+          <p className="sec-note" style={{ ['--d' as string]: '120ms' }}>
+            <TypeText text="In the order they happened: a degree, a paper, a publication, a hackathon, and a lot of practice in between. And on the right, the record sheet behind it all." speed={8} />
           </p>
         </div>
 

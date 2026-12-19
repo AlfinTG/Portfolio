@@ -3,6 +3,7 @@ import { categories, profile, type CategoryId } from '../data/portfolio';
 import { moreProjects, projects, type Project } from '../data/projects';
 import { projectDetails, type ProjectDetail } from '../data/projectDetails';
 import { CircledNum, StrokeDraw } from './DrawOnScroll';
+import { TypeText } from './TypeText';
 
 function ArrowUpRight() {
   return (
@@ -210,13 +211,12 @@ export default function Work() {
           <p className="kicker" data-reveal>
             <CircledNum n="02" /> Things I built
           </p>
-          <h2 id="work-title" className="sec-title" data-reveal style={{ ['--d' as string]: '60ms' }}>
-            Made to be used, <em>not just demoed.</em>
+          <h2 id="work-title" className="sec-title" style={{ ['--d' as string]: '60ms' }}>
+            <TypeText text="Made to be used, not just demoed." speed={28} pointer />
           </h2>
           <StrokeDraw className="sec-draw" viewBox="0 0 240 24" path="M4 14 C 44 4, 84 22, 124 12 S 184 4, 236 14" duration={900} />
-          <p className="sec-note" data-reveal style={{ ['--d' as string]: '120ms' }}>
-            Nine projects, all public on GitHub. Click any card for the problem, what I built, how it works, and the
-            evidence. Links go to the live app or the code.
+          <p className="sec-note" style={{ ['--d' as string]: '120ms' }}>
+            <TypeText text="Nine projects, all public on GitHub. Click any card for the problem, what I built, how it works, and the evidence. Links go to the live app or the code." speed={8} />
           </p>
         </div>
 

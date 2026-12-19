@@ -1,6 +1,7 @@
 import { profile } from '../data/portfolio';
 import { useSmoothScroll } from '../hooks/smoothScroll';
 import { StrokeDraw } from './DrawOnScroll';
+import { TypeText } from './TypeText';
 
 function ArrowUpRight() {
   return (
@@ -35,8 +36,8 @@ export default function Hero() {
       <div className="hero-dots" aria-hidden="true" />
       <div className="wrap hero-inner">
         <div>
-          <span className="hero-hey" data-reveal>
-            B.Tech CSE · Indore
+          <span className="hero-hey">
+            <TypeText text="B.Tech CSE · Indore" speed={16} />
           </span>
           <div className="hero-name-row" data-reveal style={{ ['--d' as string]: '40ms' }}>
             <img
@@ -49,7 +50,7 @@ export default function Hero() {
               decoding="async"
             />
             <h1>
-              Alfin Tom George.
+              <TypeText text="Alfin Tom George." speed={32} pointer />
             </h1>
           </div>
           <StrokeDraw
@@ -61,15 +62,15 @@ export default function Hero() {
             style={{ ['--d' as string]: '120ms' }}
           />
 
-          <p className="hero-intro" data-reveal style={{ ['--d' as string]: '170ms' }}>
-            Second-year <strong>Computer Science</strong> student. I write first and build after: a first-author paper, articles
-            on AI and teaching, and civic tools I put together late at night at my hostel desk. My rule is simple — show the
-            evidence, explain it clearly, and keep the facts honest.
+          <p className="hero-intro" style={{ ['--d' as string]: '170ms' }}>
+            <TypeText text="Second-year Computer Science student. I write first and build after: a first-author paper, articles on AI and teaching, and civic tools I put together late at night at my hostel desk. My rule is simple — show the evidence, explain it clearly, and keep the facts honest." speed={8} />
           </p>
 
-          <ul className="hero-lines" data-reveal style={{ ['--d' as string]: '230ms' }} aria-label="In short">
+          <ul className="hero-lines" style={{ ['--d' as string]: '230ms' }} aria-label="In short">
             {profile.lines.map((line) => (
-              <li key={line}>{line}</li>
+              <li key={line}>
+                <TypeText text={line} speed={12} />
+              </li>
             ))}
           </ul>
 

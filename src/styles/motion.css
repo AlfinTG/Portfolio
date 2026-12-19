@@ -1,3 +1,51 @@
+/* ── Typing animation ─────────────────────────────────────── */
+.type-wrap {
+  position: relative;
+  display: inline;
+}
+.type-source {
+  opacity: 0;
+}
+.type-typed {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  white-space: pre-wrap;
+}
+.type-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  background: currentColor;
+  vertical-align: text-bottom;
+  animation: caretBlink 1s steps(2) infinite;
+}
+.type-pointer {
+  display: inline-block;
+  margin-left: 4px;
+  vertical-align: middle;
+  color: currentColor;
+}
+@keyframes caretBlink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .type-caret,
+  .type-pointer {
+    display: none;
+  }
+  .type-source {
+    opacity: 1 !important;
+  }
+  .type-typed {
+    display: none;
+  }
+}
+
 /* ── Motion layer: drawn strokes ───────────────────────────── */
 .draw-svg {
   display: block;
@@ -69,7 +117,7 @@
   height: 18px;
 }
 
- media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) {
   .draw-pointer,
   .draw-spark {
     opacity: 0 !important;

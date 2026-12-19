@@ -87,7 +87,8 @@
   top: 18%;
   width: 118px;
   height: 118px;
-  border-radius: 50%; 
+  border: 2px dashed currentColor;
+  border-radius: 50%;
   opacity: 0.08;
   pointer-events: none;
 }
@@ -100,3 +101,7 @@
     opacity: 0.05;
   }
 }
+
+/* final plain-radius fixes */
+.menu-btn span { border-radius: 4px 1px 5px 2px; }
+:focus-visible { border-radius: 8px 3px 10px 4px; }

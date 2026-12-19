@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { contactKeys, profile } from '../data/portfolio';
 import { useSmoothScroll } from '../hooks/smoothScroll';
 import { CircledNum, StrokeDraw } from './DrawOnScroll';
+import { TypeText } from './TypeText';
 
 const goText: Record<string, string> = {
   Email: 'Write to me ↗',
@@ -37,15 +38,14 @@ export default function Contact() {
         <p className="kicker" data-reveal>
           <CircledNum n="06" /> Say hi
         </p>
-        <h2 id="contact-title" className="contact-title" data-reveal style={{ ['--d' as string]: '60ms' }}>
-          Let&rsquo;s make something <em>useful.</em>
+        <h2 id="contact-title" className="contact-title" style={{ ['--d' as string]: '60ms' }}>
+          <TypeText text="Let’s make something useful." speed={28} pointer />
         </h2>
-        <p className="contact-hand" data-reveal style={{ ['--d' as string]: '110ms' }}>
-          I usually reply after class.
+        <p className="contact-hand" style={{ ['--d' as string]: '110ms' }}>
+          <TypeText text="I usually reply after class." speed={12} />
         </p>
-        <p className="contact-note" data-reveal style={{ ['--d' as string]: '160ms' }}>
-          I&rsquo;m in Indore, open to part-time work, research help, and interesting projects. Email is the fastest way to
-          reach me.
+        <p className="contact-note" style={{ ['--d' as string]: '160ms' }}>
+          <TypeText text="I’m in Indore, open to part-time work, research help, and interesting projects. Email is the fastest way to reach me." speed={8} />
         </p>
         <StrokeDraw
           className="closing-draw"
@@ -65,9 +65,11 @@ export default function Contact() {
             decoding="async"
           />
           <div className="contact-about-text">
-            <p className="contact-about-name">Alfin Tom George</p>
+            <p className="contact-about-name">
+              <TypeText text="Alfin Tom George" speed={16} />
+            </p>
             <p className="contact-about-intro">
-              Second-year Computer Science student in Indore. I write first and build after, and I keep the facts honest.
+              <TypeText text="Second-year Computer Science student in Indore. I write first and build after, and I keep the facts honest." speed={8} />
             </p>
           </div>
         </div>

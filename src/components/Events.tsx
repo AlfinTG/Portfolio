@@ -1,5 +1,6 @@
 import { events } from '../data/portfolio';
 import { CircledNum, StrokeDraw } from './DrawOnScroll';
+import { TypeText } from './TypeText';
 
 function StarIcon() {
   return (
@@ -22,13 +23,12 @@ export default function Events() {
           <p className="kicker" data-reveal>
             <CircledNum n="03" /> Events &amp; hackathons
           </p>
-          <h2 id="events-title" className="sec-title" data-reveal style={{ ['--d' as string]: '60ms' }}>
-            Rooms full of ideas, <em>and real results.</em>
+          <h2 id="events-title" className="sec-title" style={{ ['--d' as string]: '60ms' }}>
+            <TypeText text="Rooms full of ideas, and real results." speed={28} pointer />
           </h2>
           <StrokeDraw className="sec-draw" viewBox="0 0 240 24" path="M2 13 C 38 5, 82 21, 122 11 S 182 3, 238 13" duration={900} />
-          <p className="sec-note" data-reveal style={{ ['--d' as string]: '120ms' }}>
-            Ten events and competitions so far. Some are finished, one is happening right now — Round 2 of HACKxCRAFT is on
-            20–21 December 2026.
+          <p className="sec-note" style={{ ['--d' as string]: '120ms' }}>
+            <TypeText text="Ten events and competitions so far. Some are finished, one is happening right now — Round 2 of HACKxCRAFT is on 20–21 December 2026." speed={8} />
           </p>
         </div>
 

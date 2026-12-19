@@ -1,5 +1,6 @@
 import { articles, research } from '../data/portfolio';
 import { CircledNum, StrokeDraw } from './DrawOnScroll';
+import { TypeText } from './TypeText';
 
 function ArrowUpRight() {
   return (
@@ -26,13 +27,12 @@ export default function Writing() {
           <p className="kicker" data-reveal>
             <CircledNum n="01" /> Writing &amp; research
           </p>
-          <h2 id="writing-title" className="sec-title" data-reveal style={{ ['--d' as string]: '60ms' }}>
-            I write first. <em>Then I build it.</em>
+          <h2 id="writing-title" className="sec-title" style={{ ['--d' as string]: '60ms' }}>
+            <TypeText text="I write first. Then I build it." speed={28} pointer />
           </h2>
           <StrokeDraw className="sec-draw" viewBox="0 0 240 24" path="M2 12 C 40 4, 80 20, 120 10 S 180 2, 238 12" duration={900} />
-          <p className="sec-note" data-reveal style={{ ['--d' as string]: '120ms' }}>
-            Everything here starts on paper: a first-author paper presented at RAMSITA-2026, an article about AI and teaching,
-            and an essay on quantum machine learning.
+          <p className="sec-note" style={{ ['--d' as string]: '120ms' }}>
+            <TypeText text="Everything here starts on paper: a first-author paper presented at RAMSITA-2026, an article about AI and teaching, and an essay on quantum machine learning." speed={8} />
           </p>
         </div>
 
@@ -42,7 +42,9 @@ export default function Writing() {
             <span className="r-pill">RAMSITA-2026</span>
             <span className="r-pill">Advances in Intelligent Systems Research</span>
           </div>
-          <h3 id="research-title">{research.title}</h3>
+          <h3 id="research-title">
+            <TypeText text={research.title} speed={20} />
+          </h3>
           <p className="r-note">
             Presented at the 2nd International Conference on Recent Advancement and Modernization in Sustainable Intelligent
             Technologies &amp; Applications, and published in the conference proceedings. It is my first paper as first author,
@@ -80,7 +82,9 @@ export default function Writing() {
           {articles.map((a, i) => (
             <article key={a.title} className="article" data-reveal style={{ ['--d' as string]: `${i * 90}ms` }}>
               <span className="article-outlet">{a.outlet}</span>
-              <h3>{a.title}</h3>
+              <h3>
+                <TypeText text={a.title} speed={20} />
+              </h3>
               <p className="article-note">{a.note}</p>
               {a.href ? (
                 <a className="plink article-foot" href={a.href} target="_blank" rel="noreferrer">
