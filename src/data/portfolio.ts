@@ -34,7 +34,6 @@ export const navItems = [
   { id: 'work', label: 'Work' },
   { id: 'events', label: 'Events' },
   { id: 'journey', label: 'Journey' },
-  { id: 'clients', label: 'Clients' },
   { id: 'services', label: 'Services' },
   { id: 'contact', label: 'Contact' },
 ];
@@ -199,27 +198,6 @@ export const articles = [
   },
 ];
 
-export const clientWork: { name: string; note: string; url: string; tone: Tone }[] = [
-  {
-    name: 'Mangosteen Cafe',
-    note: 'Pitch site · Indore',
-    url: 'https://mangosteen-cafe-wgn1bf.freebuff.site',
-    tone: 'rust',
-  },
-  {
-    name: 'Eminent Dental Clinic',
-    note: 'Pitch site · Indore',
-    url: 'https://eminent-dental-clinic-sdrgnm-preview.freebuff.site/',
-    tone: 'mustard',
-  },
-  {
-    name: 'Rediscover Aesthetics',
-    note: 'Pitch site · Indore',
-    url: 'https://rediscover-aesthetics-3b1jnn-preview.freebuff.site/',
-    tone: 'teal',
-  },
-];
-
 export const services = [
   {
     title: 'Writing & Editing',
@@ -240,6 +218,12 @@ export const services = [
     tone: 'rust' as Tone,
   },
   {
+    title: 'Documentation',
+    lead: 'Clear records of what a project does, how it works, and how to use it.',
+    items: ['Technical and academic docs', 'Step-by-step explanations', 'Learning notes', 'Attention to detail'],
+    tone: 'teal' as Tone,
+  },
+  {
     title: 'Research Help',
     lead: 'Reading, summarising, and structuring research into something people can follow.',
     items: ['Research assistance', 'Summarising complex topics', 'Structuring reports', 'Presentation support'],
@@ -247,7 +231,7 @@ export const services = [
   },
   {
     title: 'Entry-Level Tech Support',
-    lead: 'Hands-on help across civic tech, accessibility, productivity, and AI-enabled workflows.',
+    lead: 'I help with hands-on tech tasks across civic tech, accessibility, productivity, and AI-enabled workflows.',
     items: ['C++ and Python fundamentals', 'Data structures and algorithms', 'AI-assisted workflows', 'Basic full-stack builds'],
     tone: 'plum' as Tone,
   },
