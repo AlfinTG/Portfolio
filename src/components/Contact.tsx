@@ -31,7 +31,7 @@ export default function Contact() {
   }, []);
 
   return (
-    <section id="contact" className="section band-ink contact" aria-labelledby="contact-title">
+    <section id="contact" className="section band-navy contact" aria-labelledby="contact-title">
       <div className="wrap">
         <p className="kicker" data-reveal>
           07 — Say hi
@@ -61,7 +61,16 @@ export default function Contact() {
                 {c.key}
               </span>
               <span className="ck-label">{c.label}</span>
-              <span className="ck-value">{c.value}</span>
+              <span className="ck-value">
+                {c.value.includes('@') ? (
+                  <>
+                    {c.value.split('@')[0]}@<wbr />
+                    {c.value.split('@')[1]}
+                  </>
+                ) : (
+                  c.value
+                )}
+              </span>
               <span className="ck-go">{goText[c.label]}</span>
             </a>
           ))}

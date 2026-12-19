@@ -19,17 +19,18 @@ function MedalIcon() {
 
 export default function Writing() {
   return (
-    <section id="writing" className="section band-forest" aria-labelledby="writing-title">
+    <section id="writing" className="section band-indigo" aria-labelledby="writing-title">
       <div className="wrap">
         <div className="sec-head">
           <p className="kicker" data-reveal>
-            04 — Writing &amp; research
+            01 — Writing &amp; research
           </p>
           <h2 id="writing-title" className="sec-title" data-reveal style={{ ['--d' as string]: '60ms' }}>
-            I write things. <em>Sometimes they get published.</em>
+            I write first. <em>Then I build it.</em>
           </h2>
           <p className="sec-note" data-reveal style={{ ['--d' as string]: '120ms' }}>
-            One conference paper, one article about AI and teaching, and an essay on quantum machine learning.
+            Everything here starts on paper: a first-author paper presented at RAMSITA-2026, an article about AI and teaching,
+            and an essay on quantum machine learning.
           </p>
         </div>
 
@@ -42,7 +43,8 @@ export default function Writing() {
           <h3 id="research-title">{research.title}</h3>
           <p className="r-note">
             Presented at the 2nd International Conference on Recent Advancement and Modernization in Sustainable Intelligent
-            Technologies &amp; Applications, and published in the conference proceedings.
+            Technologies &amp; Applications, and published in the conference proceedings. It is my first paper as first author,
+            and the one I am proudest of.
           </p>
           <dl className="r-meta">
             <div>
