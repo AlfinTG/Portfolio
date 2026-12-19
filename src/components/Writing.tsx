@@ -19,7 +19,7 @@ function MedalIcon() {
 
 export default function Writing() {
   return (
-    <section id="writing" className="section band-indigo" aria-labelledby="writing-title">
+    <section id="writing" className="section band-forest" aria-labelledby="writing-title">
       <div className="wrap">
         <div className="sec-head">
           <p className="kicker" data-reveal>

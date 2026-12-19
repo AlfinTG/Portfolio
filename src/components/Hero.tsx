@@ -37,9 +37,20 @@ export default function Hero() {
           <span className="hero-hey" data-reveal>
             B.Tech CSE · Indore
           </span>
-          <h1 data-reveal style={{ ['--d' as string]: '60ms' }}>
-            Alfin Tom George.
-          </h1>
+          <div className="hero-name-row" data-reveal style={{ ['--d' as string]: '40ms' }}>
+            <img
+              className="hero-portrait"
+              src="/alfin-portrait.jpg"
+              alt="Alfin Tom George"
+              width={88}
+              height={88}
+              loading="eager"
+              decoding="async"
+            />
+            <h1>
+              Alfin Tom George.
+            </h1>
+          </div>
           <svg className="squiggle" viewBox="0 0 230 18" fill="none" aria-hidden="true" data-reveal style={{ ['--d' as string]: '120ms' }}>
             <path d="M4 11 C 28 3, 48 16, 76 9 S 124 3, 150 10 S 194 15, 226 7" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
           </svg>

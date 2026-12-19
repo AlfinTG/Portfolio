@@ -31,7 +31,7 @@ export default function Contact() {
   }, []);
 
   return (
-    <section id="contact" className="section band-navy contact" aria-labelledby="contact-title">
+    <section id="contact" className="section band-teal contact" aria-labelledby="contact-title">
       <div className="wrap">
         <p className="kicker" data-reveal>
           07 — Say hi
@@ -46,6 +46,24 @@ export default function Contact() {
           I&rsquo;m in Indore, open to part-time work, research help, and interesting projects. Email is the fastest way to
           reach me.
         </p>
+
+        <div className="contact-about" data-reveal style={{ ['--d' as string]: '200ms' }}>
+          <img
+            className="contact-portrait"
+            src="/alfin-portrait.jpg"
+            alt="Alfin Tom George"
+            width={160}
+            height={160}
+            loading="lazy"
+            decoding="async"
+          />
+          <div className="contact-about-text">
+            <p className="contact-about-name">Alfin Tom George</p>
+            <p className="contact-about-intro">
+              Second-year Computer Science student in Indore. I write first and build after, and I keep the facts honest.
+            </p>
+          </div>
+        </div>
 
         <div className="contact-cards">
           {contactKeys.map((c, i) => (
