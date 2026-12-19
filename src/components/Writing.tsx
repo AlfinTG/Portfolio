@@ -1,4 +1,5 @@
 import { articles, research } from '../data/portfolio';
+import { CircledNum, StrokeDraw } from './DrawOnScroll';
 
 function ArrowUpRight() {
   return (
@@ -23,11 +24,12 @@ export default function Writing() {
       <div className="wrap">
         <div className="sec-head">
           <p className="kicker" data-reveal>
-            01 — Writing &amp; research
+            <CircledNum n="01" /> Writing &amp; research
           </p>
           <h2 id="writing-title" className="sec-title" data-reveal style={{ ['--d' as string]: '60ms' }}>
             I write first. <em>Then I build it.</em>
           </h2>
+          <StrokeDraw className="sec-draw" viewBox="0 0 240 24" path="M2 12 C 40 4, 80 20, 120 10 S 180 2, 238 12" duration={900} />
           <p className="sec-note" data-reveal style={{ ['--d' as string]: '120ms' }}>
             Everything here starts on paper: a first-author paper presented at RAMSITA-2026, an article about AI and teaching,
             and an essay on quantum machine learning.

@@ -1,5 +1,6 @@
 import { profile } from '../data/portfolio';
 import { useSmoothScroll } from '../hooks/smoothScroll';
+import { StrokeDraw } from './DrawOnScroll';
 
 function ArrowUpRight() {
   return (
@@ -51,9 +52,14 @@ export default function Hero() {
               Alfin Tom George.
             </h1>
           </div>
-          <svg className="squiggle" viewBox="0 0 230 18" fill="none" aria-hidden="true" data-reveal style={{ ['--d' as string]: '120ms' }}>
-            <path d="M4 11 C 28 3, 48 16, 76 9 S 124 3, 150 10 S 194 15, 226 7" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
-          </svg>
+          <StrokeDraw
+            className="squiggle"
+            viewBox="0 0 230 18"
+            path="M4 11 C 28 3, 48 16, 76 9 S 124 3, 150 10 S 194 15, 226 7"
+            duration={900}
+            data-reveal
+            style={{ ['--d' as string]: '120ms' }}
+          />
 
           <p className="hero-intro" data-reveal style={{ ['--d' as string]: '170ms' }}>
             Second-year <strong>Computer Science</strong> student. I write first and build after: a first-author paper, articles

@@ -1,4 +1,5 @@
 import { certifications, chapters, education } from '../data/portfolio';
+import { CircledNum, StrokeDraw } from './DrawOnScroll';
 
 export default function Journey() {
   return (
@@ -6,11 +7,12 @@ export default function Journey() {
       <div className="wrap">
         <div className="sec-head">
           <p className="kicker" data-reveal>
-            04 — How it came together
+            <CircledNum n="04" /> How it came together
           </p>
           <h2 id="journey-title" className="sec-title" data-reveal style={{ ['--d' as string]: '60ms' }}>
             A few things <em>that really happened.</em>
           </h2>
+          <StrokeDraw className="sec-draw" viewBox="0 0 240 24" path="M4 12 C 42 4, 80 20, 120 10 S 180 2, 236 12" duration={900} />
           <p className="sec-note" data-reveal style={{ ['--d' as string]: '120ms' }}>
             In the order they happened: a degree, a paper, a publication, a hackathon, and a lot of practice in between. And on
             the right, the record sheet behind it all.

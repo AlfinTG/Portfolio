@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { contactKeys, profile } from '../data/portfolio';
 import { useSmoothScroll } from '../hooks/smoothScroll';
+import { CircledNum, StrokeDraw } from './DrawOnScroll';
 
 const goText: Record<string, string> = {
   Email: 'Write to me ↗',
@@ -34,7 +35,7 @@ export default function Contact() {
     <section id="contact" className="section band-teal contact" aria-labelledby="contact-title">
       <div className="wrap">
         <p className="kicker" data-reveal>
-          06 — Say hi
+          <CircledNum n="06" /> Say hi
         </p>
         <h2 id="contact-title" className="contact-title" data-reveal style={{ ['--d' as string]: '60ms' }}>
           Let&rsquo;s make something <em>useful.</em>
@@ -46,6 +47,12 @@ export default function Contact() {
           I&rsquo;m in Indore, open to part-time work, research help, and interesting projects. Email is the fastest way to
           reach me.
         </p>
+        <StrokeDraw
+          className="closing-draw"
+          viewBox="0 0 420 160"
+          path="M12 12 C 90 120, 170 24, 250 110 S 330 24, 408 126"
+          duration={1500}
+        />
 
         <div className="contact-about" data-reveal style={{ ['--d' as string]: '200ms' }}>
           <img
