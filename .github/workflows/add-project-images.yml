@@ -32,6 +32,7 @@ jobs:
           ls -la
       - name: Build web images
         run: |
+          mkdir -p public/projects
           cat > ./web-images.cjs <<'JS'
           const sharp = require('sharp');
           const fs = require('fs');
