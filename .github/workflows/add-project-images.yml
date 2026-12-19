@@ -64,6 +64,5 @@ jobs:
             cp /tmp/build.log debug-build-log.txt
             git add debug-build-log.txt
           fi
-          git rm .github/workflows/add-project-images.yml
           git commit -m "feat: add 19 real project screenshots to public/projects"
           git push
