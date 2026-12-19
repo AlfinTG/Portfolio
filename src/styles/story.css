@@ -26,8 +26,8 @@
   line-height: 1.5;
 }
 .r-pill-solid {
-  background: #b83a12;
-  color: #fff8ef;
+  background: #d9b45b;
+  color: #123b2a;
 }
 .research-card h3 {
   font-size: clamp(1.8rem, 3.4vw, 2.75rem);
@@ -302,104 +302,6 @@
   font-size: 12.5px;
   line-height: 1.5;
   color: #4a4860;
-}
-
-/* ── Clients: sage room, browser-style cards ───────────────── */
-.client-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 20px;
-}
-.client {
-  display: flex;
-  flex-direction: column;
-  background: #fffdf6;
-  color: #14261b;
-  border: 2px solid #14261b;
-  border-radius: 18px;
-  box-shadow: 5px 5px 0 #14261b;
-  overflow: hidden;
-  transition:
-    transform 0.35s var(--spring),
-    box-shadow 0.35s var(--spring);
-}
-.client:hover {
-  transform: translate(-3px, -3px);
-  box-shadow: 8px 8px 0 #14261b;
-}
-.client-bar {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 9px 13px;
-  background: var(--tone);
-  color: var(--tone-ink);
-  border-bottom: 2px solid #14261b;
-}
-.client-bar i {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  border: 1.5px solid #14261b;
-  background: #fffdf6;
-}
-.client-url {
-  margin-left: 6px;
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.client-body {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  flex: 1;
-  padding: 20px;
-}
-.client-mark {
-  width: 52px;
-  height: 52px;
-  border-radius: 14px;
-  border: 2px solid #14261b;
-  background: var(--tone);
-  color: var(--tone-ink);
-  display: grid;
-  place-items: center;
-  font-family: var(--font-display);
-  font-size: 26px;
-  font-weight: 700;
-  line-height: 1;
-}
-.client h3 {
-  font-size: 1.5rem;
-  font-weight: 650;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
-}
-.client-note {
-  font-size: 13.5px;
-  font-weight: 600;
-  color: #2c4a2a;
-}
-.client .plink {
-  align-self: flex-start;
-  margin-top: auto;
-}
-.client-foot {
-  margin-top: auto;
-  padding-top: 8px;
-}
-.clients-note {
-  margin-top: 26px;
-  font-family: var(--font-hand);
-  font-size: 1.4rem;
-  font-weight: 600;
-  color: #14261b;
-  transform: rotate(-1.5deg);
-  display: inline-block;
 }
 
 /* ── Services: lilac room ──────────────────────────────────── */
