@@ -34,7 +34,7 @@ export default function Contact() {
     <section id="contact" className="section band-teal contact" aria-labelledby="contact-title">
       <div className="wrap">
         <p className="kicker" data-reveal>
-          07 — Say hi
+          06 — Say hi
         </p>
         <h2 id="contact-title" className="contact-title" data-reveal style={{ ['--d' as string]: '60ms' }}>
           Let&rsquo;s make something <em>useful.</em>

@@ -6,7 +6,7 @@ export default function Services() {
       <div className="wrap">
         <div className="sec-head">
           <p className="kicker" data-reveal>
-            06 — Work with me
+            05 — Work with me
           </p>
           <h2 id="services-title" className="sec-title" data-reveal style={{ ['--d' as string]: '60ms' }}>
             Open to part-time work <em>alongside my studies.</em>

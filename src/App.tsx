@@ -7,7 +7,6 @@ import Writing from './components/Writing';
 import Work from './components/Work';
 import Events from './components/Events';
 import Journey from './components/Journey';
-import Clients from './components/Clients';
 import Services from './components/Services';
 import Contact from './components/Contact';
 
@@ -25,7 +24,6 @@ function Site() {
         <Work />
         <Events />
         <Journey />
-        <Clients />
         <Services />
         <Contact />
       </main>
