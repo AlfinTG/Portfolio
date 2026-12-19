@@ -46,6 +46,23 @@
   margin-top: 20px;
 }
 
+.pcard-shot-frame {
+  margin: -6px -6px 4px;
+  border: 2px solid #0b1214;
+  border-radius: 16px 4px 16px 4px;
+  overflow: hidden;
+  background: #0b1214;
+  box-shadow: 3px 3px 0 #0b1214;
+}
+.pcard-shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center top;
+}
+
 .pcard {
   position: relative;
   display: flex;

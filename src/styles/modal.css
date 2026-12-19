@@ -35,6 +35,57 @@
   to { opacity: 1; transform: none; }
 }
 
+.modal-shot-frame {
+  margin-bottom: 18px;
+  border: 2px solid #1b1838;
+  border-radius: 16px 4px 16px 4px;
+  overflow: hidden;
+  background: #1b1838;
+  box-shadow: 4px 4px 0 #14183c;
+}
+.modal-shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center top;
+}
+.modal-shot-caption {
+  margin: 0;
+  padding: 8px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #fbf3e4;
+  background: #1b1838;
+}
+.modal-shot-gallery {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.modal-shot-figure {
+  margin: 0;
+  border: 2px solid #1b1838;
+  border-radius: 14px 4px 14px 4px;
+  overflow: hidden;
+  background: #1b1838;
+}
+.modal-shot-figure figcaption {
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fbf3e4;
+  background: #1b1838;
+}
+
+@media (min-width: 640px) {
+  .modal-shot-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .modal-head {
   display: flex;
   align-items: flex-start;

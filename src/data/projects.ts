@@ -1,5 +1,11 @@
 import type { Tone, CategoryId } from './portfolio';
 
+export type ProjectScreenshot = {
+  src: string;
+  alt: string;
+  caption?: string;
+};
+
 export type Project = {
   id: string;
   title: string;
@@ -12,6 +18,7 @@ export type Project = {
   demo?: string;
   tone: Tone;
   featured?: boolean;
+  screenshots?: ProjectScreenshot[];
 };
 
 export const projects: Project[] = [
@@ -39,6 +46,9 @@ export const projects: Project[] = [
     tags: ['FinTech', 'Scam detection', 'Hackathon build'],
     repo: 'https://github.com/AlfinTG/SIFT',
     demo: 'https://sift-64rl.onrender.com',
+    screenshots: [
+      { src: '/projects/sift-1.png', alt: 'SIFT home page screenshot', caption: 'Live home page' },
+    ],
     tone: 'indigo',
     featured: true,
   },
@@ -53,6 +63,9 @@ export const projects: Project[] = [
     tags: ['Hotel tech', 'MERN', 'Web app'],
     repo: 'https://github.com/AlfinTG/HotelPro',
     demo: 'https://hotelpro-s7js.onrender.com',
+    screenshots: [
+      { src: '/projects/hotelpro-1.png', alt: 'HotelPro guest home page screenshot', caption: 'Live guest home page' },
+    ],
     tone: 'mustard',
     featured: true,
   },
@@ -67,6 +80,9 @@ export const projects: Project[] = [
     tags: ['GovTech', 'NLP', 'Analytics'],
     repo: 'https://github.com/AlfinTG/NIVARA',
     demo: 'https://nivara-sigma-two.vercel.app',
+    screenshots: [
+      { src: '/projects/nivara-1.png', alt: 'NIVARA sign-in page screenshot', caption: 'Sign-in screen (synthetic demo accounts)' },
+    ],
     tone: 'teal',
     featured: true,
   },
@@ -93,6 +109,9 @@ export const projects: Project[] = [
     tags: ['Customer analytics', 'Sentiment'],
     repo: 'https://github.com/AlfinTG/SignalIQ',
     demo: 'https://signal-iq-hazel.vercel.app',
+    screenshots: [
+      { src: '/projects/signaliq-1.png', alt: 'SignalIQ sign-in page screenshot', caption: 'Sign-in screen' },
+    ],
     tone: 'sky',
   },
   {
@@ -117,6 +136,9 @@ export const projects: Project[] = [
     facts: ['Visual + vibration alerts', 'Progressive Web App'],
     tags: ['Accessibility', 'Prototype'],
     repo: 'https://github.com/AlfinTG/SAVRA',
+    screenshots: [
+      { src: '/projects/savra-1.png', alt: 'SAVRA Command Center screenshot', caption: 'Prototype Command Center' },
+    ],
     tone: 'cream',
   },
   {
@@ -133,12 +155,19 @@ export const projects: Project[] = [
   },
 ];
 
-export const moreProjects = [
+export type MoreProject = {
+  id: string;
+  name: string;
+  note: string;
+  repo: string;
+  screenshots?: ProjectScreenshot[];
+};
+
+export const moreProjects: MoreProject[] = [
   { id: 'civiclens', name: 'CivicLens', note: 'Public-infrastructure reporting', repo: 'https://github.com/AlfinTG/CivicLens' },
   { id: 'careerx', name: 'CareerX', note: 'Career-path simulator', repo: 'https://github.com/AlfinTG/CareerX' },
   { id: 'argus', name: 'ARGUS', note: 'Approval and compliance intelligence', repo: 'https://github.com/AlfinTG/ARGUS' },
   { id: 'space-war', name: 'Space-War', note: 'Python game', repo: 'https://github.com/AlfinTG/Space-War' },
   { id: 'kit', name: 'KIT', note: 'Voice-first personal assistant', repo: 'https://github.com/AlfinTG/KIT' },
 ];
-
 

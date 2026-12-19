@@ -14,6 +14,7 @@ function ArrowUpRight() {
 }
 
 function ProjectCard({ project, delay, onOpen }: { project: Project; delay: number; onOpen: (id: string) => void }) {
+  const shot = project.screenshots?.[0];
   return (
     <article
       className={`pcard tilt-card tone-${project.tone}`}
@@ -29,6 +30,19 @@ function ProjectCard({ project, delay, onOpen }: { project: Project; delay: numb
         }
       }}
     >
+      {shot && (
+        <div className="pcard-shot-frame">
+          <img
+            className="pcard-shot"
+            src={shot.src}
+            alt={shot.alt}
+            width={1280}
+            height={720}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      )}
       <div className="pcard-top">
         <span className="pcard-kind">{project.kind}</span>
       </div>
@@ -72,6 +86,8 @@ function DetailSection({ title, text }: { title: string; text: string }) {
 function ProjectModal({ detail, onClose }: { detail: ProjectDetail; onClose: () => void }) {
   const closeRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  const project = projects.find((p) => p.id === detail.id) ?? moreProjects.find((p) => p.id === detail.id);
+  const shots = project?.screenshots ?? [];
 
   useEffect(() => {
     const previouslyFocused = document.activeElement as HTMLElement | null;
@@ -117,6 +133,38 @@ function ProjectModal({ detail, onClose }: { detail: ProjectDetail; onClose: () 
         aria-labelledby="modal-title"
         onClick={(e) => e.stopPropagation()}
       >
+        {shots.length > 0 && (
+          <div className="modal-shot-frame">
+            <img
+              className="modal-shot"
+              src={shots[0].src}
+              alt={shots[0].alt}
+              width={1280}
+              height={720}
+              loading="eager"
+              decoding="async"
+            />
+            {shots[0].caption && <p className="modal-shot-caption">{shots[0].caption}</p>}
+          </div>
+        )}
+        {shots.length > 1 && (
+          <div className="modal-shot-gallery">
+            {shots.slice(1).map((shot) => (
+              <figure key={shot.src} className="modal-shot-figure">
+                <img
+                  className="modal-shot"
+                  src={shot.src}
+                  alt={shot.alt}
+                  width={1280}
+                  height={720}
+                  loading="lazy"
+                  decoding="async"
+                />
+                {shot.caption && <figcaption>{shot.caption}</figcaption>}
+              </figure>
+            ))}
+          </div>
+        )}
         <div className="modal-head">
           <div>
             <p className="modal-kicker">Project detail</p>
@@ -180,6 +228,7 @@ export default function Work() {
   const featured = filter === 'all' ? visible.filter((p) => p.featured) : [];
   const rest = filter === 'all' ? visible.filter((p) => !p.featured) : visible;
 
+  // Deep link: #project-sift opens that detail view.
   useEffect(() => {
     const fromHash = () => {
       const m = window.location.hash.match(/^#project-(.+)$/);
