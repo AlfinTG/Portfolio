@@ -1,0 +1,76 @@
+/* CSS-only 3D */
+main#content {
+  perspective: 1300px;
+  transform-style: preserve-3d;
+}
+
+.section {
+  transform-style: preserve-3d;
+}
+
+.tilt-card {
+  transform-style: preserve-3d;
+  transition:
+    transform 0.35s var(--ease),
+    box-shadow 0.35s var(--spring);
+  will-change: transform;
+}
+.tilt-card:hover {
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(6px);
+  box-shadow: 10px 10px 0 #0b0d1f;
+}
+
+.hero-inner {
+  perspective: 1100px;
+  transform-style: preserve-3d;
+}
+.hero-portrait {
+  transform: translateZ(18px);
+}
+.place-tag {
+  transform: translateZ(10px) rotate(-2deg);
+}
+.note-card {
+  transform: rotate(1.4deg) translateZ(14px);
+}
+.stat-card {
+  transform: rotate(-2deg) translateZ(10px);
+}
+
+.hero-dots {
+  transform: translate3d(0, calc(var(--scroll, 0px) * 0.08px), 0);
+}
+
+.sec-title {
+  transform-origin: center bottom;
+}
+
+.closing-draw {
+  transform: translateZ(8px);
+}
+
+/* Touch: scroll-based parallax only, no hover tilt */
+@media (hover: none), (pointer: coarse) {
+  .tilt-card:hover {
+    transform: none;
+  }
+  .tilt-card {
+    transform: rotateX(calc(var(--scroll, 0px) * 0.002deg)) rotateY(0deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main#content,
+  .section,
+  .tilt-card,
+  .hero-inner {
+    perspective: none;
+    transform-style: flat;
+  }
+  .tilt-card:hover {
+    transform: none;
+  }
+  .hero-dots {
+    transform: none;
+  }
+}

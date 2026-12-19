@@ -233,7 +233,8 @@ ul {
 /* ── Scroll reveal ─────────────────────────────────────────── */
 .js [data-reveal] {
   opacity: 0;
-  transform: translate3d(0, 22px, 0);
+  transform: translate3d(0, 24px, 0) rotateX(8deg);
+  transform-origin: center bottom;
   transition:
     opacity 0.8s var(--ease),
     transform 0.8s var(--ease);

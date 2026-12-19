@@ -1,7 +1,9 @@
 /* ── Typing animation ─────────────────────────────────────── */
 .type-wrap {
   position: relative;
-  display: inline;
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: baseline;
 }
 .type-source {
   opacity: 0;
@@ -9,8 +11,30 @@
 .type-typed {
   position: absolute;
   inset: 0;
+  width: 100%;
   pointer-events: none;
   white-space: pre-wrap;
+}
+.type-ring {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 4px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  vertical-align: middle;
+  animation: typeRing 0.45s var(--ease) forwards;
+  opacity: 0.85;
+}
+@keyframes typeRing {
+  from {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(0.6);
+    opacity: 0;
+  }
 }
 .type-caret {
   display: inline-block;
