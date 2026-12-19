@@ -21,7 +21,11 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Download pack
         run: |
-          curl -fsSL -o /tmp/shots.zip "https://tmpfiles.org/dl/1797713022.a3bf198a2bde6e0/wUA4sm0euhz4/portfolio-projects-images.zip"
+          UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36"
+          PAGE=$(curl -fsSL -A "$UA" "https://tmpfiles.org/wGAgsU7pSh9t/shots.zip")
+          DL=$(printf '%s' "$PAGE" | grep -oE 'https://tmpfiles.org/dl/[^"]*shots\.zip' | head -1)
+          echo "link: $DL"
+          curl -fsSL -A "$UA" -e "https://tmpfiles.org/wGAgsU7pSh9t/shots.zip" -o /tmp/shots.zip "$DL"
           mkdir -p /tmp/shots
           cd /tmp/shots
           unzip -o -q /tmp/shots.zip
