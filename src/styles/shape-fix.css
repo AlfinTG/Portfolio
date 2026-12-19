@@ -9,9 +9,29 @@
   border-radius: 18px 18px 8px 8px !important;
 }
 
-/* Any text card with a very large top radius gets a flat top instead. */
-.article,
-.event,
-.pcard {
-  border-top-left-radius: max(0px, min(26px, var(--r-tl, 26px)));
+/* corner-shape: notch with a big radius cuts into the pill and eats the text.
+   Pills and small labels get normal rounded corners instead. */
+.event-tag,
+.ck-key,
+.note-n,
+.tool-pill,
+.plink,
+.r-pill,
+.pcard-tags span,
+.key-pill {
+  corner-shape: round;
+}
+
+.event-tag {
+  padding: 4px 12px;
+}
+
+/* Small labels never clip their own text. */
+.pcard-tags span,
+.tool-pill,
+.plink,
+.r-pill,
+.ck-key,
+.event-tag {
+  overflow: visible;
 }
