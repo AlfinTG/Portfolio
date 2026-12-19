@@ -1,0 +1,17 @@
+/* Text-safe shapes: a card that holds text must not have a curved top,
+   or the kicker and heading fall above the fill. */
+.article:nth-child(2n) {
+  border-radius: 8px 26px 8px 26px !important;
+  padding-top: 26px;
+}
+
+.service:nth-child(2n) {
+  border-radius: 18px 18px 8px 8px !important;
+}
+
+/* Any text card with a very large top radius gets a flat top instead. */
+.article,
+.event,
+.pcard {
+  border-top-left-radius: max(0px, min(26px, var(--r-tl, 26px)));
+}
