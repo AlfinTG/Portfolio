@@ -1,31 +1,34 @@
 import { SmoothScrollProvider } from './hooks/smoothScroll';
 import { useRevealOnScroll } from './hooks/useRevealOnScroll';
-import Cursor from './components/Cursor';
 import Header from './components/Header';
 import Hero from './components/Hero';
+import Ticker from './components/Ticker';
 import Work from './components/Work';
-import Lanes from './components/Lanes';
-import Research from './components/Research';
-import Credentials from './components/Credentials';
-import Contact, { Footer } from './components/Contact';
+import Events from './components/Events';
+import Journey from './components/Journey';
+import Writing from './components/Writing';
+import Clients from './components/Clients';
+import Services from './components/Services';
+import Contact from './components/Contact';
 
 function Site() {
   useRevealOnScroll();
 
   return (
     <>
-      <div className="noise" aria-hidden="true" />
-      <Cursor />
+      <div className="grain" aria-hidden="true" />
       <Header />
       <main id="content">
         <Hero />
+        <Ticker />
         <Work />
-        <Lanes />
-        <Research />
-        <Credentials />
+        <Events />
+        <Journey />
+        <Writing />
+        <Clients />
+        <Services />
         <Contact />
       </main>
-      <Footer />
     </>
   );
 }

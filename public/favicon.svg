@@ -1,13 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <radialGradient id="sky" cx="0.3" cy="0.2" r="0.9">
-      <stop offset="0" stop-color="#1B2156"/>
-      <stop offset="1" stop-color="#0C102A"/>
-    </radialGradient>
-  </defs>
-  <rect width="64" height="64" rx="15" fill="url(#sky)"/>
-  <path d="M38 13a20 20 0 1 0 12.5 31.5A16 16 0 0 1 38 13z" fill="#F6EEE1"/>
-  <circle cx="45" cy="19" r="3.2" fill="#F5A86F"/>
-  <circle cx="49.5" cy="31" r="1.4" fill="#F6D78B"/>
-  <circle cx="21" cy="19" r="1.3" fill="#F6D78B"/>
+  <rect width="64" height="64" rx="14" fill="#F4EFE4"/>
+  <rect x="3" y="3" width="58" height="58" rx="12" fill="none" stroke="#17181C" stroke-width="3"/>
+  <circle cx="32" cy="34" r="13" fill="#E4572E"/>
+  <g stroke="#17181C" stroke-width="3.2" stroke-linecap="round">
+    <path d="M32 11v6M50 18l-4 4M54 36h-6M14 36h-6M18 18l4 4"/>
+  </g>
+  <circle cx="32" cy="34" r="4" fill="#F4EFE4"/>
 </svg>

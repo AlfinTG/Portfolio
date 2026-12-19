@@ -1,8 +1,8 @@
 # Alfin Tom George — Portfolio
 
-Personal site of **Alfin Tom George**, a B.Tech Computer Science and Engineering undergraduate at Acropolis Institute of Technology and Research, Indore (2025 – present, Second Year). Content follows the resume dated 18 December 2026.
+Personal site of **Alfin Tom George**, a B.Tech Computer Science and Engineering student at Acropolis Institute of Technology and Research, Indore (2025 – present, Second Year).
 
-Built with Vite, React, TypeScript and Tailwind CSS v4. Animations use CSS transitions and small vanilla JavaScript. Lenis adds smooth wheel scrolling on desktop only.
+Built with Vite, React, TypeScript and Tailwind CSS v4. Motion is CSS plus a little vanilla JavaScript. Lenis adds smooth wheel scrolling on desktop only.
 
 ## Run it locally
 
@@ -17,55 +17,57 @@ npm run preview   # preview the production build
 
 GitHub Pages deploy runs from `.github/workflows/deploy.yml` on pushes to `main`.
 
-## Under the Same Sky — the palette
+## A mixed scrapbook theme
 
-A night sky that turns into dawn. Deep midnight indigo, warm starlight cream text, one planet-peach accent, and a sunrise horizon where the contact section begins. No neon, no terminal.
+Each section has its own room instead of one repeated look. Warm paper, ink type, one orange accent, and a handful of flat colour cards with hard black borders and offset shadows. Handwritten notes in Caveat sit beside a big Fraunces serif and Source Sans 3 body text.
 
-| Swatch | Name | Hex | Use |
+| Swatch | Name | Hex | Where it shows |
 | --- | --- | --- | --- |
-| ![#0C102A](https://img.shields.io/badge/-0C102A-0C102A?style=flat-square) | Deep night | `#0C102A` | Page background, night sky |
-| ![#131940](https://img.shields.io/badge/-131940-131940?style=flat-square) | Dusk surface | `#131940` | Cards, panels, inputs |
-| ![#2A3163](https://img.shields.io/badge/-2A3163-2A3163?style=flat-square) | Twilight line | `#2A3163` | Borders, dividers |
-| ![#F6EEE1](https://img.shields.io/badge/-F6EEE1-F6EEE1?style=flat-square) | Starlight cream | `#F6EEE1` | Headlines and body text |
-| ![#B7B3CE](https://img.shields.io/badge/-B7B3CE-B7B3CE?style=flat-square) | Moonlit grey | `#B7B3CE` | Secondary text and metadata |
-| ![#F5A86F](https://img.shields.io/badge/-F5A86F-F5A86F?style=flat-square) | Planet peach | `#F5A86F` | Primary accent, buttons, labels, italic highlights |
-| ![#E7A0B4](https://img.shields.io/badge/-E7A0B4-E7A0B4?style=flat-square) | Nebula rose | `#E7A0B4` | Research card glow, soft highlights |
-| ![#A6ADFF](https://img.shields.io/badge/-A6ADFF-A6ADFF?style=flat-square) | Moonlight | `#A6ADFF` | Orbits and small details |
-| ![#F6D78B](https://img.shields.io/badge/-F6D78B-F6D78B?style=flat-square) | Star gold | `#F6D78B` | Stars and constellations |
-| ![#FBF3E4](https://img.shields.io/badge/-FBF3E4-FBF3E4?style=flat-square) | Dawn cream | `#FBF3E4` | Sunrise contact section and paper card |
-| ![#1B1838](https://img.shields.io/badge/-1B1838-1B1838?style=flat-square) | Ink | `#1B1838` | Text on the dawn side |
+| ![#F4EFE4](https://img.shields.io/badge/-F4EFE4-F4EFE4?style=flat-square) | Paper | `#F4EFE4` | Hero, page base, timeline cards |
+| ![#17181C](https://img.shields.io/badge/-17181C-17181C?style=flat-square) | Ink | `#17181C` | Text, borders, ticker, contact room |
+| ![#E4572E](https://img.shields.io/badge/-E4572E-E4572E?style=flat-square) | Vermilion | `#E4572E` | Kickers, handwritten labels, accents |
+| ![#F2C14E](https://img.shields.io/badge/-F2C14E-F2C14E?style=flat-square) | Mustard | `#F2C14E` | Hero "right now" card, Events room |
+| ![#15181D](https://img.shields.io/badge/-15181D-15181D?style=flat-square) | Night | `#15181D` | Selected work room |
+| ![#2757E6](https://img.shields.io/badge/-2757E6-2757E6?style=flat-square) | Cobalt | `#2757E6` | Stats card, SIFT card |
+| ![#26493F](https://img.shields.io/badge/-26493F-26493F?style=flat-square) | Forest | `#26493F` | Writing & research room |
+| ![#CFE4D0](https://img.shields.io/badge/-CFE4D0-CFE4D0?style=flat-square) | Sage | `#CFE4D0` | Client work room |
+| ![#E6DCF5](https://img.shields.io/badge/-E6DCF5-E6DCF5?style=flat-square) | Lilac | `#E6DCF5` | Services room |
+| ![#BFDCB9](https://img.shields.io/badge/-BFDCB9-BFDCB9?style=flat-square) | Mint | `#BFDCB9` | NIVARA card, stickers |
+| ![#BFD9F2](https://img.shields.io/badge/-BFD9F2-BFD9F2?style=flat-square) | Sky | `#BFD9F2` | SignalIQ card, client cards |
+| ![#F4C6CF](https://img.shields.io/badge/-F4C6CF-F4C6CF?style=flat-square) | Rose | `#F4C6CF` | DayVoice card, client cards |
+| ![#F28D6B](https://img.shields.io/badge/-F28D6B-F28D6B?style=flat-square) | Coral | `#F28D6B` | HotelPro card, REALMS 2.0 card |
 
-Typography: **Fraunces** — a warm editorial serif — for headings, project names, and italic accents. **Source Sans 3** — a humanist sans — for body text and small letterspaced labels. No monospace terminal styling.
+Typography: **Fraunces** for display headings and project names, **Source Sans 3** for body text and labels, **Caveat** for handwritten notes and stickers.
 
 ## What is on the site
 
-- **Hero** — first-person intro, a star atlas that plots the seven selected projects as a constellation, live Indore clock, current moon phase, a "Lately" slip (GATE 2028 prep · CS50 · building projects), and a slow orbit with a ringed planet behind the chart.
-- **Selected work** — seven resume projects (Hotspot 311, NIVARA, CodeSentinel, SignalIQ, DayVoice, SAVRA, Nexus Data AI) with category filters, hand-drawn star-chart covers, and a detail dialog with a plain-word flow, full resume text, tags, and GitHub links. Keyboard: arrow keys browse, Esc closes. A quieter list links to CivicLens, CareerX, ARGUS, SIFT, HotelPro, Space-War and KIT.
-- **What I do** — four lanes: Writing & Editing, Documentation, Teaching Support, Project Development.
-- **Research & Publication** — first-author paper at RAMSITA-2026, published 28 May 2026, Certificate of Recognition, with a "Read the paper" link to the Atlantis Press proceedings.
-- **Education, Certifications, Hackathons & Competitions** — B.Tech only at Acropolis Institute of Technology and Research, Indore (2025 – present, Second Year), NPTEL and C++ training, four competitions.
-- **Contact** — the night sky gives way to a sunrise horizon and a warm cream "dawn" side: email, phone, GitHub, LinkedIn, and a postcard-style mailto form with no backend. The footer reads "Written from Indore, under the same sky."
-
-Motion: twinkling stars, a slow orbit, a gentle scroll parallax on the hero layers, soft scroll reveals, hover lifts, and springy buttons. Transform and opacity only. All of it stops under `prefers-reduced-motion`. Touch devices use native scroll; Lenis runs on desktop with a fine pointer only.
+- **Hero** — "hey, I'm Alfin Tom George." on paper, four real sticker wins, and a tilted "right now" card (HACKxCRAFT Round 2, SIFT & HotelPro live, pitch sites for Indore) with a stats card (9 projects, 8 events, 1 paper, 3 client sites).
+- **Ticker** — one scrolling ink strip of real wins.
+- **01 Selected work (dark room)** — numbered colour cards for Hotspot 311 (5th at SYNAPSE AI), SIFT (104 tests, 99.28% accuracy, live), HotelPro (MERN, 89 tests, live), NIVARA, CodeSentinel, SignalIQ, DayVoice, SAVRA and Nexus Data AI, plus a quieter GitHub list for CivicLens, CareerX, ARGUS, Space-War and KIT. Category filters included.
+- **02 Events & hackathons (mustard room)** — SYNAPSE AI, HACKxCRAFT at LNCT Bhopal, REALMS 2.0, ASIA Hackathon (DevHarbour), Smart India Hackathon, WhyCode.4u, Build Battle and Qiskit Fall Fest 2026.
+- **03 The journey (white room)** — a short timeline (2025 to HACKxCRAFT Round 2 on 20–21 Dec 2026) next to an "On paper" card with the B.Tech degree and five certificates.
+- **04 Writing & research (forest room)** — the RAMSITA-2026 paper with a "Read the paper" link to the Atlantis Press proceedings, the YouThinkistan article, and the Qiskit quantum machine learning essay.
+- **05 Client work (sage room)** — live pitch sites for Mangosteen Cafe, Eminent Dental Clinic and Rediscover Aesthetics.
+- **06 Work with me (lilac room)** — five service cards (writing, documentation, teaching support, research help, entry-level tech support) and the tools list.
+- **07 Say hi (ink room)** — email, phone, GitHub and LinkedIn cards, plus keyboard shortcuts: `E`, `P`, `G`, `L`.
 
 ## Project structure
 
 ```
 src/
-  data/portfolio.ts            ← all resume content and links
+  data/portfolio.ts            ← all content and links
   hooks/smoothScroll.tsx       ← Lenis smooth scroll (desktop, fine pointer only)
   hooks/useRevealOnScroll.ts   ← IntersectionObserver scroll reveals
   hooks/useMedia.ts            ← media query helpers
-  components/Header.tsx        ← top bar, nav, mobile menu
-  components/Hero.tsx          ← hero, star atlas, orbit, clock, magnetic buttons
-  components/Sky.tsx           ← seeded star field, moon glyph and phase
-  components/Work.tsx          ← filters, project cards, more-projects list
-  components/CoverArt.tsx      ← hand-drawn star-chart covers (no fake screenshots)
-  components/ProjectOverlay.tsx ← accessible project dialog
-  components/Lanes.tsx         ← "What I do" tabs with crossfade
-  components/Research.tsx      ← research and publication block
-  components/Credentials.tsx   ← education, certifications, hackathons
-  components/Contact.tsx       ← sunrise horizon, contact details, mailto form, footer
-  components/Cursor.tsx        ← subtle trailing cursor (desktop only)
-  styles/                      ← palette tokens, layout and motion per section
+  components/Header.tsx        ← paper bar, nav, mobile menu
+  components/Hero.tsx          ← intro, stickers, "right now" collage
+  components/Ticker.tsx        ← scrolling strip
+  components/Work.tsx          ← filters and numbered project cards
+  components/Events.tsx        ← event and hackathon cards
+  components/Journey.tsx       ← timeline, education, certificates
+  components/Writing.tsx       ← research paper and articles
+  components/Clients.tsx       ← client pitch sites
+  components/Services.tsx      ← part-time work and tools
+  components/Contact.tsx       ← contact cards, keyboard shortcuts, footer
+  styles/                      ← one stylesheet per room plus shared base
 ```
