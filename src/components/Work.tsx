@@ -1,59 +1,85 @@
-import { useMemo, useRef, useState } from 'react';
-import { categories, moreProjects, projects, type CategoryId, type Project } from '../data/portfolio';
-import CoverArt from './CoverArt';
-import ProjectOverlay from './ProjectOverlay';
+import { useMemo, useState } from 'react';
+import { categories, moreProjects, profile, projects, type CategoryId, type Project } from '../data/portfolio';
 
 function ArrowUpRight() {
   return (
-    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
+  );
+}
+
+function numberFor(id: string) {
+  return String(projects.findIndex((p) => p.id === id) + 1).padStart(2, '0');
+}
+
+function ProjectCard({ project, delay }: { project: Project; delay: number }) {
+  return (
+    <article
+      className={`pcard tone-${project.tone}`}
+      style={{ ['--d' as string]: `${delay}ms` }}
+      aria-label={`${project.title} — ${project.kind}`}
+    >
+      <div className="pcard-top">
+        <span className="pcard-n" aria-hidden="true">
+          {numberFor(project.id)}
+        </span>
+        <span className="pcard-kind">{project.kind}</span>
+      </div>
+      <h3>{project.title}</h3>
+      <p className="pcard-blurb">{project.blurb}</p>
+      <ul className="pcard-facts">
+        {project.facts.map((f) => (
+          <li key={f}>{f}</li>
+        ))}
+      </ul>
+      <div className="pcard-foot">
+        <div className="pcard-tags">
+          {project.tags.map((t) => (
+            <span key={t}>{t}</span>
+          ))}
+        </div>
+        <div className="pcard-links">
+          {project.demo && (
+            <a className="plink" href={project.demo} target="_blank" rel="noreferrer" aria-label={`${project.title} live demo`}>
+              Live <ArrowUpRight />
+            </a>
+          )}
+          <a className="plink plink-ghost" href={project.repo} target="_blank" rel="noreferrer" aria-label={`${project.title} on GitHub`}>
+            GitHub <ArrowUpRight />
+          </a>
+        </div>
+      </div>
+    </article>
   );
 }
 
 export default function Work() {
   const [filter, setFilter] = useState<CategoryId>('all');
-  const [openId, setOpenId] = useState<string | null>(null);
-  const cardRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
   const visible = useMemo(
     () => (filter === 'all' ? projects : projects.filter((p) => p.category === filter)),
     [filter],
   );
-  const categoryLabel = (id: string) => categories.find((c) => c.id === id)?.label ?? id;
-
-  const openIndex = openId ? visible.findIndex((p) => p.id === openId) : -1;
-  const openProject: Project | null = openIndex >= 0 ? visible[openIndex] : null;
-
-  const close = () => {
-    setOpenId(null);
-    if (openId) {
-      window.setTimeout(() => cardRefs.current[openId]?.focus(), 0);
-    }
-  };
-  const step = (dir: number) => {
-    if (openIndex < 0) return;
-    const next = (openIndex + dir + visible.length) % visible.length;
-    setOpenId(visible[next].id);
-  };
+  const featured = filter === 'all' ? visible.filter((p) => p.featured) : [];
+  const rest = filter === 'all' ? visible.filter((p) => !p.featured) : visible;
 
   return (
-    <section id="work" className="section" aria-labelledby="work-title">
+    <section id="work" className="section band-night" aria-labelledby="work-title">
       <div className="wrap">
         <div className="sec-head">
-          <p className="sec-label" data-reveal>
-            <b>01 / 04</b> Selected work
+          <p className="kicker" data-reveal>
+            01 — Selected work
           </p>
-          <h2 id="work-title" className="sec-title" data-reveal style={{ ['--d' as string]: '70ms' }}>
-            Projects I have built and <em>documented.</em>
+          <h2 id="work-title" className="sec-title" data-reveal style={{ ['--d' as string]: '60ms' }}>
+            Real projects, <em>real numbers.</em>
           </h2>
-          <p className="sec-note" data-reveal style={{ ['--d' as string]: '130ms' }}>
-            These are the ones I keep coming back to — civic platforms, developer tools, data apps, and accessibility prototypes.
-            Pick a filter, or open a card for my notes and the repository.
+          <p className="sec-note" data-reveal style={{ ['--d' as string]: '120ms' }}>
+            Things I&rsquo;ve built and shipped, from civic platforms to FinTech. Every card links to the live app or the code.
           </p>
         </div>
 
-        <div className="filters" role="group" aria-label="Filter projects by category" data-reveal>
+        <div className="work-filters" role="group" aria-label="Filter projects by category" data-reveal>
           {categories.map((c) => {
             const count = c.id === 'all' ? projects.length : projects.filter((p) => p.category === c.id).length;
             return (
@@ -62,10 +88,7 @@ export default function Work() {
                 type="button"
                 className="filter-btn"
                 aria-pressed={filter === c.id}
-                onClick={() => {
-                  setFilter(c.id);
-                  setOpenId(null);
-                }}
+                onClick={() => setFilter(c.id)}
               >
                 {c.label} <span className="count">{String(count).padStart(2, '0')}</span>
               </button>
@@ -73,49 +96,26 @@ export default function Work() {
           })}
         </div>
 
-        <div className="work-grid" key={filter}>
-          {visible.map((p, i) => (
-            <button
-              key={p.id}
-              ref={(el) => {
-                cardRefs.current[p.id] = el;
-              }}
-              type="button"
-              className="card"
-              style={{ ['--d' as string]: `${i * 55}ms` }}
-              aria-haspopup="dialog"
-              aria-label={`${p.title} — ${p.subtitle}. Open details.`}
-              onClick={() => setOpenId(p.id)}
-            >
-              <div className="card-cover">
-                <CoverArt motif={p.motif} />
-                <span className="cover-top">
-                  <b>{String(i + 1).padStart(2, '0')}</b> {categoryLabel(p.category)}
-                </span>
-                <span className="cover-title">{p.title}</span>
-                <span className="chip" aria-hidden="true">
-                  <ArrowUpRight />
-                </span>
-              </div>
-              <div className="card-body">
-                <span className="card-sub">{p.subtitle}</span>
-                <span className="card-desc">{p.summary}</span>
-                <span className="card-meta">
-                  {p.tags.map((t) => (
-                    <span key={t}>{t}</span>
-                  ))}
-                </span>
-              </div>
-            </button>
+        {featured.length > 0 && (
+          <div className="work-feature" key={`feature-${filter}`}>
+            {featured.map((p, i) => (
+              <ProjectCard key={p.id} project={p} delay={i * 60} />
+            ))}
+          </div>
+        )}
+
+        <div className="work-more" key={`more-${filter}`}>
+          {rest.map((p, i) => (
+            <ProjectCard key={p.id} project={p} delay={i * 50} />
           ))}
         </div>
 
-        {!visible.length && <p className="filter-empty">No projects in this category yet.</p>}
+        {!visible.length && <p className="filter-empty">Nothing in this lane yet — check back soon.</p>}
 
         <div className="more" data-reveal>
           <div className="more-head">
-            <h3>More on GitHub</h3>
-            <p>Smaller constellations · all public repositories</p>
+            <h3>Also on GitHub</h3>
+            <p>Smaller side quests, all public</p>
           </div>
           <div className="more-list">
             {moreProjects.map((p) => (
@@ -130,19 +130,11 @@ export default function Work() {
               </a>
             ))}
           </div>
+          <a className="more-all" href={profile.links.github} target="_blank" rel="noreferrer">
+            Every repository on GitHub <ArrowUpRight />
+          </a>
         </div>
       </div>
-
-      {openProject && (
-        <ProjectOverlay
-          project={openProject}
-          index={openIndex}
-          total={visible.length}
-          onClose={close}
-          onPrev={() => step(-1)}
-          onNext={() => step(1)}
-        />
-      )}
     </section>
   );
 }

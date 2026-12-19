@@ -1,0 +1,49 @@
+import { events } from '../data/portfolio';
+
+function StarIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <path
+        d="M10 2l2.1 5.4L18 9.5l-5.9 2.1L10 17l-2.1-5.4L2 9.5l5.9-2.1L10 2z"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export default function Events() {
+  return (
+    <section id="events" className="section band-mustard" aria-labelledby="events-title">
+      <div className="wrap">
+        <div className="sec-head">
+          <p className="kicker" data-reveal>
+            02 — Events &amp; hackathons
+          </p>
+          <h2 id="events-title" className="sec-title" data-reveal style={{ ['--d' as string]: '60ms' }}>
+            Rooms full of ideas, <em>and a few results.</em>
+          </h2>
+          <p className="sec-note" data-reveal style={{ ['--d' as string]: '120ms' }}>
+            Eight events and competitions so far. Some are finished, one is happening right now — Round 2 of HACKxCRAFT is on
+            20–21 December 2026.
+          </p>
+        </div>
+
+        <div className="event-grid">
+          {events.map((e, i) => (
+            <article key={e.name} className={`event tone-${e.tone}`} data-reveal style={{ ['--d' as string]: `${i * 45}ms` }}>
+              <span className="event-tag">{e.tag}</span>
+              <h3>{e.name}</h3>
+              <p>{e.detail}</p>
+            </article>
+          ))}
+        </div>
+
+        <p className="events-note" data-reveal>
+          <StarIcon /> Every one of these is real — ask me about any of them.
+        </p>
+      </div>
+    </section>
+  );
+}

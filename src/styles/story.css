@@ -1,0 +1,498 @@
+/* ── Events: mustard room of tickets ───────────────────────── */
+.event-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+.event {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 18px 18px;
+  background: var(--tone);
+  color: var(--tone-ink);
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+  box-shadow: 4px 4px 0 var(--ink);
+  transition:
+    transform 0.35s var(--spring),
+    box-shadow 0.35s var(--spring);
+}
+.event:hover {
+  transform: translate(-3px, -3px) rotate(-0.5deg);
+  box-shadow: 7px 7px 0 var(--ink);
+}
+.event-tag {
+  align-self: flex-start;
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--cream);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1.5;
+}
+.event h3 {
+  font-size: 1.42rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  color: var(--tone-ink);
+}
+.event p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--tone-soft);
+}
+.events-note {
+  margin-top: 26px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-hand);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--ink);
+  transform: rotate(-1.5deg);
+}
+.events-note svg {
+  color: var(--orange);
+}
+
+/* ── Journey: timeline + the paper trail ───────────────────── */
+.journey-grid {
+  display: grid;
+  gap: 40px;
+}
+.timeline {
+  position: relative;
+  margin-left: 9px;
+  padding-left: 28px;
+  border-left: 2px solid var(--ink);
+}
+.t-item {
+  position: relative;
+  padding-bottom: 30px;
+}
+.t-item:last-child {
+  padding-bottom: 0;
+}
+.t-item::before {
+  content: '';
+  position: absolute;
+  left: -37px;
+  top: 7px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--tone, var(--mustard));
+  border: 2px solid var(--ink);
+}
+.t-when {
+  display: inline-block;
+  font-family: var(--font-hand);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--orange);
+  line-height: 1.1;
+}
+.t-item h3 {
+  margin-top: 2px;
+  font-size: 1.38rem;
+  font-weight: 650;
+  letter-spacing: -0.018em;
+  line-height: 1.15;
+}
+.t-item p {
+  margin-top: 6px;
+  max-width: 52ch;
+  font-size: 15.5px;
+  line-height: 1.62;
+  color: var(--ink-soft);
+}
+
+.paper-card {
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 20px;
+  box-shadow: 6px 6px 0 var(--ink);
+  padding: 24px;
+}
+.paper-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 10px;
+}
+.edu-deg {
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+.edu-school {
+  margin-top: 5px;
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+.edu-meta {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.cert-list {
+  margin-top: 4px;
+  border-top: 2px dashed var(--line);
+}
+.cert-list li {
+  padding: 11px 0;
+  border-bottom: 2px dashed var(--line);
+}
+.cert-list .name {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.38;
+}
+.cert-list .meta {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.paper-divider {
+  margin: 20px 0;
+  border-top: 2px dashed var(--line);
+}
+
+/* ── Writing: forest room, paper cards ─────────────────────── */
+.research-card {
+  display: grid;
+  gap: 20px;
+  padding: clamp(22px, 4vw, 42px);
+  background: var(--paper-2);
+  color: var(--ink);
+  border: 2px solid #050608;
+  border-radius: 22px;
+  box-shadow: 6px 6px 0 #050608;
+}
+.r-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.r-pill {
+  padding: 4px 11px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1.5;
+}
+.r-pill-solid {
+  background: var(--orange);
+  color: #fff8ef;
+}
+.research-card h3 {
+  font-size: clamp(1.8rem, 3.4vw, 2.75rem);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+  max-width: 24ch;
+}
+.r-note {
+  max-width: 58ch;
+  font-size: 15.5px;
+  line-height: 1.62;
+  color: var(--ink-soft);
+}
+.r-meta {
+  display: grid;
+  gap: 0;
+  border-top: 2px dashed var(--line);
+}
+.r-meta div {
+  padding: 10px 0;
+  border-bottom: 2px dashed var(--line);
+}
+.r-meta dt {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.r-meta dd {
+  margin-top: 3px;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.r-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.r-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-hand);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  transform: rotate(-1.5deg);
+}
+.r-badge svg {
+  color: var(--orange);
+}
+
+.articles {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+.article {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 22px;
+  background: var(--paper-2);
+  color: var(--ink);
+  border: 2px solid #050608;
+  border-radius: 18px;
+  box-shadow: 5px 5px 0 #050608;
+  transition:
+    transform 0.35s var(--spring),
+    box-shadow 0.35s var(--spring);
+}
+.article:hover {
+  transform: translate(-3px, -3px) rotate(-0.4deg);
+  box-shadow: 8px 8px 0 #050608;
+}
+.article-outlet {
+  font-family: var(--font-hand);
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--orange);
+  line-height: 1.1;
+}
+.article h3 {
+  font-size: 1.5rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.14;
+}
+.article-note {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+}
+.article .plink {
+  align-self: flex-start;
+  margin-top: auto;
+}
+.article-foot {
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+/* ── Clients: sage room with browser-style cards ───────────── */
+.client-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+.client {
+  display: flex;
+  flex-direction: column;
+  background: var(--paper-2);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+  box-shadow: 5px 5px 0 var(--ink);
+  overflow: hidden;
+  transition:
+    transform 0.35s var(--spring),
+    box-shadow 0.35s var(--spring);
+}
+.client:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 8px 8px 0 var(--ink);
+}
+.client-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 13px;
+  background: var(--tone);
+  border-bottom: 2px solid var(--ink);
+}
+.client-bar i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+  background: var(--paper-2);
+}
+.client-url {
+  margin-left: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.client-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  padding: 20px;
+}
+.client-mark {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  border: 2px solid var(--ink);
+  background: var(--tone);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+}
+.client h3 {
+  font-size: 1.5rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.client-note {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.client .plink {
+  align-self: flex-start;
+  margin-top: auto;
+}
+.client-foot {
+  margin-top: auto;
+  padding-top: 8px;
+}
+.clients-note {
+  margin-top: 26px;
+  font-family: var(--font-hand);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--ink);
+  transform: rotate(-1.5deg);
+  display: inline-block;
+}
+
+/* ── Services: lilac room ──────────────────────────────────── */
+.service-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+.service {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 20px;
+  background: var(--tone);
+  color: var(--tone-ink);
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+  box-shadow: 4px 4px 0 var(--ink);
+  transition:
+    transform 0.35s var(--spring),
+    box-shadow 0.35s var(--spring);
+}
+.service:hover {
+  transform: translate(-3px, -3px) rotate(-0.4deg);
+  box-shadow: 7px 7px 0 var(--ink);
+}
+.service-n {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--tone-star);
+}
+.service h3 {
+  font-size: 1.42rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  color: var(--tone-ink);
+}
+.service-lead {
+  font-size: 14.5px;
+  line-height: 1.52;
+  color: var(--tone-soft);
+}
+.service-list {
+  margin-top: 4px;
+  padding-top: 10px;
+  border-top: 2px dashed var(--tone-line);
+  display: grid;
+  gap: 5px;
+}
+.service-list li {
+  position: relative;
+  padding-left: 17px;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--tone-ink);
+}
+.service-list li::before {
+  content: '✳';
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 10px;
+  color: var(--tone-star);
+}
+.tools-row {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.tools-row .hand {
+  font-size: 1.4rem;
+  color: var(--ink);
+  margin-right: 6px;
+  transform: rotate(-1.5deg);
+}
+.tool-pill {
+  padding: 7px 13px;
+  background: var(--paper-2);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 700;
+  box-shadow: 2px 2px 0 var(--ink);
+}

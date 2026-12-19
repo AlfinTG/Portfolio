@@ -1,160 +1,137 @@
-/* ── Header ────────────────────────────────────────────────── */
+/* ── Header: paper bar, ink type, one orange dot ───────────── */
 .header {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 80;
+  border-bottom: 2px solid transparent;
   transition:
-    background-color 0.4s ease,
-    border-color 0.4s ease,
-    transform 0.5s var(--ease);
-  border-bottom: 1px solid transparent;
+    background-color 0.3s ease,
+    border-color 0.3s ease;
 }
 .header.scrolled {
-  background: rgba(9, 12, 32, 0.84);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom-color: var(--line);
+  background: rgba(244, 239, 228, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom-color: var(--ink);
 }
 .header-inner {
-  height: 72px;
+  height: 70px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 14px;
 }
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 11px;
-  padding: 4px;
-  margin-left: -4px;
-  border-radius: 12px;
-}
-.brand-mark {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: radial-gradient(circle at 30% 25%, #222a64, #11163a);
-  border: 1px solid var(--line-strong);
-  color: var(--peach);
-  transition:
-    border-color 0.3s ease,
-    transform 0.6s var(--spring);
-}
-.brand:hover .brand-mark {
-  border-color: var(--peach);
-  transform: rotate(-14deg);
-}
-.brand-name {
-  font-family: var(--font-serif);
-  font-size: 19px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  color: var(--cream);
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--ink);
   line-height: 1;
 }
-.brand-name span {
-  color: var(--muted);
-  font-style: italic;
-  font-weight: 400;
+.brand-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--orange);
+  border: 2px solid var(--ink);
+  transition: transform 0.4s var(--spring);
 }
-.nav-pill {
+.brand:hover .brand-dot {
+  transform: scale(1.25) rotate(20deg);
+}
+.brand-tag {
+  font-family: var(--font-hand);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin-left: 4px;
+}
+.nav {
   display: none;
   align-items: center;
   gap: 2px;
 }
-.nav-link {
-  position: relative;
-  padding: 8px 14px;
+.nav a {
+  padding: 8px 11px;
   border-radius: 999px;
-  font-family: var(--font-sans);
-  font-size: 14.5px;
-  font-weight: 500;
-  color: var(--muted);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
   transition:
-    color 0.3s ease,
-    background-color 0.3s ease;
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
-.nav-link:hover {
+.nav a:hover {
+  background: var(--ink);
   color: var(--cream);
-  background: rgba(246, 238, 225, 0.06);
-}
-.nav-link.active {
-  color: var(--cream);
-}
-.nav-link.active::after {
-  content: '✦';
-  position: absolute;
-  left: 50%;
-  bottom: -3px;
-  font-size: 7px;
-  line-height: 1;
-  color: var(--peach);
-  transform: translateX(-50%);
 }
 .header-right {
   display: flex;
   align-items: center;
   gap: 10px;
 }
-.header .btn-primary {
+.header-cta {
   display: none;
 }
 .menu-btn {
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
-  border: 1px solid var(--line-strong);
-  background: rgba(19, 25, 64, 0.6);
+  border: 2px solid var(--ink);
+  background: var(--paper-2);
+  box-shadow: 2px 2px 0 var(--ink);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 5px;
+  transition: transform 0.3s var(--spring);
+}
+.menu-btn:active {
+  transform: scale(0.94);
 }
 .menu-btn span {
   display: block;
-  width: 16px;
-  height: 1.5px;
-  background: var(--cream);
+  width: 17px;
+  height: 2px;
+  background: var(--ink);
   border-radius: 2px;
   transition:
-    transform 0.4s var(--ease),
-    opacity 0.3s ease;
+    transform 0.35s var(--ease),
+    opacity 0.25s ease;
 }
 .menu-btn.open span:nth-child(1) {
-  transform: translateY(6.5px) rotate(45deg);
+  transform: translateY(7px) rotate(45deg);
 }
 .menu-btn.open span:nth-child(2) {
   opacity: 0;
 }
 .menu-btn.open span:nth-child(3) {
-  transform: translateY(-6.5px) rotate(-45deg);
+  transform: translateY(-7px) rotate(-45deg);
 }
 
 .mobile-menu {
   position: fixed;
-  inset: 72px 0 0 0;
+  inset: 70px 0 0 0;
   z-index: 75;
-  background:
-    radial-gradient(90% 50% at 80% 0%, rgba(166, 173, 255, 0.14), transparent 60%),
-    linear-gradient(180deg, #0a0e2a 0%, #12173c 100%);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  padding: 24px var(--gutter) 40px;
+  background: var(--paper);
+  border-top: 2px solid var(--ink);
+  padding: 18px var(--gutter) 36px;
   display: flex;
   flex-direction: column;
   opacity: 0;
   visibility: hidden;
-  transform: translateY(-8px);
+  transform: translateY(-10px);
   transition:
-    opacity 0.4s var(--ease),
-    transform 0.5s var(--ease),
-    visibility 0.4s;
+    opacity 0.3s var(--ease),
+    transform 0.4s var(--ease),
+    visibility 0.3s;
   overflow-y: auto;
 }
 .mobile-menu.open {
@@ -166,23 +143,26 @@
   display: flex;
   align-items: baseline;
   gap: 14px;
-  padding: 16px 0;
-  border-bottom: 1px solid var(--line);
-  font-family: var(--font-serif);
-  font-size: 32px;
-  font-weight: 400;
-  letter-spacing: -0.015em;
-  color: var(--cream);
+  padding: 15px 0;
+  border-bottom: 2px solid var(--line);
+  font-family: var(--font-display);
+  font-size: 31px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
 }
 .mobile-menu a.m-link i {
   font-style: normal;
-  font-family: var(--font-sans);
-  font-size: 11.5px;
-  letter-spacing: 0.14em;
-  color: var(--peach);
+  font-family: var(--font-hand);
+  font-size: 20px;
   font-weight: 600;
+  color: var(--orange);
+  min-width: 22px;
+}
+.mobile-menu a.m-link:hover {
+  color: var(--orange);
 }
 .mobile-menu .btn {
-  margin-top: 28px;
+  margin-top: 26px;
   justify-content: center;
 }
