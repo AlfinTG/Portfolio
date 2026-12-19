@@ -1,1 +1,1 @@
-PLACEHOLDER_CHECK
+export const profile = { name: 'Alfin Tom George' };
