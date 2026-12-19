@@ -18,7 +18,9 @@ export default function Services() {
         </div>
 
         <div className="service-grid">
-          {services.map((s, i) => (
+          {services
+            .filter((s, i, arr) => arr.findIndex((x) => x.title === s.title) === i)
+            .map((s, i) => (
             <article key={s.title} className={`service tone-${s.tone}`} data-reveal style={{ ['--d' as string]: `${i * 55}ms` }}>
               <span className="service-n" aria-hidden="true">
                 0{i + 1}
