@@ -1,5 +1,7 @@
-import { useMemo, useState } from 'react';
-import { categories, moreProjects, profile, projects, type CategoryId, type Project } from '../data/portfolio';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { categories, profile, type CategoryId } from '../data/portfolio';
+import { moreProjects, projects, type Project } from '../data/projects';
+import { projectDetails, type ProjectDetail } from '../data/projectDetails';
 
 function ArrowUpRight() {
   return (
@@ -9,12 +11,21 @@ function ArrowUpRight() {
   );
 }
 
-function ProjectCard({ project, delay }: { project: Project; delay: number }) {
+function ProjectCard({ project, delay, onOpen }: { project: Project; delay: number; onOpen: (id: string) => void }) {
   return (
     <article
       className={`pcard tone-${project.tone}`}
       style={{ ['--d' as string]: `${delay}ms` }}
       aria-label={`${project.title} — ${project.kind}`}
+      onClick={() => onOpen(project.id)}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onOpen(project.id);
+        }
+      }}
     >
       <div className="pcard-top">
         <span className="pcard-kind">{project.kind}</span>
@@ -32,7 +43,7 @@ function ProjectCard({ project, delay }: { project: Project; delay: number }) {
             <span key={t}>{t}</span>
           ))}
         </div>
-        <div className="pcard-links">
+        <div className="pcard-links" onClick={(e) => e.stopPropagation()}>
           {project.demo && (
             <a className="plink" href={project.demo} target="_blank" rel="noreferrer" aria-label={`${project.title} live demo`}>
               Live <ArrowUpRight />
@@ -47,8 +58,118 @@ function ProjectCard({ project, delay }: { project: Project; delay: number }) {
   );
 }
 
+function DetailSection({ title, text }: { title: string; text: string }) {
+  return (
+    <div className="detail-section">
+      <h4>{title}</h4>
+      <p>{text}</p>
+    </div>
+  );
+}
+
+function ProjectModal({ detail, onClose }: { detail: ProjectDetail; onClose: () => void }) {
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    closeRef.current?.focus();
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onClose();
+        return;
+      }
+      if (e.key !== 'Tab' || !panelRef.current) return;
+      const focusable = panelRef.current.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      );
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = '';
+      previouslyFocused?.focus?.();
+    };
+  }, [onClose]);
+
+  return (
+    <div className="modal-backdrop" onClick={onClose} role="presentation">
+      <div
+        className="modal-panel"
+        ref={panelRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-title"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="modal-head">
+          <div>
+            <p className="modal-kicker">Project detail</p>
+            <h3 id="modal-title">{detail.title}</h3>
+            <p className="modal-one">{detail.oneLine}</p>
+          </div>
+          <button type="button" className="modal-close" ref={closeRef} onClick={onClose} aria-label="Close project detail">
+            Close ✕
+          </button>
+        </div>
+
+        <dl className="modal-meta">
+          <div>
+            <dt>Role</dt>
+            <dd>{detail.role}</dd>
+          </div>
+          <div>
+            <dt>Year</dt>
+            <dd>{detail.year}</dd>
+          </div>
+          <div>
+            <dt>Status</dt>
+            <dd>{detail.status}</dd>
+          </div>
+          <div>
+            <dt>Stack</dt>
+            <dd>{detail.stack.join(' · ')}</dd>
+          </div>
+        </dl>
+
+        <DetailSection title="The problem" text={detail.problem} />
+        <DetailSection title="What I built" text={detail.built} />
+        <DetailSection title="How it works" text={detail.how} />
+        <DetailSection title="Testing and evidence" text={detail.testing} />
+        <DetailSection title="What is not finished" text={detail.unfinished} />
+        <DetailSection title="Next step" text={detail.next} />
+
+        <div className="modal-links">
+          <a className="plink" href={projects.find((p) => p.id === detail.id)?.repo ?? moreProjects.find((p) => p.id === detail.id)?.repo ?? '#'} target="_blank" rel="noreferrer">
+            GitHub <ArrowUpRight />
+          </a>
+          {(projects.find((p) => p.id === detail.id)?.demo || moreProjects.find((p) => p.id === detail.id)?.repo) && projects.find((p) => p.id === detail.id)?.demo && (
+            <a className="plink plink-ghost" href={projects.find((p) => p.id === detail.id)?.demo} target="_blank" rel="noreferrer">
+              Live app <ArrowUpRight />
+            </a>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function Work() {
   const [filter, setFilter] = useState<CategoryId>('all');
+  const [openId, setOpenId] = useState<string | null>(null);
 
   const visible = useMemo(
     () => (filter === 'all' ? projects : projects.filter((p) => p.category === filter)),
@@ -57,8 +178,32 @@ export default function Work() {
   const featured = filter === 'all' ? visible.filter((p) => p.featured) : [];
   const rest = filter === 'all' ? visible.filter((p) => !p.featured) : visible;
 
+  // Deep link: #project-sift opens that detail view.
+  useEffect(() => {
+    const fromHash = () => {
+      const m = window.location.hash.match(/^#project-(.+)$/);
+      if (m) setOpenId(m[1]);
+    };
+    fromHash();
+    window.addEventListener('hashchange', fromHash);
+    return () => window.removeEventListener('hashchange', fromHash);
+  }, []);
+
+  const openProject = (id: string) => {
+    setOpenId(id);
+    window.history.replaceState(null, '', `#project-${id}`);
+  };
+  const closeProject = () => {
+    setOpenId(null);
+    if (window.location.hash.startsWith('#project-')) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+  };
+
+  const detail = openId ? projectDetails[openId] : null;
+
   return (
-    <section id="work" className="section band-teal" aria-labelledby="work-title">
+    <section id="work" className="section band-indigo" aria-labelledby="work-title">
       <div className="wrap">
         <div className="sec-head">
           <p className="kicker" data-reveal>
@@ -68,8 +213,8 @@ export default function Work() {
             Made to be used, <em>not just demoed.</em>
           </h2>
           <p className="sec-note" data-reveal style={{ ['--d' as string]: '120ms' }}>
-            Nine projects, all public on GitHub. Each card says what it does and what is checked or measured. Links go to the
-            live app or the code.
+            Nine projects, all public on GitHub. Click any card for the problem, what I built, how it works, and the
+            evidence. Links go to the live app or the code.
           </p>
         </div>
 
@@ -93,14 +238,14 @@ export default function Work() {
         {featured.length > 0 && (
           <div className="work-feature" key={`feature-${filter}`}>
             {featured.map((p, i) => (
-              <ProjectCard key={p.id} project={p} delay={i * 60} />
+              <ProjectCard key={p.id} project={p} delay={i * 60} onOpen={openProject} />
             ))}
           </div>
         )}
 
         <div className="work-more" key={`more-${filter}`}>
           {rest.map((p, i) => (
-            <ProjectCard key={p.id} project={p} delay={i * 50} />
+            <ProjectCard key={p.id} project={p} delay={i * 50} onOpen={openProject} />
           ))}
         </div>
 
@@ -109,19 +254,24 @@ export default function Work() {
         <div className="more" data-reveal>
           <div className="more-head">
             <h3>Also on GitHub</h3>
-            <p>Smaller side quests, all public</p>
+            <p>Smaller side quests, all public — click for details</p>
           </div>
           <div className="more-list">
             {moreProjects.map((p) => (
-              <a key={p.name} className="more-row" href={p.repo} target="_blank" rel="noreferrer">
+              <button
+                key={p.id}
+                type="button"
+                className="more-row more-row-btn"
+                onClick={() => openProject(p.id)}
+              >
                 <span>
                   <span className="name">{p.name}</span>
                   <span className="note">{p.note}</span>
                 </span>
                 <span className="go">
-                  repo <ArrowUpRight />
+                  details <ArrowUpRight />
                 </span>
-              </a>
+              </button>
             ))}
           </div>
           <a className="more-all" href={profile.links.github} target="_blank" rel="noreferrer">
@@ -129,6 +279,8 @@ export default function Work() {
           </a>
         </div>
       </div>
+
+      {detail && <ProjectModal detail={detail} onClose={closeProject} />}
     </section>
   );
 }
