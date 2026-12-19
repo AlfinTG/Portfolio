@@ -105,3 +105,274 @@
 /* final plain-radius fixes */
 .menu-btn span { border-radius: 4px 1px 5px 2px; }
 :focus-visible { border-radius: 8px 3px 10px 4px; }
+
+/* ============================================================ */
+/* Shape pass 2: unusual, mixed families (CSS only)             */
+/* ============================================================ */
+
+/* Progressive enhancement: corner-shape where supported */
+@supports (corner-shape: bevel) {
+  .btn, .filter-btn, .modal-panel, .pcard, .event, .contact-card {
+    corner-shape: bevel;
+  }
+}
+@supports (corner-shape: scoop) {
+  .note-card, .record-card, .research-card {
+    corner-shape: scoop;
+  }
+}
+@supports (corner-shape: notch) {
+  .tool-pill, .plink, .r-pill, .event-tag, .ck-key, .note-n {
+    corner-shape: notch;
+  }
+}
+@supports (corner-shape: squircle) {
+  .stat-card, .stat, .service {
+    corner-shape: squircle;
+  }
+}
+
+/* Organic blob portrait */
+.hero-portrait {
+  border-radius: 58% 42% 33% 67% / 47% 55% 45% 53% !important;
+  box-shadow: 6px 6px 0 #1b1838;
+}
+
+/* Instant-print stat card + pixel-stair stat cells */
+.stat-card {
+  border-radius: 12px 12px 4px 4px !important;
+  border-bottom: 10px solid #1b1838;
+  box-shadow: 6px 6px 0 #1b1838;
+}
+.stat {
+  border-radius: 0 !important;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  padding: 10px 12px !important;
+}
+
+/* Project cards: varied corner sets + slight tilt */
+.pcard {
+  --tilt: -1deg;
+  transform: rotate(var(--tilt));
+  transition: transform 0.4s var(--spring), box-shadow 0.4s var(--spring), border-radius 0.3s ease;
+}
+.pcard:nth-child(3n + 1) { --tilt: -1.2deg; border-radius: 28px 8px 32px 10px !important; }
+.pcard:nth-child(3n + 2) {
+  --tilt: 0.7deg;
+  border-radius: 8px 30px 10px 26px !important;
+  clip-path: polygon(0 0, 96% 0, 100% 6%, 100% 94%, 94% 100%, 6% 100%, 0 94%, 0 6%);
+  padding: 22px 24px 22px 22px;
+}
+.pcard:nth-child(3n) {
+  --tilt: 0deg;
+  border-radius: 18px 18px 6px 18px !important;
+  clip-path: polygon(6% 0, 100% 0, 100% 94%, 94% 100%, 0 100%, 0 6%);
+  padding: 22px 20px 24px 24px;
+}
+.pcard:hover {
+  transform: rotate(var(--tilt)) translate(-2px, -2px);
+}
+
+/* Event cards: alternate ticket / notched / tag */
+.event:nth-child(3n + 1) {
+  clip-path: polygon(0 0, 100% 0, 100% 88%, 94% 100%, 6% 100%, 0 88%);
+  padding-bottom: 26px;
+}
+.event:nth-child(3n + 2) {
+  clip-path: polygon(6% 0, 94% 0, 100% 8%, 100% 92%, 94% 100%, 6% 100%, 0 92%, 0 8%);
+  padding: 24px 22px;
+}
+.event:nth-child(3n) {
+  clip-path: polygon(0 0, 100% 0, 100% 38%, 93% 50%, 100% 62%, 100% 100%, 0 100%, 0 62%, 7% 50%, 0 38%);
+  padding: 20px 26px;
+}
+.event:nth-child(3n)::before {
+  content: '';
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 50%;
+  height: 0;
+  border-top: 2px dashed currentColor;
+  opacity: 0.35;
+  pointer-events: none;
+}
+.event { position: relative; }
+
+/* Folder-shaped writing/research card */
+.research-card {
+  border-radius: 6px 6px 20px 20px !important;
+  padding-top: 30px;
+  position: relative;
+}
+.research-card::before {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: 18px;
+  width: 104px;
+  height: 12px;
+  background: inherit;
+  border: 2px solid #1b1838;
+  border-bottom: none;
+  border-radius: 10px 10px 0 0;
+}
+
+/* Articles: leaf and arch */
+.article:nth-child(2n + 1) {
+  border-radius: 0 40px 0 40px !important;
+}
+.article:nth-child(2n) {
+  border-top-left-radius: 50% 100%;
+  border-top-right-radius: 50% 100%;
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+}
+
+/* Notebook record card */
+.record-card {
+  border-left: 12px solid #1b1838;
+  border-radius: 4px 18px 18px 4px !important;
+  position: relative;
+}
+.record-card::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  right: 20px;
+  width: 12px;
+  height: 42px;
+  background: #b83a12;
+  clip-path: polygon(0 0, 100% 0, 100% 84%, 50% 100%, 0 84%);
+}
+
+/* Service cards: arch and leaf */
+.service:nth-child(2n) {
+  border-radius: 40px 40px 8px 8px !important;
+}
+.service:nth-child(2n + 1) {
+  border-radius: 0 40px 0 40px !important;
+}
+
+/* Contact cards: tag and notched */
+.contact-card:nth-child(2n) {
+  clip-path: polygon(0 0, 86% 0, 100% 50%, 86% 100%, 0 100%);
+  padding-right: 28px;
+}
+.contact-card:nth-child(2n + 1) {
+  clip-path: polygon(6% 0, 94% 0, 100% 8%, 100% 92%, 94% 100%, 6% 100%, 0 92%, 0 8%);
+}
+
+/* Tag with punched hole */
+.contact-card:nth-child(2n)::before {
+  content: '';
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: 0 0 0 2px #f3f7ef;
+}
+.contact-card { position: relative; }
+
+/* Chips and small labels: hexagon / tag / pixel */
+.pcard-tags span {
+  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+  padding: 4px 14px;
+  border-radius: 0 !important;
+}
+.tool-pill {
+  clip-path: polygon(8px 0, 100% 0, 100% 100%, 8px 100%, 0 50%);
+  padding: 4px 12px 4px 16px;
+  border-radius: 0 !important;
+}
+.event-tag {
+  border-radius: 999px 4px 999px 4px !important;
+}
+.r-pill {
+  border-radius: 4px 14px 4px 14px !important;
+}
+.ck-key {
+  clip-path: polygon(0 0, 100% 0, 100% 70%, 50% 100%, 0 70%);
+  border-radius: 0 !important;
+  padding-bottom: 12px;
+}
+.note-n {
+  clip-path: polygon(0 0, 100% 0, 100% 72%, 50% 100%, 0 72%);
+  border-radius: 0 !important;
+  padding-bottom: 6px;
+}
+
+/* Buttons: chamfered, blob, ticket */
+.btn {
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+}
+.btn-ink {
+  border-radius: 18px 6px 18px 6px !important;
+}
+.btn-orange {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+}
+.plink {
+  clip-path: polygon(6px 0, 100% 0, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+}
+.modal-close {
+  clip-path: polygon(0 0, 100% 0, 100% 70%, 85% 100%, 0 100%);
+}
+.to-top {
+  border-radius: 4px 14px 4px 14px !important;
+}
+
+/* Nav shaped bar */
+.header {
+  clip-path: polygon(0 0, 100% 0, 98.5% 100%, 1.5% 100%);
+}
+.nav a {
+  clip-path: polygon(6px 0, 100% 0, 100% 100%, 0 100%, 0 6px);
+}
+
+/* Modal notched */
+.modal-panel {
+  clip-path: polygon(0 0, 100% 0, 100% 94%, 94% 100%, 6% 100%, 0 94%);
+  padding: 24px 24px 30px;
+}
+
+/* Footer blocks */
+.keys-hint {
+  clip-path: polygon(0 0, 100% 0, 96% 100%, 4% 100%);
+  padding: 10px 18px;
+}
+.contact-foot {
+  clip-path: polygon(2% 0, 98% 0, 100% 100%, 0 100%);
+  padding: 16px 18px;
+}
+.foot-hand {
+  border-radius: 4px 12px 4px 12px !important;
+}
+
+/* Header menu button stays easy tap but shaped */
+.menu-btn {
+  clip-path: polygon(0 0, 100% 0, 100% 78%, 82% 100%, 0 100%);
+}
+
+/* Hero hey label blob */
+.hero-hey {
+  border-radius: 60% 40% 30% 70% / 60% 30% 70% 40% !important;
+  padding: 6px 14px;
+  display: inline-block;
+}
+
+/* Hover: small radius shift */
+.pcard:hover, .event:hover, .article:hover, .service:hover, .contact-card:hover {
+  border-radius: 14px 28px 10px 30px !important;
+}
+
+/* Reduced motion: keep shapes, no motion */
+@media (prefers-reduced-motion: reduce) {
+  .pcard, .event, .article, .service, .contact-card {
+    transform: none !important;
+  }
+}
