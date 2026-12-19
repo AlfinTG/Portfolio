@@ -42,33 +42,33 @@
   --tone-ink: #1b1a2e;
   --tone-soft: rgba(27, 26, 46, 0.82);
   --tone-line: rgba(27, 26, 46, 0.28);
-  --tone-star: #9c3514;
+  --tone-star: #7c2a10;
 }
 .tone-rust {
   --tone: #b8421e;
   --tone-ink: #fff6e8;
-  --tone-soft: rgba(255, 246, 232, 0.86);
+  --tone-soft: rgba(255, 246, 232, 0.95);
   --tone-line: rgba(255, 246, 232, 0.34);
-  --tone-star: #f0b93a;
+  --tone-star: #fff6e8;
 }
 .tone-indigo {
   --tone: #24348a;
   --tone-ink: #fff6e8;
-  --tone-soft: rgba(255, 246, 232, 0.86);
+  --tone-soft: rgba(255, 246, 232, 0.95);
   --tone-line: rgba(255, 246, 232, 0.34);
-  --tone-star: #f0b93a;
+  --tone-star: #fff6e8;
 }
 .tone-teal {
   --tone: #0f6b63;
   --tone-ink: #fff6e8;
-  --tone-soft: rgba(255, 246, 232, 0.86);
+  --tone-soft: rgba(255, 246, 232, 0.95);
   --tone-line: rgba(255, 246, 232, 0.34);
-  --tone-star: #f0b93a;
+  --tone-star: #fff6e8;
 }
 .tone-plum {
   --tone: #5a2a73;
   --tone-ink: #fff6e8;
-  --tone-soft: rgba(255, 246, 232, 0.86);
+  --tone-soft: rgba(255, 246, 232, 0.95);
   --tone-line: rgba(255, 246, 232, 0.34);
   --tone-star: #ffd08a;
 }
@@ -77,7 +77,7 @@
   --tone-ink: #1b1a2e;
   --tone-soft: rgba(27, 26, 46, 0.82);
   --tone-line: rgba(27, 26, 46, 0.28);
-  --tone-star: #8c2f12;
+  --tone-star: #62200c;
 }
 .tone-mint {
   --tone: #bfe0c8;
@@ -105,7 +105,7 @@
   --tone-ink: #1b1a2e;
   --tone-soft: rgba(27, 26, 46, 0.82);
   --tone-line: rgba(27, 26, 46, 0.28);
-  --tone-star: #a82c4a;
+  --tone-star: #86233b;
 }
 .tone-cream {
   --tone: #fff6e4;
