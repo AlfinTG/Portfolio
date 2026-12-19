@@ -37,7 +37,7 @@ export default function Hero() {
       <div className="wrap hero-inner">
         <div>
           <span className="hero-hey">
-            <TypeText text="B.Tech CSE · Indore" speed={16} />
+            <TypeText text="B.Tech CSE · Indore" speed={48} />
           </span>
           <div className="hero-name-row" data-reveal style={{ ['--d' as string]: '40ms' }}>
             <img
@@ -50,7 +50,7 @@ export default function Hero() {
               decoding="async"
             />
             <h1>
-              <TypeText text="Alfin Tom George." speed={32} pointer />
+              <TypeText text="Alfin Tom George." speed={78} pointer />
             </h1>
           </div>
           <StrokeDraw
@@ -63,13 +63,13 @@ export default function Hero() {
           />
 
           <p className="hero-intro" style={{ ['--d' as string]: '170ms' }}>
-            <TypeText text="Second-year Computer Science student. I write first and build after: a first-author paper, articles on AI and teaching, and civic tools I put together late at night at my hostel desk. My rule is simple — show the evidence, explain it clearly, and keep the facts honest." speed={8} />
+            <TypeText text="I am a second-year Computer Science student in Indore. I write first, then build: a first-author research paper, articles about AI and teaching, and civic tools made late at night at my desk. I keep the evidence visible and the facts honest." speed={26} mode="lines" />
           </p>
 
           <ul className="hero-lines" style={{ ['--d' as string]: '230ms' }} aria-label="In short">
             {profile.lines.map((line) => (
               <li key={line}>
-                <TypeText text={line} speed={12} />
+                <TypeText text={line} speed={42} />
               </li>
             ))}
           </ul>

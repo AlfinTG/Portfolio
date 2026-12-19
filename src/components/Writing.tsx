@@ -28,22 +28,22 @@ export default function Writing() {
             <CircledNum n="01" /> Writing &amp; research
           </p>
           <h2 id="writing-title" className="sec-title" style={{ ['--d' as string]: '60ms' }}>
-            <TypeText text="I write first. Then I build it." speed={28} pointer />
+            <TypeText text="I write first. Then I build." speed={58} pointer />
           </h2>
           <StrokeDraw className="sec-draw" viewBox="0 0 240 24" path="M2 12 C 40 4, 80 20, 120 10 S 180 2, 238 12" duration={900} />
           <p className="sec-note" style={{ ['--d' as string]: '120ms' }}>
-            <TypeText text="Everything here starts on paper: a first-author paper presented at RAMSITA-2026, an article about AI and teaching, and an essay on quantum machine learning." speed={8} />
+            <TypeText text="Everything here starts on paper: a first-author paper at RAMSITA-2026, an article about AI and teaching, and an essay on quantum machine learning." speed={24} mode="lines" />
           </p>
         </div>
 
-        <article className="research-card" data-reveal aria-labelledby="research-title">
+        <article className="research-card tilt-card" data-reveal aria-labelledby="research-title">
           <div className="r-top">
             <span className="r-pill r-pill-solid">{research.role}</span>
             <span className="r-pill">RAMSITA-2026</span>
             <span className="r-pill">Advances in Intelligent Systems Research</span>
           </div>
           <h3 id="research-title">
-            <TypeText text={research.title} speed={20} />
+            <TypeText text={research.title} speed={52} />
           </h3>
           <p className="r-note">
             Presented at the 2nd International Conference on Recent Advancement and Modernization in Sustainable Intelligent
@@ -80,10 +80,10 @@ export default function Writing() {
 
         <div className="articles">
           {articles.map((a, i) => (
-            <article key={a.title} className="article" data-reveal style={{ ['--d' as string]: `${i * 90}ms` }}>
+            <article key={a.title} className="article tilt-card" data-reveal style={{ ['--d' as string]: `${i * 90}ms` }}>
               <span className="article-outlet">{a.outlet}</span>
               <h3>
-                <TypeText text={a.title} speed={20} />
+                <TypeText text={a.title} speed={48} />
               </h3>
               <p className="article-note">{a.note}</p>
               {a.href ? (

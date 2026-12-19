@@ -16,7 +16,7 @@ function ArrowUpRight() {
 function ProjectCard({ project, delay, onOpen }: { project: Project; delay: number; onOpen: (id: string) => void }) {
   return (
     <article
-      className={`pcard tone-${project.tone}`}
+      className={`pcard tilt-card tone-${project.tone}`}
       style={{ ['--d' as string]: `${delay}ms` }}
       aria-label={`${project.title} — ${project.kind}`}
       onClick={() => onOpen(project.id)}
@@ -180,7 +180,6 @@ export default function Work() {
   const featured = filter === 'all' ? visible.filter((p) => p.featured) : [];
   const rest = filter === 'all' ? visible.filter((p) => !p.featured) : visible;
 
-  // Deep link: #project-sift opens that detail view.
   useEffect(() => {
     const fromHash = () => {
       const m = window.location.hash.match(/^#project-(.+)$/);
@@ -212,11 +211,11 @@ export default function Work() {
             <CircledNum n="02" /> Things I built
           </p>
           <h2 id="work-title" className="sec-title" style={{ ['--d' as string]: '60ms' }}>
-            <TypeText text="Made to be used, not just demoed." speed={28} pointer />
+            <TypeText text="Made to be used, not just demoed." speed={58} pointer />
           </h2>
           <StrokeDraw className="sec-draw" viewBox="0 0 240 24" path="M4 14 C 44 4, 84 22, 124 12 S 184 4, 236 14" duration={900} />
           <p className="sec-note" style={{ ['--d' as string]: '120ms' }}>
-            <TypeText text="Nine projects, all public on GitHub. Click any card for the problem, what I built, how it works, and the evidence. Links go to the live app or the code." speed={8} />
+            <TypeText text="Nine projects, all public on GitHub. Click any card for the problem, what I built, how it works, and the evidence. Links go to the live app or the code." speed={24} mode="lines" />
           </p>
         </div>
 
@@ -263,7 +262,7 @@ export default function Work() {
               <button
                 key={p.id}
                 type="button"
-                className="more-row more-row-btn"
+                className="more-row more-row-btn tilt-card"
                 onClick={() => openProject(p.id)}
               >
                 <span>

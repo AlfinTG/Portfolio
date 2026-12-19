@@ -14,7 +14,6 @@ const goText: Record<string, string> = {
 export default function Contact() {
   const { scrollTo } = useSmoothScroll();
 
-  // Small keyboard shortcuts: E, P, G, L — ignored while typing or with modifiers.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -39,13 +38,13 @@ export default function Contact() {
           <CircledNum n="06" /> Say hi
         </p>
         <h2 id="contact-title" className="contact-title" style={{ ['--d' as string]: '60ms' }}>
-          <TypeText text="Let’s make something useful." speed={28} pointer />
+          <TypeText text="Let’s make something useful." speed={58} pointer />
         </h2>
         <p className="contact-hand" style={{ ['--d' as string]: '110ms' }}>
-          <TypeText text="I usually reply after class." speed={12} />
+          <TypeText text="I usually reply after class." speed={42} />
         </p>
         <p className="contact-note" style={{ ['--d' as string]: '160ms' }}>
-          <TypeText text="I’m in Indore, open to part-time work, research help, and interesting projects. Email is the fastest way to reach me." speed={8} />
+          <TypeText text="I am in Indore, open to part-time work, research help, and interesting projects. Email is the fastest way to reach me." speed={26} mode="lines" />
         </p>
         <StrokeDraw
           className="closing-draw"
@@ -66,10 +65,10 @@ export default function Contact() {
           />
           <div className="contact-about-text">
             <p className="contact-about-name">
-              <TypeText text="Alfin Tom George" speed={16} />
+              <TypeText text="Alfin Tom George" speed={48} />
             </p>
             <p className="contact-about-intro">
-              <TypeText text="Second-year Computer Science student in Indore. I write first and build after, and I keep the facts honest." speed={8} />
+              <TypeText text="Second-year Computer Science student in Indore. I write first, then build, and I keep the facts honest." speed={26} mode="lines" />
             </p>
           </div>
         </div>
@@ -78,7 +77,7 @@ export default function Contact() {
           {contactKeys.map((c, i) => (
             <a
               key={c.label}
-              className="contact-card"
+              className="contact-card tilt-card"
               href={c.href}
               data-reveal
               style={{ ['--d' as string]: `${i * 60}ms` }}
