@@ -2,7 +2,7 @@ import { certifications, chapters, education } from '../data/portfolio';
 
 export default function Journey() {
   return (
-    <section id="journey" className="section band-rust" aria-labelledby="journey-title">
+    <section id="journey" className="section band-white" aria-labelledby="journey-title">
       <div className="wrap">
         <div className="sec-head">
           <p className="kicker" data-reveal>
