@@ -22,7 +22,7 @@ export const projects: Project[] = [
     category: 'civic',
     blurb:
       'A civic-service workflow where complaints arrive with a photo and a location, get triaged with AI, and close with evidence.',
-    facts: ['Placed 5th at SYNAPSE AI', 'Team Synapse AI · Problem Statement PS-06'],
+    facts: ['136 tests pass', 'Top 5 at SYNAPSE AI (no prize)', 'Team Synapse AI · PS-06'],
     tags: ['Civic tech', 'AI-assisted triage', 'Team project'],
     repo: 'https://github.com/AlfinTG/Hotspot-311',
     tone: 'rust',
@@ -35,7 +35,7 @@ export const projects: Project[] = [
     category: 'product',
     blurb:
       'A scam-message analyzer that flags fraud texts. It scores 99.28% accuracy on the UCI SMS spam dataset and ships with 104 tests.',
-    facts: ['99.28% accuracy · UCI SMS spam dataset', '104 tests', 'Entered in HACKxCRAFT'],
+    facts: ['99.28% accuracy · UCI SMS spam', '104 tests · 94% coverage', 'Live with Postgres'],
     tags: ['FinTech', 'Scam detection', 'Hackathon build'],
     repo: 'https://github.com/AlfinTG/SIFT',
     demo: 'https://sift-64rl.onrender.com',
@@ -49,7 +49,7 @@ export const projects: Project[] = [
     category: 'product',
     blurb:
       'A full hotel booking and management product built on the MERN stack, from room booking to the admin side, with 89 tests.',
-    facts: ['MERN stack', '89 tests', 'Live demo'],
+    facts: ['89 tests', '11 hotels · 48 rooms', '2,673 demo bookings'],
     tags: ['Hotel tech', 'MERN', 'Web app'],
     repo: 'https://github.com/AlfinTG/HotelPro',
     demo: 'https://hotelpro-s7js.onrender.com',
@@ -66,6 +66,7 @@ export const projects: Project[] = [
     facts: ['Groups recurring complaints', 'Surfaces likely root causes'],
     tags: ['GovTech', 'NLP', 'Analytics'],
     repo: 'https://github.com/AlfinTG/NIVARA',
+    demo: 'https://nivara-sigma-two.vercel.app',
     tone: 'teal',
     featured: true,
   },
@@ -91,6 +92,7 @@ export const projects: Project[] = [
     facts: ['21 backend + 24 frontend tests passed'],
     tags: ['Customer analytics', 'Sentiment'],
     repo: 'https://github.com/AlfinTG/SignalIQ',
+    demo: 'https://signal-iq-hazel.vercel.app',
     tone: 'sky',
   },
   {
@@ -138,3 +140,5 @@ export const moreProjects = [
   { id: 'space-war', name: 'Space-War', note: 'Python game', repo: 'https://github.com/AlfinTG/Space-War' },
   { id: 'kit', name: 'KIT', note: 'Voice-first personal assistant', repo: 'https://github.com/AlfinTG/KIT' },
 ];
+
+

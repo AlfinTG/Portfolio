@@ -23,7 +23,7 @@ export const profile = {
   ],
   stats: [
     { n: '9', label: 'projects built' },
-    { n: '8', label: 'hackathons & events' },
+    { n: '10', label: 'hackathons & events' },
     { n: '1', label: 'published paper' },
     { n: '3', label: 'client pitch sites' },
   ],
@@ -71,51 +71,63 @@ export type EventItem = {
 
 export const events: EventItem[] = [
   {
-    name: 'SYNAPSE AI',
-    tag: '5th place',
-    detail: 'Hotspot 311 placed 5th at SYNAPSE AI with Team Synapse AI. Problem Statement PS-06.',
+    name: 'TCS CodeVita Season 14',
+    tag: 'Round 1 · not attending',
+    detail: 'Round 1 on 11 Dec 2026, online. Did not take part in this round.',
     tone: 'cream',
   },
   {
+    name: 'Build Your First AI Automation',
+    tag: 'Attended · 13 Dec 2026',
+    detail: 'Zoom session, 4:00 pm to 5:30 pm on 13 Dec 2026. Joined the full session.',
+    tone: 'mustard',
+  },
+  {
+    name: 'SYNAPSE AI',
+    tag: 'Top 5 · no prize',
+    detail: 'Hotspot 311 placed in the top 5 at SYNAPSE AI (no prize or cash). AITR, CSE AI & ML Department, 12 Dec 2026. Build not complete; will develop it further.',
+    tone: 'rust',
+  },
+  {
     name: 'HACKxCRAFT',
-    tag: 'Round 2 · 20–21 Dec 2026',
-    detail: 'Entered SIFT at LNCT Bhopal. Round 1 PDF is submitted; Round 2 runs on 20–21 December 2026.',
+    tag: 'Shortlisted · top 36 of 747',
+    detail: 'Registered as a team on 17 Dec 2026. Shortlisted for Round 2 (top 36 of 747 teams, top 6 in FinTech house). Round 2: online meeting 20 Dec 9:00 am, problem reveal 10:00 am, final submission 21 Dec 2:00 pm, results 21 Dec 7:00 pm. Grand Finale 26 Dec 2026, 9:00 am to 5:01 pm at LNCT Group of Colleges, Bhopal. Prize pool ₹37,000.',
     tone: 'indigo',
   },
   {
     name: 'REALMS 2.0',
-    tag: 'IND-03',
-    detail: 'Worked on IND-03, an XR-based workforce training system.',
-    tone: 'rust',
-  },
-  {
-    name: 'ASIA Hackathon',
-    tag: 'DevHarbour',
-    detail: 'Took part through DevHarbour.',
+    tag: 'Registered · IND-03',
+    detail: 'Registered. Chose IND-03, an XR-Based Workforce Training and Competency Assessment System, in the Industry domain. PPT submission 30 Dec 2026; shortlist 4–6 Jan 2027; building 6–16 Jan 2027; Grand Finale 17–18 Jan 2027 (offline). Prize pool up to ₹1.5 lakh plus seed funding.',
     tone: 'teal',
   },
   {
+    name: 'ASIA Hackathon',
+    tag: 'Registered · individual',
+    detail: 'Registered on 17 Dec 2026 as an individual. Round 1 registration 13 Dec 2026 to 3 Jan 2027; 1,441 registered so far. Next rounds on the Unstop page.',
+    tone: 'plum',
+  },
+  {
     name: 'Smart India Hackathon',
-    tag: 'Concept',
-    detail: 'Worked on an AI-powered EPC Project Intelligence Platform problem concept.',
+    tag: 'Earlier participation',
+    detail: 'Earlier participation (from resume): AI-powered EPC Project Intelligence Platform concept.',
     tone: 'lilac',
   },
   {
     name: 'WhyCode.4u Hackathon',
-    tag: 'Participant',
-    detail: 'Built and competed at the WhyCode.4u Hackathon.',
+    tag: 'Earlier participation',
+    detail: 'Earlier participation (from resume): built and competed at the WhyCode.4u Hackathon.',
     tone: 'rose',
   },
   {
     name: 'Build Battle',
-    tag: 'Frontend Arena',
-    detail: 'Took part in Build Battle, organised by Frontend Arena.',
+    tag: 'Earlier participation',
+    detail: 'Earlier participation (from resume): took part in Build Battle, organised by Frontend Arena.',
     tone: 'sky',
   },
   {
     name: 'Qiskit Fall Fest 2026',
-    tag: 'Essay competition',
-    detail: 'Wrote a quantum machine learning essay for the Essay Competition. Team 515345-B1EHK7W.',
+    tag: 'Earlier participation',
+    detail: 'Earlier participation (from resume): wrote a quantum machine learning essay for the Essay Competition. Team 515345-B1EHK7W.',
     tone: 'plum',
   },
 ];
@@ -148,7 +160,7 @@ export const chapters = [
   {
     when: 'Along the way',
     title: 'Kept writing, building and showing up',
-    text: 'Nine projects, eight hackathons and events, an article for YouThinkistan, and pitch sites for three Indore businesses.',
+    text: 'Nine projects, ten hackathons and events, an article for YouThinkistan, and pitch sites for three Indore businesses.',
     tone: 'rust' as Tone,
   },
 ];
@@ -218,12 +230,6 @@ export const services = [
     tone: 'rust' as Tone,
   },
   {
-    title: 'Documentation',
-    lead: 'Clear records of what a project does, how it works, and how to use it.',
-    items: ['Technical and academic docs', 'Step-by-step explanations', 'Learning notes', 'Attention to detail'],
-    tone: 'teal' as Tone,
-  },
-  {
     title: 'Research Help',
     lead: 'Reading, summarising, and structuring research into something people can follow.',
     items: ['Research assistance', 'Summarising complex topics', 'Structuring reports', 'Presentation support'],
@@ -231,7 +237,7 @@ export const services = [
   },
   {
     title: 'Entry-Level Tech Support',
-    lead: 'I help with hands-on tech tasks across civic tech, accessibility, productivity, and AI-enabled workflows.',
+    lead: 'Hands-on help across civic tech, accessibility, productivity, and AI-enabled workflows.',
     items: ['C++ and Python fundamentals', 'Data structures and algorithms', 'AI-assisted workflows', 'Basic full-stack builds'],
     tone: 'plum' as Tone,
   },
