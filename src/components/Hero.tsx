@@ -40,7 +40,7 @@ export default function Hero() {
           <div className="hero-name-row" data-reveal style={{ ['--d' as string]: '40ms' }}>
             <img
               className="hero-portrait"
-              src="/alfin-portrait.jpg"
+              src={`${import.meta.env.BASE_URL}alfin-portrait.jpg`}
               alt="Alfin Tom George"
               width={88}
               height={88}

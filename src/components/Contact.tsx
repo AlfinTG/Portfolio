@@ -50,7 +50,7 @@ export default function Contact() {
         <div className="contact-about" data-reveal style={{ ['--d' as string]: '200ms' }}>
           <img
             className="contact-portrait"
-            src="/alfin-portrait.jpg"
+            src={`${import.meta.env.BASE_URL}alfin-portrait.jpg`}
             alt="Alfin Tom George"
             width={160}
             height={160}
