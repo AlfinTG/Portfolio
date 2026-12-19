@@ -1,0 +1,194 @@
+/* ── Project detail modal ─────────────────────────────────── */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(20, 18, 40, 0.55);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  animation: modalFade 0.2s var(--ease);
+}
+@keyframes modalFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-panel {
+  width: 100%;
+  max-width: 720px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: #fbf3e4;
+  color: #1b1838;
+  border: 2px solid #1b1838;
+  border-radius: 22px;
+  box-shadow: 8px 8px 0 #14183c;
+  padding: clamp(20px, 3vw, 32px);
+  position: relative;
+  animation: modalIn 0.35s var(--spring);
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+.modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.modal-kicker {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #b83a12;
+  margin-bottom: 6px;
+}
+.modal-panel h3 {
+  font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: #1b1838;
+}
+.modal-one {
+  margin-top: 8px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: #3a3a50;
+  max-width: 58ch;
+}
+
+.modal-close {
+  flex: none;
+  padding: 9px 14px;
+  border: 2px solid #1b1838;
+  border-radius: 999px;
+  background: #1b1838;
+  color: #fbf3e4;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.3s var(--spring), box-shadow 0.3s var(--spring);
+  box-shadow: 3px 3px 0 #b83a12;
+}
+.modal-close:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 #b83a12;
+}
+
+.modal-meta {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  border-top: 2px dashed rgba(27, 24, 56, 0.22);
+  border-bottom: 2px dashed rgba(27, 24, 56, 0.22);
+  margin-bottom: 18px;
+}
+.modal-meta div {
+  padding: 10px 0;
+  border-bottom: 1px dashed rgba(27, 24, 56, 0.18);
+}
+.modal-meta div:last-child { border-bottom: 0; }
+.modal-meta dt {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #4a4860;
+}
+.modal-meta dd {
+  margin-top: 3px;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: #1b1838;
+}
+
+.detail-section {
+  padding: 14px 0;
+  border-bottom: 1px dashed rgba(27, 24, 56, 0.18);
+}
+.detail-section:last-of-type { border-bottom: 0; }
+.detail-section h4 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #b83a12;
+  margin-bottom: 6px;
+}
+.detail-section p {
+  font-size: 15px;
+  line-height: 1.62;
+  color: #2a2a40;
+  max-width: 62ch;
+}
+
+.modal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 2px dashed rgba(27, 24, 56, 0.22);
+}
+.modal-links .plink {
+  background: #1b1838;
+  color: #fbf3e4;
+  border-color: #1b1838;
+}
+.modal-links .plink-ghost {
+  background: transparent;
+  color: #1b1838;
+}
+.modal-links .plink-ghost:hover {
+  background: #1b1838;
+  color: #fbf3e4;
+}
+
+.more-row-btn {
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  border-top: 1px solid rgba(246, 238, 225, 0.2);
+}
+.more-row-btn:last-child { border-bottom: 1px solid rgba(246, 238, 225, 0.2); }
+
+@media (min-width: 640px) {
+  .modal-meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 24px;
+  }
+}
+
+@media (max-width: 639px) {
+  .modal-backdrop {
+    padding: 0;
+    place-items: stretch;
+  }
+  .modal-panel {
+    max-width: none;
+    max-height: 100vh;
+    height: 100vh;
+    border-radius: 0;
+    border: 0;
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-backdrop,
+  .modal-panel {
+    animation: none !important;
+  }
+}

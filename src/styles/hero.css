@@ -3,8 +3,8 @@
   position: relative;
   padding-top: 118px;
   padding-bottom: clamp(44px, 6vw, 76px);
-  background: #fbf2dd;
-  color: #1b1a2e;
+  background: #fbf3e4;
+  color: #1b1838;
   overflow: hidden;
 }
 .hero-dots {
@@ -26,10 +26,25 @@
   font-family: var(--font-hand);
   font-size: clamp(1.55rem, 3vw, 1.95rem);
   font-weight: 600;
-  color: #b8421e;
+  color: #b83a12;
   display: inline-block;
   transform: rotate(-3deg);
   margin-bottom: 6px;
+}
+.hero-name-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.hero-portrait {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #1b1838;
+  box-shadow: 4px 4px 0 #b83a12;
+  flex: none;
 }
 .hero h1 {
   font-size: clamp(3rem, 7.2vw, 5.9rem);
@@ -37,23 +52,23 @@
   line-height: 0.92;
   letter-spacing: -0.04em;
   max-width: 9ch;
-  color: #1c2a6b;
+  color: #1b1838;
 }
 .squiggle {
   width: min(230px, 58vw);
   height: 18px;
   margin-top: 14px;
-  color: #0e7c74;
+  color: #b83a12;
 }
 .hero-intro {
   margin-top: 20px;
   max-width: 52ch;
   font-size: 18px;
   line-height: 1.68;
-  color: #30304a;
+  color: #3a3a50;
 }
 .hero-intro strong {
-  color: #1c2a6b;
+  color: #1b1838;
   font-weight: 700;
 }
 .hero-lines {
@@ -76,7 +91,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #b8421e;
+  background: #b83a12;
   margin: 0 12px;
 }
 .hero-actions {
@@ -97,7 +112,7 @@
   transform: rotate(-1.5deg);
 }
 .hero-hand-note svg {
-  color: #0e7c74;
+  color: #b83a12;
   animation: nudge 2.2s ease-in-out infinite alternate;
 }
 @keyframes nudge {
@@ -124,21 +139,21 @@
   font-family: var(--font-hand);
   font-size: 1.35rem;
   font-weight: 600;
-  color: #1c2a6b;
+  color: #1b1838;
   transform: rotate(-2deg);
 }
 .place-tag svg {
-  color: #b8421e;
+  color: #b83a12;
 }
 .note-card {
   position: relative;
   width: 100%;
   padding: 26px 22px 20px;
   background: #f0b93a;
-  color: #1b1a2e;
-  border: 2px solid #1b1a2e;
+  color: #1b1838;
+  border: 2px solid #1b1838;
   border-radius: 20px;
-  box-shadow: 7px 7px 0 #1b1a2e;
+  box-shadow: 7px 7px 0 #1b1838;
   transform: rotate(1.4deg);
 }
 .note-card::before {
@@ -164,7 +179,7 @@
   font-size: 1.8rem;
   font-weight: 700;
   line-height: 1;
-  color: #1b1a2e;
+  color: #1b1838;
   letter-spacing: 0;
 }
 .note-head span {
@@ -173,7 +188,7 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
   padding: 4px 9px;
-  border: 1.5px solid #1b1a2e;
+  border: 1.5px solid #1b1838;
   border-radius: 999px;
   background: #fffaf0;
 }
@@ -196,7 +211,7 @@
   font-style: italic;
   font-weight: 700;
   font-size: 15px;
-  color: #8c2f12;
+  color: #8a2a12;
   flex: none;
 }
 .note-list b {
@@ -222,11 +237,11 @@
   grid-template-columns: repeat(2, auto);
   gap: 10px 22px;
   padding: 15px 20px 16px;
-  background: #0f3d3b;
+  background: #0e3b40;
   color: #fff6e2;
-  border: 2px solid #1b1a2e;
+  border: 2px solid #1b1838;
   border-radius: 16px;
-  box-shadow: 5px 5px 0 #b8421e;
+  box-shadow: 5px 5px 0 #b83a12;
   transform: rotate(-2deg);
 }
 .stat b {
