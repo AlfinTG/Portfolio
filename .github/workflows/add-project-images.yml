@@ -1,0 +1,56 @@
+name: Add project screenshots
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/add-project-images.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  add-images:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install deps
+        run: npm ci --no-audit --no-fund
+      - name: Download pack
+        run: |
+          curl -fsSL -o /tmp/shots.zip "https://tmpfiles.org/dl/1797713022.a3bf198a2bde6e0/wUA4sm0euhz4/portfolio-projects-images.zip"
+          mkdir -p /tmp/shots
+          cd /tmp/shots
+          unzip -o -q /tmp/shots.zip
+          ls -la
+      - name: Build web images
+        run: |
+          cat > /tmp/web.js <<'JS'
+          const sharp = require('sharp');
+          const fs = require('fs');
+          const path = require('path');
+          (async () => {
+            const dir = '/tmp/shots';
+            for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.jpg')).sort()) {
+              const buf = await sharp(path.join(dir, f))
+                .resize({ width: 800 })
+                .extract({ left: 0, top: 0, width: 800, height: 450 })
+                .jpeg({ quality: 55, mozjpeg: true, progressive: true, chromaSubsampling: '4:2:0' })
+                .toBuffer();
+              fs.writeFileSync(path.join('public/projects', f), buf);
+              console.log(f, buf.length);
+            }
+          })();
+          JS
+          node /tmp/web.js
+      - name: Commit images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/projects
+          git rm .github/workflows/add-project-images.yml
+          git commit -m "feat: add 19 real project screenshots to public/projects"
+          git push
