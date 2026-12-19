@@ -19,10 +19,10 @@ export default function Events() {
       <div className="wrap">
         <div className="sec-head">
           <p className="kicker" data-reveal>
-            02 — Events &amp; hackathons
+            03 — Events &amp; hackathons
           </p>
           <h2 id="events-title" className="sec-title" data-reveal style={{ ['--d' as string]: '60ms' }}>
-            Rooms full of ideas, <em>and a few results.</em>
+            Rooms full of ideas, <em>and real results.</em>
           </h2>
           <p className="sec-note" data-reveal style={{ ['--d' as string]: '120ms' }}>
             Eight events and competitions so far. Some are finished, one is happening right now — Round 2 of HACKxCRAFT is on
