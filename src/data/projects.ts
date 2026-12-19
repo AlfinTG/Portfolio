@@ -32,6 +32,9 @@ export const projects: Project[] = [
     facts: ['136 tests pass', 'Top 5 at SYNAPSE AI (no prize)', 'Team Synapse AI · PS-06'],
     tags: ['Civic tech', 'AI-assisted triage', 'Team project'],
     repo: 'https://github.com/AlfinTG/Hotspot-311',
+    screenshots: [
+      { src: '/projects/hotspot311-home.png', alt: 'Hotspot 311 home page screenshot', caption: 'Live home page' },
+    ],
     tone: 'rust',
     featured: true,
   },
@@ -47,7 +50,7 @@ export const projects: Project[] = [
     repo: 'https://github.com/AlfinTG/SIFT',
     demo: 'https://sift-64rl.onrender.com',
     screenshots: [
-      { src: '/projects/sift-1.png', alt: 'SIFT home page screenshot', caption: 'Live home page' },
+      { src: '/projects/sift-home.png', alt: 'SIFT home page screenshot', caption: 'Live home page' },
     ],
     tone: 'indigo',
     featured: true,
@@ -64,7 +67,7 @@ export const projects: Project[] = [
     repo: 'https://github.com/AlfinTG/HotelPro',
     demo: 'https://hotelpro-s7js.onrender.com',
     screenshots: [
-      { src: '/projects/hotelpro-1.png', alt: 'HotelPro guest home page screenshot', caption: 'Live guest home page' },
+      { src: '/projects/hotelpro-home.png', alt: 'HotelPro guest home page screenshot', caption: 'Live guest home page' },
     ],
     tone: 'mustard',
     featured: true,
@@ -81,7 +84,7 @@ export const projects: Project[] = [
     repo: 'https://github.com/AlfinTG/NIVARA',
     demo: 'https://nivara-sigma-two.vercel.app',
     screenshots: [
-      { src: '/projects/nivara-1.png', alt: 'NIVARA sign-in page screenshot', caption: 'Sign-in screen (synthetic demo accounts)' },
+      { src: '/projects/nivara-home.png', alt: 'NIVARA sign-in page screenshot', caption: 'Sign-in screen (synthetic demo accounts)' },
     ],
     tone: 'teal',
     featured: true,
@@ -110,7 +113,7 @@ export const projects: Project[] = [
     repo: 'https://github.com/AlfinTG/SignalIQ',
     demo: 'https://signal-iq-hazel.vercel.app',
     screenshots: [
-      { src: '/projects/signaliq-1.png', alt: 'SignalIQ sign-in page screenshot', caption: 'Sign-in screen' },
+      { src: '/projects/signaliq-home.png', alt: 'SignalIQ sign-in page screenshot', caption: 'Sign-in screen' },
     ],
     tone: 'sky',
   },
@@ -137,7 +140,7 @@ export const projects: Project[] = [
     tags: ['Accessibility', 'Prototype'],
     repo: 'https://github.com/AlfinTG/SAVRA',
     screenshots: [
-      { src: '/projects/savra-1.png', alt: 'SAVRA Command Center screenshot', caption: 'Prototype Command Center' },
+      { src: '/projects/savra-command.png', alt: 'SAVRA Command Center screenshot', caption: 'Prototype Command Center' },
     ],
     tone: 'cream',
   },
@@ -170,4 +173,3 @@ export const moreProjects: MoreProject[] = [
   { id: 'space-war', name: 'Space-War', note: 'Python game', repo: 'https://github.com/AlfinTG/Space-War' },
   { id: 'kit', name: 'KIT', note: 'Voice-first personal assistant', repo: 'https://github.com/AlfinTG/KIT' },
 ];
-
