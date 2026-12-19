@@ -80,7 +80,7 @@
   border-radius: 18px;
   background: transparent;
   color: #f3f7ef;
-  box-shadow: 4px 4px 0 #c14a22;
+  box-shadow: 4px 4px 0 #ffb38a;
   transition:
     transform 0.35s var(--spring),
     background-color 0.25s ease,
@@ -91,7 +91,7 @@
   transform: translate(-3px, -3px);
   background: #f3f7ef;
   color: #1b1a2e;
-  box-shadow: 7px 7px 0 #2f9e8f;
+  box-shadow: 7px 7px 0 #ffb38a;
 }
 .ck-key {
   position: absolute;
@@ -135,7 +135,7 @@
   transition: color 0.25s ease;
 }
 .contact-card:hover .ck-go {
-  color: #cfe8dc;
+  color: #4a4860;
 }
 .keys-hint {
   margin-top: 22px;
@@ -180,7 +180,7 @@
   font-weight: 600;
 }
 .foot-hand {
-  font-family: var(--font-hand);
+  font-family: var(--font-display);
   font-size: 1.3rem;
   font-weight: 600;
   color: #f3f7ef;
