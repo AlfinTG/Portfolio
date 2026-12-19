@@ -1,17 +1,17 @@
-/* ── Hero: paper, big serif name, sticker collage ──────────── */
+/* ── Hero: butter cream, indigo name, teal underline ───────── */
 .hero {
   position: relative;
   padding-top: 118px;
   padding-bottom: clamp(44px, 6vw, 76px);
-  background: var(--paper);
-  color: var(--ink);
+  background: #fbf2dd;
+  color: #1b1a2e;
   overflow: hidden;
 }
 .hero-dots {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background-image: radial-gradient(rgba(23, 24, 28, 0.16) 1.2px, transparent 1.3px);
+  background-image: radial-gradient(rgba(29, 42, 107, 0.22) 1.3px, transparent 1.4px);
   background-size: 22px 22px;
   -webkit-mask-image: radial-gradient(ellipse 55% 60% at 88% 18%, #000 0%, transparent 72%);
   mask-image: radial-gradient(ellipse 55% 60% at 88% 18%, #000 0%, transparent 72%);
@@ -26,7 +26,7 @@
   font-family: var(--font-hand);
   font-size: clamp(1.55rem, 3vw, 1.95rem);
   font-weight: 600;
-  color: var(--orange);
+  color: #b8421e;
   display: inline-block;
   transform: rotate(-3deg);
   margin-bottom: 6px;
@@ -37,51 +37,47 @@
   line-height: 0.92;
   letter-spacing: -0.04em;
   max-width: 9ch;
-  color: var(--ink);
+  color: #1c2a6b;
 }
 .squiggle {
   width: min(230px, 58vw);
   height: 18px;
   margin-top: 14px;
-  color: var(--orange);
+  color: #0e7c74;
 }
 .hero-intro {
   margin-top: 20px;
-  max-width: 50ch;
+  max-width: 52ch;
   font-size: 18px;
   line-height: 1.68;
-  color: #34353d;
+  color: #30304a;
 }
 .hero-intro strong {
-  color: var(--ink);
+  color: #1c2a6b;
   font-weight: 700;
 }
-.hero-stickers {
-  margin-top: 24px;
+.hero-lines {
+  margin-top: 22px;
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px 0;
+  max-width: 56ch;
 }
-.hero-stickers .sticker:nth-child(odd) {
-  transform: rotate(-2deg);
-}
-.hero-stickers .sticker:nth-child(even) {
-  transform: rotate(1.6deg);
-}
-.sticker {
+.hero-lines li {
   display: inline-flex;
   align-items: center;
-  gap: 2px;
-  padding: 6px 13px 7px;
-  border: 2px solid var(--ink);
-  border-radius: 10px;
-  background: var(--tone, var(--mustard));
-  color: var(--tone-ink, var(--ink));
-  font-family: var(--font-hand);
-  font-size: 21px;
-  font-weight: 600;
-  line-height: 1.15;
-  box-shadow: 3px 3px 0 var(--ink);
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #2b2a45;
+}
+.hero-lines li + li::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #b8421e;
+  margin: 0 12px;
 }
 .hero-actions {
   margin-top: 28px;
@@ -97,11 +93,11 @@
   font-family: var(--font-hand);
   font-size: 1.35rem;
   font-weight: 600;
-  color: var(--ink-soft);
+  color: #4a4860;
   transform: rotate(-1.5deg);
 }
 .hero-hand-note svg {
-  color: var(--orange);
+  color: #0e7c74;
   animation: nudge 2.2s ease-in-out infinite alternate;
 }
 @keyframes nudge {
@@ -113,7 +109,7 @@
   }
 }
 
-/* Collage of real, current things */
+/* Desk notes: what is happening right now + a few totals */
 .collage {
   position: relative;
   display: flex;
@@ -128,21 +124,21 @@
   font-family: var(--font-hand);
   font-size: 1.35rem;
   font-weight: 600;
-  color: var(--ink);
+  color: #1c2a6b;
   transform: rotate(-2deg);
 }
 .place-tag svg {
-  color: var(--orange);
+  color: #b8421e;
 }
 .note-card {
   position: relative;
   width: 100%;
   padding: 26px 22px 20px;
-  background: var(--mustard);
-  color: var(--ink);
-  border: 2px solid var(--ink);
+  background: #f0b93a;
+  color: #1b1a2e;
+  border: 2px solid #1b1a2e;
   border-radius: 20px;
-  box-shadow: 7px 7px 0 var(--ink);
+  box-shadow: 7px 7px 0 #1b1a2e;
   transform: rotate(1.4deg);
 }
 .note-card::before {
@@ -152,8 +148,8 @@
   left: 50%;
   width: 94px;
   height: 24px;
-  background: rgba(255, 253, 247, 0.8);
-  border: 1px solid rgba(23, 24, 28, 0.2);
+  background: rgba(255, 250, 240, 0.82);
+  border: 1px solid rgba(27, 26, 46, 0.2);
   transform: translateX(-50%) rotate(-3deg);
 }
 .note-head {
@@ -168,7 +164,7 @@
   font-size: 1.8rem;
   font-weight: 700;
   line-height: 1;
-  color: var(--ink);
+  color: #1b1a2e;
   letter-spacing: 0;
 }
 .note-head span {
@@ -177,9 +173,9 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
   padding: 4px 9px;
-  border: 1.5px solid var(--ink);
+  border: 1.5px solid #1b1a2e;
   border-radius: 999px;
-  background: var(--paper-2);
+  background: #fffaf0;
 }
 .note-list {
   display: grid;
@@ -190,17 +186,17 @@
   align-items: baseline;
   gap: 11px;
   padding: 10px 0;
-  border-top: 1.5px dashed rgba(23, 24, 28, 0.32);
+  border-top: 1.5px dashed rgba(27, 26, 46, 0.32);
 }
 .note-list li:last-child {
-  border-bottom: 1.5px dashed rgba(23, 24, 28, 0.32);
+  border-bottom: 1.5px dashed rgba(27, 26, 46, 0.32);
 }
 .note-n {
   font-family: var(--font-display);
   font-style: italic;
   font-weight: 700;
   font-size: 15px;
-  color: var(--orange);
+  color: #8c2f12;
   flex: none;
 }
 .note-list b {
@@ -213,7 +209,7 @@
   display: block;
   font-size: 13px;
   font-weight: 500;
-  color: rgba(23, 24, 28, 0.72);
+  color: rgba(27, 26, 46, 0.72);
   line-height: 1.4;
 }
 .stat-card {
@@ -226,11 +222,11 @@
   grid-template-columns: repeat(2, auto);
   gap: 10px 22px;
   padding: 15px 20px 16px;
-  background: var(--cobalt);
-  color: #fff8ef;
-  border: 2px solid var(--ink);
+  background: #0f3d3b;
+  color: #fff6e2;
+  border: 2px solid #1b1a2e;
   border-radius: 16px;
-  box-shadow: 5px 5px 0 var(--ink);
+  box-shadow: 5px 5px 0 #b8421e;
   transform: rotate(-2deg);
 }
 .stat b {
@@ -239,7 +235,7 @@
   font-size: 1.7rem;
   font-weight: 700;
   line-height: 1;
-  color: #fff8ef;
+  color: #f6c453;
 }
 .stat span {
   display: block;
@@ -247,5 +243,5 @@
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.02em;
-  color: rgba(255, 248, 239, 0.85);
+  color: rgba(255, 246, 226, 0.88);
 }

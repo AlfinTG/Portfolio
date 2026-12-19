@@ -26,13 +26,6 @@ function PinIcon() {
   );
 }
 
-const stickers = [
-  { text: '5th at SYNAPSE AI', tone: 'mustard' },
-  { text: 'paper published · RAMSITA-2026', tone: 'mint' },
-  { text: 'HACKxCRAFT · Round 2', tone: 'sky' },
-  { text: '3 client sites live', tone: 'rose' },
-];
-
 export default function Hero() {
   const { scrollTo } = useSmoothScroll();
 
@@ -42,7 +35,7 @@ export default function Hero() {
       <div className="wrap hero-inner">
         <div>
           <span className="hero-hey" data-reveal>
-            hey, I&rsquo;m
+            B.Tech CSE · Indore
           </span>
           <h1 data-reveal style={{ ['--d' as string]: '60ms' }}>
             Alfin Tom George.
@@ -52,29 +45,27 @@ export default function Hero() {
           </svg>
 
           <p className="hero-intro" data-reveal style={{ ['--d' as string]: '170ms' }}>
-            Second-year <strong>Computer Science</strong> student at AITR, Indore. I like taking a real, messy problem — a scam
-            text, a dropped complaint, a hotel booking — and building something that actually works. In between I write, present
-            papers, and show up at hackathons.
+            Second-year <strong>Computer Science</strong> student. I write first and build after: a first-author paper, articles
+            on AI and teaching, and civic tools I put together late at night at my hostel desk. My rule is simple — show the
+            evidence, explain it clearly, and keep the facts honest.
           </p>
 
-          <div className="hero-stickers" data-reveal style={{ ['--d' as string]: '230ms' }}>
-            {stickers.map((s) => (
-              <span key={s.text} className={`sticker tone-${s.tone}`}>
-                {s.text}
-              </span>
+          <ul className="hero-lines" data-reveal style={{ ['--d' as string]: '230ms' }} aria-label="In short">
+            {profile.lines.map((line) => (
+              <li key={line}>{line}</li>
             ))}
-          </div>
+          </ul>
 
           <div className="hero-actions" data-reveal style={{ ['--d' as string]: '290ms' }}>
             <a
               className="btn btn-ink"
-              href="#work"
+              href="#writing"
               onClick={(e) => {
                 e.preventDefault();
-                scrollTo('#work', { offset: -70 });
+                scrollTo('#writing', { offset: -70 });
               }}
             >
-              See my work <ArrowDown />
+              Read the paper <ArrowDown />
             </a>
             <a className="btn" href={`mailto:${profile.email}`}>
               Email me <ArrowUpRight />
@@ -82,13 +73,13 @@ export default function Hero() {
           </div>
 
           <p className="hero-hand-note" data-reveal style={{ ['--d' as string]: '340ms' }}>
-            scroll on — the good stuff is below <ArrowDown />
+            scroll on — the work is below <ArrowDown />
           </p>
         </div>
 
         <div className="collage" data-reveal style={{ ['--d' as string]: '200ms' }}>
           <span className="place-tag">
-            <PinIcon /> made in Indore, India
+            <PinIcon /> at my desk in Indore
           </span>
 
           <div className="note-card">

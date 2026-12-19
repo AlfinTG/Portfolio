@@ -9,10 +9,6 @@ function ArrowUpRight() {
   );
 }
 
-function numberFor(id: string) {
-  return String(projects.findIndex((p) => p.id === id) + 1).padStart(2, '0');
-}
-
 function ProjectCard({ project, delay }: { project: Project; delay: number }) {
   return (
     <article
@@ -21,9 +17,6 @@ function ProjectCard({ project, delay }: { project: Project; delay: number }) {
       aria-label={`${project.title} — ${project.kind}`}
     >
       <div className="pcard-top">
-        <span className="pcard-n" aria-hidden="true">
-          {numberFor(project.id)}
-        </span>
         <span className="pcard-kind">{project.kind}</span>
       </div>
       <h3>{project.title}</h3>
@@ -65,17 +58,18 @@ export default function Work() {
   const rest = filter === 'all' ? visible.filter((p) => !p.featured) : visible;
 
   return (
-    <section id="work" className="section band-night" aria-labelledby="work-title">
+    <section id="work" className="section band-teal" aria-labelledby="work-title">
       <div className="wrap">
         <div className="sec-head">
           <p className="kicker" data-reveal>
-            01 — Selected work
+            02 — Things I built
           </p>
           <h2 id="work-title" className="sec-title" data-reveal style={{ ['--d' as string]: '60ms' }}>
-            Real projects, <em>real numbers.</em>
+            Made to be used, <em>not just demoed.</em>
           </h2>
           <p className="sec-note" data-reveal style={{ ['--d' as string]: '120ms' }}>
-            Things I&rsquo;ve built and shipped, from civic platforms to FinTech. Every card links to the live app or the code.
+            Nine projects, all public on GitHub. Each card says what it does and what is checked or measured. Links go to the
+            live app or the code.
           </p>
         </div>
 

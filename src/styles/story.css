@@ -1,4 +1,140 @@
-/* ── Events: mustard room of tickets ───────────────────────── */
+/* ── Writing & research: indigo room, paper cards ──────────── */
+.research-card {
+  display: grid;
+  gap: 20px;
+  padding: clamp(22px, 4vw, 42px);
+  background: #fffaf0;
+  color: #1b1a2e;
+  border: 2px solid #0b0d1f;
+  border-radius: 22px;
+  box-shadow: 6px 6px 0 #0b0d1f;
+}
+.r-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.r-pill {
+  padding: 4px 11px;
+  border: 1.5px solid #1b1a2e;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1.5;
+}
+.r-pill-solid {
+  background: #b8421e;
+  color: #fff8ef;
+}
+.research-card h3 {
+  font-size: clamp(1.8rem, 3.4vw, 2.75rem);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+  max-width: 24ch;
+}
+.r-note {
+  max-width: 58ch;
+  font-size: 15.5px;
+  line-height: 1.62;
+  color: #4a4860;
+}
+.r-meta {
+  display: grid;
+  gap: 0;
+  border-top: 2px dashed rgba(27, 26, 46, 0.2);
+}
+.r-meta div {
+  padding: 10px 0;
+  border-bottom: 2px dashed rgba(27, 26, 46, 0.2);
+}
+.r-meta dt {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #4a4860;
+}
+.r-meta dd {
+  margin-top: 3px;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.r-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.r-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-hand);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #4a4860;
+  transform: rotate(-1.5deg);
+}
+.r-badge svg {
+  color: #b8421e;
+}
+
+.articles {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+.article {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 22px;
+  background: #fffaf0;
+  color: #1b1a2e;
+  border: 2px solid #0b0d1f;
+  border-radius: 18px;
+  box-shadow: 5px 5px 0 #0b0d1f;
+  transition:
+    transform 0.35s var(--spring),
+    box-shadow 0.35s var(--spring);
+}
+.article:hover {
+  transform: translate(-3px, -3px) rotate(-0.4deg);
+  box-shadow: 8px 8px 0 #0b0d1f;
+}
+.article-outlet {
+  font-family: var(--font-hand);
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: #b8421e;
+  line-height: 1.1;
+}
+.article h3 {
+  font-size: 1.5rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.14;
+}
+.article-note {
+  font-size: 13.5px;
+  color: #4a4860;
+}
+.article .plink {
+  align-self: flex-start;
+  margin-top: auto;
+}
+.article-foot {
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+/* ── Events: mustard room, colour cards ────────────────────── */
 .event-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -8,26 +144,26 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 18px 18px 18px;
+  padding: 18px;
   background: var(--tone);
   color: var(--tone-ink);
-  border: 2px solid var(--ink);
+  border: 2px solid #241436;
   border-radius: 18px;
-  box-shadow: 4px 4px 0 var(--ink);
+  box-shadow: 4px 4px 0 #241436;
   transition:
     transform 0.35s var(--spring),
     box-shadow 0.35s var(--spring);
 }
 .event:hover {
   transform: translate(-3px, -3px) rotate(-0.5deg);
-  box-shadow: 7px 7px 0 var(--ink);
+  box-shadow: 7px 7px 0 #241436;
 }
 .event-tag {
   align-self: flex-start;
-  padding: 4px 9px;
+  padding: 4px 10px;
   border-radius: 6px;
-  background: var(--ink);
-  color: var(--cream);
+  background: var(--tone-ink);
+  color: var(--tone);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -54,79 +190,71 @@
   font-family: var(--font-hand);
   font-size: 1.4rem;
   font-weight: 600;
-  color: var(--ink);
+  color: #241436;
   transform: rotate(-1.5deg);
 }
 .events-note svg {
-  color: var(--orange);
+  color: #8c2f12;
 }
 
-/* ── Journey: timeline + the paper trail ───────────────────── */
+/* ── Journey: rust room, plain chapters + a record sheet ───── */
 .journey-grid {
   display: grid;
   gap: 40px;
 }
-.timeline {
-  position: relative;
-  margin-left: 9px;
-  padding-left: 28px;
-  border-left: 2px solid var(--ink);
+.chapters {
+  border-top: 2px solid rgba(255, 243, 224, 0.3);
 }
-.t-item {
-  position: relative;
-  padding-bottom: 30px;
+.chapter {
+  max-width: 62ch;
+  padding: 20px 0 22px;
+  border-bottom: 2px solid rgba(255, 243, 224, 0.3);
 }
-.t-item:last-child {
-  padding-bottom: 0;
+.chapter:last-child {
+  border-bottom: 0;
 }
-.t-item::before {
-  content: '';
-  position: absolute;
-  left: -37px;
-  top: 7px;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: var(--tone, var(--mustard));
-  border: 2px solid var(--ink);
-}
-.t-when {
+.chapter-when {
   display: inline-block;
   font-family: var(--font-hand);
-  font-size: 1.4rem;
+  font-size: 1.45rem;
   font-weight: 600;
-  color: var(--orange);
+  color: #ffd08a;
   line-height: 1.1;
 }
-.t-item h3 {
-  margin-top: 2px;
-  font-size: 1.38rem;
+.chapter h3 {
+  margin-top: 4px;
+  font-size: clamp(1.4rem, 2.4vw, 1.8rem);
   font-weight: 650;
-  letter-spacing: -0.018em;
-  line-height: 1.15;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  color: #fff7ea;
 }
-.t-item p {
+.chapter p {
   margin-top: 6px;
-  max-width: 52ch;
+  max-width: 54ch;
   font-size: 15.5px;
   line-height: 1.62;
-  color: var(--ink-soft);
+  color: rgba(255, 243, 224, 0.9);
 }
 
-.paper-card {
-  background: var(--paper);
-  border: 2px solid var(--ink);
-  border-radius: 20px;
-  box-shadow: 6px 6px 0 var(--ink);
+.record-card {
+  background: #fff8ec;
+  color: #1b1a2e;
+  border: 2px solid #14101f;
+  border-radius: 18px;
+  box-shadow: 6px 6px 0 #3d1f55;
   padding: 24px;
 }
-.paper-label {
+.record-label {
   font-size: 11.5px;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--orange);
+  color: #0e6b64;
   margin-bottom: 10px;
+}
+.record-label + .record-label {
+  margin-top: 0;
 }
 .edu-deg {
   font-family: var(--font-display);
@@ -138,7 +266,7 @@
 .edu-school {
   margin-top: 5px;
   font-size: 15px;
-  color: var(--ink-soft);
+  color: #4a4860;
 }
 .edu-meta {
   margin-top: 12px;
@@ -148,171 +276,35 @@
   gap: 8px 12px;
   font-size: 13px;
   font-weight: 600;
-  color: var(--ink-soft);
+  color: #4a4860;
 }
-.cert-list {
+.record-divider {
+  margin: 20px 0;
+  border-top: 2px dashed rgba(27, 26, 46, 0.2);
+}
+.record-list {
   margin-top: 4px;
-  border-top: 2px dashed var(--line);
+  border-top: 2px dashed rgba(27, 26, 46, 0.2);
 }
-.cert-list li {
+.record-list li {
   padding: 11px 0;
-  border-bottom: 2px dashed var(--line);
+  border-bottom: 2px dashed rgba(27, 26, 46, 0.2);
 }
-.cert-list .name {
+.record-list .name {
   display: block;
   font-size: 14.5px;
   font-weight: 700;
   line-height: 1.38;
 }
-.cert-list .meta {
+.record-list .meta {
   display: block;
   margin-top: 2px;
   font-size: 12.5px;
   line-height: 1.5;
-  color: var(--ink-soft);
-}
-.paper-divider {
-  margin: 20px 0;
-  border-top: 2px dashed var(--line);
+  color: #4a4860;
 }
 
-/* ── Writing: forest room, paper cards ─────────────────────── */
-.research-card {
-  display: grid;
-  gap: 20px;
-  padding: clamp(22px, 4vw, 42px);
-  background: var(--paper-2);
-  color: var(--ink);
-  border: 2px solid #050608;
-  border-radius: 22px;
-  box-shadow: 6px 6px 0 #050608;
-}
-.r-top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-.r-pill {
-  padding: 4px 11px;
-  border: 1.5px solid var(--ink);
-  border-radius: 999px;
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  line-height: 1.5;
-}
-.r-pill-solid {
-  background: var(--orange);
-  color: #fff8ef;
-}
-.research-card h3 {
-  font-size: clamp(1.8rem, 3.4vw, 2.75rem);
-  font-weight: 650;
-  letter-spacing: -0.03em;
-  line-height: 1.04;
-  max-width: 24ch;
-}
-.r-note {
-  max-width: 58ch;
-  font-size: 15.5px;
-  line-height: 1.62;
-  color: var(--ink-soft);
-}
-.r-meta {
-  display: grid;
-  gap: 0;
-  border-top: 2px dashed var(--line);
-}
-.r-meta div {
-  padding: 10px 0;
-  border-bottom: 2px dashed var(--line);
-}
-.r-meta dt {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-}
-.r-meta dd {
-  margin-top: 3px;
-  font-size: 14.5px;
-  font-weight: 600;
-  line-height: 1.45;
-}
-.r-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-}
-.r-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-family: var(--font-hand);
-  font-size: 1.35rem;
-  font-weight: 600;
-  color: var(--ink-soft);
-  transform: rotate(-1.5deg);
-}
-.r-badge svg {
-  color: var(--orange);
-}
-
-.articles {
-  margin-top: 24px;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 18px;
-}
-.article {
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-  padding: 22px;
-  background: var(--paper-2);
-  color: var(--ink);
-  border: 2px solid #050608;
-  border-radius: 18px;
-  box-shadow: 5px 5px 0 #050608;
-  transition:
-    transform 0.35s var(--spring),
-    box-shadow 0.35s var(--spring);
-}
-.article:hover {
-  transform: translate(-3px, -3px) rotate(-0.4deg);
-  box-shadow: 8px 8px 0 #050608;
-}
-.article-outlet {
-  font-family: var(--font-hand);
-  font-size: 1.45rem;
-  font-weight: 600;
-  color: var(--orange);
-  line-height: 1.1;
-}
-.article h3 {
-  font-size: 1.5rem;
-  font-weight: 650;
-  letter-spacing: -0.02em;
-  line-height: 1.14;
-}
-.article-note {
-  font-size: 13.5px;
-  color: var(--ink-soft);
-}
-.article .plink {
-  align-self: flex-start;
-  margin-top: auto;
-}
-.article-foot {
-  margin-top: auto;
-  padding-top: 4px;
-}
-
-/* ── Clients: sage room with browser-style cards ───────────── */
+/* ── Clients: sage room, browser-style cards ───────────────── */
 .client-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -321,11 +313,11 @@
 .client {
   display: flex;
   flex-direction: column;
-  background: var(--paper-2);
-  color: var(--ink);
-  border: 2px solid var(--ink);
+  background: #fffdf6;
+  color: #14262a;
+  border: 2px solid #14262a;
   border-radius: 18px;
-  box-shadow: 5px 5px 0 var(--ink);
+  box-shadow: 5px 5px 0 #14262a;
   overflow: hidden;
   transition:
     transform 0.35s var(--spring),
@@ -333,7 +325,7 @@
 }
 .client:hover {
   transform: translate(-3px, -3px);
-  box-shadow: 8px 8px 0 var(--ink);
+  box-shadow: 8px 8px 0 #14262a;
 }
 .client-bar {
   display: flex;
@@ -341,14 +333,15 @@
   gap: 6px;
   padding: 9px 13px;
   background: var(--tone);
-  border-bottom: 2px solid var(--ink);
+  color: var(--tone-ink);
+  border-bottom: 2px solid #14262a;
 }
 .client-bar i {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  border: 1.5px solid var(--ink);
-  background: var(--paper-2);
+  border: 1.5px solid #14262a;
+  background: #fffdf6;
 }
 .client-url {
   margin-left: 6px;
@@ -370,8 +363,9 @@
   width: 52px;
   height: 52px;
   border-radius: 14px;
-  border: 2px solid var(--ink);
+  border: 2px solid #14262a;
   background: var(--tone);
+  color: var(--tone-ink);
   display: grid;
   place-items: center;
   font-family: var(--font-display);
@@ -388,7 +382,7 @@
 .client-note {
   font-size: 13.5px;
   font-weight: 600;
-  color: var(--ink-soft);
+  color: #2c4a4a;
 }
 .client .plink {
   align-self: flex-start;
@@ -403,7 +397,7 @@
   font-family: var(--font-hand);
   font-size: 1.4rem;
   font-weight: 600;
-  color: var(--ink);
+  color: #14262a;
   transform: rotate(-1.5deg);
   display: inline-block;
 }
@@ -421,16 +415,16 @@
   padding: 20px;
   background: var(--tone);
   color: var(--tone-ink);
-  border: 2px solid var(--ink);
+  border: 2px solid #1b1a2e;
   border-radius: 18px;
-  box-shadow: 4px 4px 0 var(--ink);
+  box-shadow: 4px 4px 0 #1b1a2e;
   transition:
     transform 0.35s var(--spring),
     box-shadow 0.35s var(--spring);
 }
 .service:hover {
   transform: translate(-3px, -3px) rotate(-0.4deg);
-  box-shadow: 7px 7px 0 var(--ink);
+  box-shadow: 7px 7px 0 #1b1a2e;
 }
 .service-n {
   font-family: var(--font-display);
@@ -483,16 +477,17 @@
 }
 .tools-row .hand {
   font-size: 1.4rem;
-  color: var(--ink);
+  color: #1b1a2e;
   margin-right: 6px;
   transform: rotate(-1.5deg);
 }
 .tool-pill {
   padding: 7px 13px;
-  background: var(--paper-2);
-  border: 2px solid var(--ink);
+  background: #fffaf0;
+  border: 2px solid #1b1a2e;
   border-radius: 999px;
   font-size: 13.5px;
   font-weight: 700;
-  box-shadow: 2px 2px 0 var(--ink);
+  color: #1b1a2e;
+  box-shadow: 2px 2px 0 #1b1a2e;
 }

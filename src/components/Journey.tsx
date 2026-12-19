@@ -1,34 +1,35 @@
-import { certifications, education, timeline } from '../data/portfolio';
+import { certifications, chapters, education } from '../data/portfolio';
 
 export default function Journey() {
   return (
-    <section id="journey" className="section band-white" aria-labelledby="journey-title">
+    <section id="journey" className="section band-rust" aria-labelledby="journey-title">
       <div className="wrap">
         <div className="sec-head">
           <p className="kicker" data-reveal>
-            03 — The journey
+            04 — How it came together
           </p>
           <h2 id="journey-title" className="sec-title" data-reveal style={{ ['--d' as string]: '60ms' }}>
-            How I got here, <em>so far.</em>
+            A few things <em>that really happened.</em>
           </h2>
           <p className="sec-note" data-reveal style={{ ['--d' as string]: '120ms' }}>
-            A short, honest timeline of things that actually happened — plus the certificates and the degree behind them.
+            In the order they happened: a degree, a paper, a publication, a hackathon, and a lot of practice in between. And on
+            the right, the record sheet behind it all.
           </p>
         </div>
 
         <div className="journey-grid">
-          <ol className="timeline" data-reveal>
-            {timeline.map((t) => (
-              <li key={t.title} className={`t-item tone-${t.tone}`}>
-                <span className="t-when">{t.when}</span>
+          <ol className="chapters" data-reveal>
+            {chapters.map((t) => (
+              <li key={t.title} className="chapter">
+                <span className="chapter-when">{t.when}</span>
                 <h3>{t.title}</h3>
                 <p>{t.text}</p>
               </li>
             ))}
           </ol>
 
-          <aside className="paper-card" data-reveal style={{ ['--d' as string]: '120ms' }}>
-            <p className="paper-label">On paper</p>
+          <aside className="record-card" data-reveal style={{ ['--d' as string]: '120ms' }}>
+            <p className="record-label">Degree</p>
             <p className="edu-deg">{education.degree}</p>
             <p className="edu-school">
               {education.school}, {education.place}
@@ -38,10 +39,10 @@ export default function Journey() {
               <span className="pill">{education.year}</span>
             </p>
 
-            <div className="paper-divider" />
+            <div className="record-divider" />
 
-            <p className="paper-label">Certificates &amp; training</p>
-            <ul className="cert-list">
+            <p className="record-label">Certificates &amp; training</p>
+            <ul className="record-list">
               {certifications.map((c) => (
                 <li key={c.name}>
                   <span className="name">{c.name}</span>
