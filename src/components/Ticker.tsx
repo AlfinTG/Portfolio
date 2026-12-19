@@ -4,7 +4,6 @@ const items = [
   'HotelPro — MERN hotel product, 89 tests',
   'Paper published — RAMSITA-2026',
   'HACKxCRAFT Round 2 · 20–21 Dec 2026',
-  'Pitch sites for three Indore businesses',
   'Article in YouThinkistan',
   'REALMS 2.0 · IND-03 XR training',
   'SignalIQ — 21 + 24 tests passing',

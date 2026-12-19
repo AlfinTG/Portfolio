@@ -15,17 +15,16 @@ export const profile = {
     github: 'https://github.com/AlfinTG',
     linkedin: 'https://www.linkedin.com/in/alfin-tom-george',
   },
-  lines: ['First author · RAMSITA-2026', '9 projects on GitHub', 'Client sites for 3 Indore businesses'],
+  lines: ['First author · RAMSITA-2026', '14 projects on GitHub', '2 live apps'],
   now: [
     { label: 'HACKxCRAFT Round 2', note: '20–21 Dec 2026 · LNCT Bhopal' },
     { label: 'SIFT & HotelPro are live', note: 'Both apps are online' },
-    { label: 'Pitch sites for Indore', note: 'Three local businesses' },
   ],
   stats: [
-    { n: '9', label: 'projects built' },
+    { n: '14', label: 'projects built' },
     { n: '10', label: 'hackathons & events' },
     { n: '1', label: 'published paper' },
-    { n: '3', label: 'client pitch sites' },
+    { n: '2', label: 'live apps' },
   ],
 };
 
@@ -160,7 +159,7 @@ export const chapters = [
   {
     when: 'Along the way',
     title: 'Kept writing, building and showing up',
-    text: 'Nine projects, ten hackathons and events, an article for YouThinkistan, and pitch sites for three Indore businesses.',
+    text: 'Fourteen projects, ten hackathons and events, and an article for YouThinkistan.',
     tone: 'rust' as Tone,
   },
 ];
