@@ -11,11 +11,11 @@ export default function Services() {
             <CircledNum n="05" /> Work with me
           </p>
           <h2 id="services-title" className="sec-title" style={{ ['--d' as string]: '60ms' }}>
-            <TypeText text="Open to part-time work alongside my studies." speed={28} pointer />
+            <TypeText text="Open to part-time work alongside my studies." speed={58} pointer />
           </h2>
           <StrokeDraw className="sec-draw" viewBox="0 0 240 24" path="M3 13 C 40 5, 82 21, 122 11 S 182 3, 237 13" duration={900} />
           <p className="sec-note" style={{ ['--d' as string]: '120ms' }}>
-            <TypeText text="Writing, documentation, teaching support, research help, and entry-level tech support. If you need one of these, tell me what you’re working on." speed={8} />
+            <TypeText text="Writing, documentation, teaching support, research help, and entry-level tech support. If you need one of these, tell me what you are working on." speed={24} mode="lines" />
           </p>
         </div>
 
@@ -23,7 +23,7 @@ export default function Services() {
           {services
             .filter((s, i, arr) => arr.findIndex((x) => x.title === s.title) === i)
             .map((s, i) => (
-            <article key={s.title} className={`service tone-${s.tone}`} data-reveal style={{ ['--d' as string]: `${i * 55}ms` }}>
+            <article key={s.title} className={`service tilt-card tone-${s.tone}`} data-reveal style={{ ['--d' as string]: `${i * 55}ms` }}>
               <span className="service-n" aria-hidden="true">
                 0{i + 1}
               </span>

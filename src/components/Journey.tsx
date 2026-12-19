@@ -11,11 +11,11 @@ export default function Journey() {
             <CircledNum n="04" /> How it came together
           </p>
           <h2 id="journey-title" className="sec-title" style={{ ['--d' as string]: '60ms' }}>
-            <TypeText text="A few things that really happened." speed={28} pointer />
+            <TypeText text="A few things that really happened." speed={58} pointer />
           </h2>
           <StrokeDraw className="sec-draw" viewBox="0 0 240 24" path="M4 12 C 42 4, 80 20, 120 10 S 180 2, 236 12" duration={900} />
           <p className="sec-note" style={{ ['--d' as string]: '120ms' }}>
-            <TypeText text="In the order they happened: a degree, a paper, a publication, a hackathon, and a lot of practice in between. And on the right, the record sheet behind it all." speed={8} />
+            <TypeText text="In the order they happened: a degree, a paper, a publication, a hackathon, and a lot of practice in between. And on the right, the record sheet behind it all." speed={24} mode="lines" />
           </p>
         </div>
 
@@ -30,7 +30,7 @@ export default function Journey() {
             ))}
           </ol>
 
-          <aside className="record-card" data-reveal style={{ ['--d' as string]: '120ms' }}>
+          <aside className="record-card tilt-card" data-reveal style={{ ['--d' as string]: '120ms' }}>
             <p className="record-label">Degree</p>
             <p className="edu-deg">{education.degree}</p>
             <p className="edu-school">

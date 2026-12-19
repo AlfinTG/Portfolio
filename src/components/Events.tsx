@@ -24,17 +24,17 @@ export default function Events() {
             <CircledNum n="03" /> Events &amp; hackathons
           </p>
           <h2 id="events-title" className="sec-title" style={{ ['--d' as string]: '60ms' }}>
-            <TypeText text="Rooms full of ideas, and real results." speed={28} pointer />
+            <TypeText text="Rooms full of ideas, and real results." speed={58} pointer />
           </h2>
           <StrokeDraw className="sec-draw" viewBox="0 0 240 24" path="M2 13 C 38 5, 82 21, 122 11 S 182 3, 238 13" duration={900} />
           <p className="sec-note" style={{ ['--d' as string]: '120ms' }}>
-            <TypeText text="Ten events and competitions so far. Some are finished, one is happening right now — Round 2 of HACKxCRAFT is on 20–21 December 2026." speed={8} />
+            <TypeText text="Ten events and competitions so far. Some are finished, one is happening right now — Round 2 of HACKxCRAFT is on 20–21 December 2026." speed={24} mode="lines" />
           </p>
         </div>
 
         <div className="event-grid">
           {events.map((e, i) => (
-            <article key={e.name} className={`event tone-${e.tone}`} data-reveal style={{ ['--d' as string]: `${i * 45}ms` }}>
+            <article key={e.name} className={`event tilt-card tone-${e.tone}`} data-reveal style={{ ['--d' as string]: `${i * 45}ms` }}>
               <span className="event-tag">{e.tag}</span>
               <h3>{e.name}</h3>
               <p>{e.detail}</p>
