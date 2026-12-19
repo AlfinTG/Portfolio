@@ -33,7 +33,7 @@ export const projects: Project[] = [
     tags: ['Civic tech', 'AI-assisted triage', 'Team project'],
     repo: 'https://github.com/AlfinTG/Hotspot-311',
     screenshots: [
-      { src: '/projects/hotspot311-home.png', alt: 'Hotspot 311 home page screenshot', caption: 'Live home page' },
+      { src: '/projects/hotspot311-home.jpg', alt: 'Hotspot 311 home page screenshot', caption: 'Live home page' },
     ],
     tone: 'rust',
     featured: true,
@@ -50,7 +50,9 @@ export const projects: Project[] = [
     repo: 'https://github.com/AlfinTG/SIFT',
     demo: 'https://sift-64rl.onrender.com',
     screenshots: [
-      { src: '/projects/sift-home.png', alt: 'SIFT home page screenshot', caption: 'Live home page' },
+      { src: '/projects/sift-home.jpg', alt: 'SIFT home page screenshot', caption: 'Live home page' },
+      { src: '/projects/sift-result.jpg', alt: 'SIFT message check page screenshot', caption: 'Message check page' },
+      { src: '/projects/sift-pricing.jpg', alt: 'SIFT pricing page screenshot', caption: 'Pricing page' },
     ],
     tone: 'indigo',
     featured: true,
@@ -67,7 +69,9 @@ export const projects: Project[] = [
     repo: 'https://github.com/AlfinTG/HotelPro',
     demo: 'https://hotelpro-s7js.onrender.com',
     screenshots: [
-      { src: '/projects/hotelpro-home.png', alt: 'HotelPro guest home page screenshot', caption: 'Live guest home page' },
+      { src: '/projects/hotelpro-home.jpg', alt: 'HotelPro guest home page screenshot', caption: 'Live guest home page' },
+      { src: '/projects/hotelpro-desk.jpg', alt: 'HotelPro staff front desk screenshot', caption: 'Staff front desk' },
+      { src: '/projects/hotelpro-hotels.jpg', alt: 'HotelPro hotel list page screenshot', caption: 'Hotel list page' },
     ],
     tone: 'mustard',
     featured: true,
@@ -84,7 +88,7 @@ export const projects: Project[] = [
     repo: 'https://github.com/AlfinTG/NIVARA',
     demo: 'https://nivara-sigma-two.vercel.app',
     screenshots: [
-      { src: '/projects/nivara-home.png', alt: 'NIVARA sign-in page screenshot', caption: 'Sign-in screen (synthetic demo accounts)' },
+      { src: '/projects/nivara-home.jpg', alt: 'NIVARA sign-in page screenshot', caption: 'Sign-in screen (synthetic demo accounts)' },
     ],
     tone: 'teal',
     featured: true,
@@ -113,7 +117,7 @@ export const projects: Project[] = [
     repo: 'https://github.com/AlfinTG/SignalIQ',
     demo: 'https://signal-iq-hazel.vercel.app',
     screenshots: [
-      { src: '/projects/signaliq-home.png', alt: 'SignalIQ sign-in page screenshot', caption: 'Sign-in screen' },
+      { src: '/projects/signaliq-home.jpg', alt: 'SignalIQ sign-in page screenshot', caption: 'Sign-in screen' },
     ],
     tone: 'sky',
   },
@@ -140,7 +144,8 @@ export const projects: Project[] = [
     tags: ['Accessibility', 'Prototype'],
     repo: 'https://github.com/AlfinTG/SAVRA',
     screenshots: [
-      { src: '/projects/savra-command.png', alt: 'SAVRA Command Center screenshot', caption: 'Prototype Command Center' },
+      { src: '/projects/savra-command.jpg', alt: 'SAVRA Command Center prototype screenshot', caption: 'Prototype Command Center' },
+      { src: '/projects/savra-alert.jpg', alt: 'SAVRA alert view prototype screenshot', caption: 'Alert view' },
     ],
     tone: 'cream',
   },
@@ -154,6 +159,9 @@ export const projects: Project[] = [
     facts: ['Source-linked answers', 'Compliance & risk review'],
     tags: ['Document AI', 'EPC'],
     repo: 'https://github.com/AlfinTG/Nexus-Data_Ai',
+    screenshots: [
+      { src: '/projects/nexus-data-ai.jpg', alt: 'Nexus Data AI prototype page screenshot', caption: 'Prototype preview' },
+    ],
     tone: 'mint',
   },
 ];
@@ -167,9 +175,36 @@ export type MoreProject = {
 };
 
 export const moreProjects: MoreProject[] = [
-  { id: 'civiclens', name: 'CivicLens', note: 'Public-infrastructure reporting', repo: 'https://github.com/AlfinTG/CivicLens' },
-  { id: 'careerx', name: 'CareerX', note: 'Career-path simulator', repo: 'https://github.com/AlfinTG/CareerX' },
-  { id: 'argus', name: 'ARGUS', note: 'Approval and compliance intelligence', repo: 'https://github.com/AlfinTG/ARGUS' },
-  { id: 'space-war', name: 'Space-War', note: 'Python game', repo: 'https://github.com/AlfinTG/Space-War' },
-  { id: 'kit', name: 'KIT', note: 'Voice-first personal assistant', repo: 'https://github.com/AlfinTG/KIT' },
+  {
+    id: 'civiclens', name: 'CivicLens', note: 'Public-infrastructure reporting', repo: 'https://github.com/AlfinTG/CivicLens',
+    screenshots: [
+      { src: '/projects/civiclens-preview.jpg', alt: 'CivicLens reporting page screenshot', caption: 'Prototype preview' },
+    ],
+  },
+  {
+    id: 'careerx', name: 'CareerX', note: 'Career-path simulator', repo: 'https://github.com/AlfinTG/CareerX',
+    screenshots: [
+      { src: '/projects/careerx-landing.jpg', alt: 'CareerX landing page screenshot', caption: 'Landing page' },
+      { src: '/projects/careerx-results.jpg', alt: 'CareerX results page screenshot', caption: 'Results page' },
+    ],
+  },
+  {
+    id: 'argus', name: 'ARGUS', note: 'Approval and compliance intelligence', repo: 'https://github.com/AlfinTG/ARGUS',
+    screenshots: [
+      { src: '/projects/argus.jpg', alt: 'ARGUS prototype preview screenshot', caption: 'Prototype preview' },
+    ],
+  },
+  {
+    id: 'space-war', name: 'Space-War', note: 'Python game', repo: 'https://github.com/AlfinTG/Space-War',
+    screenshots: [
+      { src: '/projects/spacewar-preview.jpg', alt: 'Space-War game preview screenshot', caption: 'Game preview' },
+    ],
+  },
+  {
+    id: 'kit', name: 'KIT', note: 'Voice-first personal assistant', repo: 'https://github.com/AlfinTG/KIT',
+    screenshots: [
+      { src: '/projects/kit-activity.jpg', alt: 'KIT phone screen showing the activity view', caption: 'Phone screen · Activity' },
+      { src: '/projects/kit-money.jpg', alt: 'KIT phone screen showing the money view', caption: 'Phone screen · Money' },
+    ],
+  },
 ];
