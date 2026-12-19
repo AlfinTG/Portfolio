@@ -47,15 +47,23 @@ jobs:
               fs.writeFileSync(path.join('public/projects', f), buf);
               console.log(f, buf.length);
             }
-          })();
+          })().catch((e) => { console.error(e); process.exit(1); });
           JS
-          node ./web-images.cjs
+          set +e
+          node ./web-images.cjs > /tmp/build.log 2>&1
+          echo "node_rc=$?" >> /tmp/build.log
+          cat /tmp/build.log
+          set -e
           rm -f ./web-images.cjs
-      - name: Commit images
+      - name: Commit result
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/projects
+          if git diff --cached --quiet; then
+            cp /tmp/build.log debug-build-log.txt
+            git add debug-build-log.txt
+          fi
           git rm .github/workflows/add-project-images.yml
           git commit -m "feat: add 19 real project screenshots to public/projects"
           git push
