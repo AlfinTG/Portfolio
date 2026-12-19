@@ -31,14 +31,14 @@
   font-size: 23px;
   font-weight: 700;
   letter-spacing: -0.03em;
-  color: #1c2a6b;
+  color: #1b1838;
   line-height: 1;
 }
 .brand-dot {
   width: 11px;
   height: 11px;
   border-radius: 50%;
-  background: #b8421e;
+  background: #b83a12;
   border: 2px solid var(--ink);
   transition: transform 0.4s var(--spring);
 }
@@ -68,8 +68,8 @@
     color 0.2s ease;
 }
 .nav a:hover {
-  background: #1c2a6b;
-  color: #fbf2dd;
+  background: #1b1838;
+  color: #fbf3e4;
 }
 .header-right {
   display: flex;
@@ -120,7 +120,7 @@
   position: fixed;
   inset: 70px 0 0 0;
   z-index: 75;
-  background: #fbf2dd;
+  background: #fbf3e4;
   border-top: 2px solid var(--ink);
   padding: 18px var(--gutter) 36px;
   display: flex;
@@ -156,11 +156,11 @@
   font-family: var(--font-hand);
   font-size: 20px;
   font-weight: 600;
-  color: #b8421e;
+  color: #b83a12;
   min-width: 22px;
 }
 .mobile-menu a.m-link:hover {
-  color: #1c2a6b;
+  color: #1b1838;
 }
 .mobile-menu .btn {
   margin-top: 26px;

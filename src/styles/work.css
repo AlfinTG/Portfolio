@@ -13,7 +13,7 @@
   border: 1.5px solid rgba(247, 240, 223, 0.38);
   border-radius: 999px;
   background: transparent;
-  color: #f7f0df;
+  color: #f6eee1;
   font-size: 14px;
   font-weight: 600;
   transition:
@@ -23,12 +23,12 @@
     transform 0.35s var(--spring);
 }
 .filter-btn:hover {
-  border-color: #f7f0df;
+  border-color: #f6eee1;
   transform: translateY(-2px);
 }
 .filter-btn[aria-pressed='true'] {
-  background: #f0b93a;
-  border-color: #f0b93a;
+  background: #f6d78b;
+  border-color: #f6d78b;
   color: #1b1a2e;
 }
 .filter-btn .count {
@@ -182,7 +182,7 @@
 .more-head h3 {
   font-size: 1.5rem;
   font-weight: 650;
-  color: #f7f0df;
+  color: #f6eee1;
 }
 .more-head p {
   font-size: 13px;
@@ -204,7 +204,7 @@
     background-color 0.25s ease;
 }
 .more-row:hover {
-  color: #f6c453;
+  color: #f6d78b;
   padding-left: 12px;
   background: linear-gradient(90deg, rgba(246, 196, 83, 0.14), transparent 70%);
 }
@@ -233,7 +233,7 @@
     transform 0.35s var(--spring);
 }
 .more-row:hover .go {
-  color: #f6c453;
+  color: #f6d78b;
   transform: translate(3px, -3px);
 }
 .more-all {
@@ -243,12 +243,12 @@
   gap: 6px;
   font-weight: 700;
   font-size: 15px;
-  color: #f6c453;
-  border-bottom: 2px solid #f6c453;
+  color: #f6d78b;
+  border-bottom: 2px solid #f6d78b;
   padding-bottom: 2px;
   transition: color 0.2s ease;
 }
 .more-all:hover {
-  color: #f7f0df;
-  border-color: #f7f0df;
+  color: #f6eee1;
+  border-color: #f6eee1;
 }

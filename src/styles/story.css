@@ -4,7 +4,7 @@
   gap: 20px;
   padding: clamp(22px, 4vw, 42px);
   background: #fffaf0;
-  color: #1b1a2e;
+  color: #1b1838;
   border: 2px solid #0b0d1f;
   border-radius: 22px;
   box-shadow: 6px 6px 0 #0b0d1f;
@@ -17,7 +17,7 @@
 }
 .r-pill {
   padding: 4px 11px;
-  border: 1.5px solid #1b1a2e;
+  border: 1.5px solid #1b1838;
   border-radius: 999px;
   font-size: 11.5px;
   font-weight: 700;
@@ -26,7 +26,7 @@
   line-height: 1.5;
 }
 .r-pill-solid {
-  background: #b8421e;
+  background: #b83a12;
   color: #fff8ef;
 }
 .research-card h3 {
@@ -81,7 +81,7 @@
   transform: rotate(-1.5deg);
 }
 .r-badge svg {
-  color: #b8421e;
+  color: #b83a12;
 }
 
 .articles {
@@ -96,7 +96,7 @@
   gap: 9px;
   padding: 22px;
   background: #fffaf0;
-  color: #1b1a2e;
+  color: #1b1838;
   border: 2px solid #0b0d1f;
   border-radius: 18px;
   box-shadow: 5px 5px 0 #0b0d1f;
@@ -112,7 +112,7 @@
   font-family: var(--font-hand);
   font-size: 1.45rem;
   font-weight: 600;
-  color: #b8421e;
+  color: #d9b45b;
   line-height: 1.1;
 }
 .article h3 {
@@ -147,16 +147,16 @@
   padding: 18px;
   background: var(--tone);
   color: var(--tone-ink);
-  border: 2px solid #241436;
+  border: 2px solid #2b1b10;
   border-radius: 18px;
-  box-shadow: 4px 4px 0 #241436;
+  box-shadow: 4px 4px 0 #2b1b10;
   transition:
     transform 0.35s var(--spring),
     box-shadow 0.35s var(--spring);
 }
 .event:hover {
   transform: translate(-3px, -3px) rotate(-0.5deg);
-  box-shadow: 7px 7px 0 #241436;
+  box-shadow: 7px 7px 0 #2b1b10;
 }
 .event-tag {
   align-self: flex-start;
@@ -190,11 +190,11 @@
   font-family: var(--font-hand);
   font-size: 1.4rem;
   font-weight: 600;
-  color: #241436;
+  color: #2b1b10;
   transform: rotate(-1.5deg);
 }
 .events-note svg {
-  color: #8c2f12;
+  color: #8a2a12;
 }
 
 /* ── Journey: rust room, plain chapters + a record sheet ───── */
@@ -203,12 +203,12 @@
   gap: 40px;
 }
 .chapters {
-  border-top: 2px solid rgba(255, 243, 224, 0.3);
+  border-top: 2px solid rgba(27, 24, 56, 0.22);
 }
 .chapter {
   max-width: 62ch;
   padding: 20px 0 22px;
-  border-bottom: 2px solid rgba(255, 243, 224, 0.3);
+  border-bottom: 2px solid rgba(27, 24, 56, 0.22);
 }
 .chapter:last-child {
   border-bottom: 0;
@@ -218,7 +218,7 @@
   font-family: var(--font-hand);
   font-size: 1.45rem;
   font-weight: 600;
-  color: #ffd08a;
+  color: #0e6b5c;
   line-height: 1.1;
 }
 .chapter h3 {
@@ -227,19 +227,19 @@
   font-weight: 650;
   letter-spacing: -0.02em;
   line-height: 1.12;
-  color: #fff7ea;
+  color: #1b1838;
 }
 .chapter p {
   margin-top: 6px;
   max-width: 54ch;
   font-size: 15.5px;
   line-height: 1.62;
-  color: rgba(255, 243, 224, 0.9);
+  color: rgba(27, 24, 56, 0.85);
 }
 
 .record-card {
   background: #fff8ec;
-  color: #1b1a2e;
+  color: #1b1838;
   border: 2px solid #14101f;
   border-radius: 18px;
   box-shadow: 6px 6px 0 #3d1f55;
@@ -250,7 +250,7 @@
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #0e6b64;
+  color: #0e6b5c;
   margin-bottom: 10px;
 }
 .record-label + .record-label {
@@ -314,10 +314,10 @@
   display: flex;
   flex-direction: column;
   background: #fffdf6;
-  color: #14262a;
-  border: 2px solid #14262a;
+  color: #14261b;
+  border: 2px solid #14261b;
   border-radius: 18px;
-  box-shadow: 5px 5px 0 #14262a;
+  box-shadow: 5px 5px 0 #14261b;
   overflow: hidden;
   transition:
     transform 0.35s var(--spring),
@@ -325,7 +325,7 @@
 }
 .client:hover {
   transform: translate(-3px, -3px);
-  box-shadow: 8px 8px 0 #14262a;
+  box-shadow: 8px 8px 0 #14261b;
 }
 .client-bar {
   display: flex;
@@ -334,13 +334,13 @@
   padding: 9px 13px;
   background: var(--tone);
   color: var(--tone-ink);
-  border-bottom: 2px solid #14262a;
+  border-bottom: 2px solid #14261b;
 }
 .client-bar i {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  border: 1.5px solid #14262a;
+  border: 1.5px solid #14261b;
   background: #fffdf6;
 }
 .client-url {
@@ -363,7 +363,7 @@
   width: 52px;
   height: 52px;
   border-radius: 14px;
-  border: 2px solid #14262a;
+  border: 2px solid #14261b;
   background: var(--tone);
   color: var(--tone-ink);
   display: grid;
@@ -382,7 +382,7 @@
 .client-note {
   font-size: 13.5px;
   font-weight: 600;
-  color: #2c4a4a;
+  color: #2c4a2a;
 }
 .client .plink {
   align-self: flex-start;
@@ -397,7 +397,7 @@
   font-family: var(--font-hand);
   font-size: 1.4rem;
   font-weight: 600;
-  color: #14262a;
+  color: #14261b;
   transform: rotate(-1.5deg);
   display: inline-block;
 }
@@ -415,16 +415,16 @@
   padding: 20px;
   background: var(--tone);
   color: var(--tone-ink);
-  border: 2px solid #1b1a2e;
+  border: 2px solid #1b1838;
   border-radius: 18px;
-  box-shadow: 4px 4px 0 #1b1a2e;
+  box-shadow: 4px 4px 0 #1b1838;
   transition:
     transform 0.35s var(--spring),
     box-shadow 0.35s var(--spring);
 }
 .service:hover {
   transform: translate(-3px, -3px) rotate(-0.4deg);
-  box-shadow: 7px 7px 0 #1b1a2e;
+  box-shadow: 7px 7px 0 #1b1838;
 }
 .service-n {
   font-family: var(--font-display);
@@ -477,17 +477,17 @@
 }
 .tools-row .hand {
   font-size: 1.4rem;
-  color: #1b1a2e;
+  color: #1b1838;
   margin-right: 6px;
   transform: rotate(-1.5deg);
 }
 .tool-pill {
   padding: 7px 13px;
   background: #fffaf0;
-  border: 2px solid #1b1a2e;
+  border: 2px solid #1b1838;
   border-radius: 999px;
   font-size: 13.5px;
   font-weight: 700;
-  color: #1b1a2e;
-  box-shadow: 2px 2px 0 #1b1a2e;
+  color: #1b1838;
+  box-shadow: 2px 2px 0 #1b1838;
 }

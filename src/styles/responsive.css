@@ -1,137 +1,73 @@
-/* ── Responsive ────────────────────────────────────────────── */
-@media (min-width: 640px) {
-  .work-feature,
-  .work-more,
-  .event-grid,
-  .client-grid,
-  .service-grid,
-  .articles {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .contact-cards {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 900px) {
-  .header-inner {
-    height: 78px;
-  }
+@media (min-width: 700px) {
   .nav {
     display: flex;
   }
   .header-cta {
     display: inline-flex;
   }
-  .menu-btn {
-    display: none;
+  .client-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .hero {
-    padding-top: 158px;
+  .service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .event-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .articles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
   .hero-inner {
-    grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
-    gap: clamp(32px, 5vw, 64px);
-  }
-  .collage {
-    display: block;
-    height: 480px;
-  }
-  .place-tag {
-    position: absolute;
-    top: 0;
-    left: 6px;
-    z-index: 3;
-  }
-  .note-card {
-    position: absolute;
-    top: 46px;
-    right: 0;
-    width: min(380px, 92%);
-  }
-  .stat-card {
-    position: absolute;
-    left: 0;
-    bottom: 18px;
-    margin: 0;
-  }
-  .sec-head {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-    align-items: end;
-    gap: 16px 48px;
-  }
-  .sec-head .kicker {
-    grid-column: 1 / -1;
-  }
-  .sec-note {
-    justify-self: end;
-    padding-bottom: 6px;
-  }
-  .work-feature {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .work-more {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr 1.05fr;
   }
   .journey-grid {
-    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
-    gap: clamp(36px, 5vw, 64px);
-    align-items: start;
+    grid-template-columns: 1.3fr 1fr;
   }
-  .r-meta {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0 24px;
+  .work-feature {
+    grid-template-columns: 1.35fr 1fr;
   }
-  .r-meta div {
-    border-bottom: 0;
+  .work-more {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .r-meta {
-    border-bottom: 2px dashed var(--line);
+  .contact-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .client-grid {
-    grid-template-columns: repeat(3, 1fr);
+}
+
+@media (max-width: 599px) {
+  .hero {
+    padding-top: 96px;
+  }
+  .hero h1 {
+    font-size: clamp(2.6rem, 12vw, 3.6rem);
+  }
+  .contact-title {
+    font-size: clamp(2.4rem, 12vw, 3.6rem);
+  }
+  .sec-title {
+    font-size: clamp(1.8rem, 7vw, 2.6rem);
+  }
+  .research-card {
+    padding: 20px;
+  }
+  .article h3 {
+    font-size: 1.3rem;
+  }
+  .contact-portrait {
+    width: 96px;
+    height: 96px;
+  }
+  .hero-portrait {
+    width: 72px;
+    height: 72px;
   }
 }
 
 @media (min-width: 1100px) {
   .work-more {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .event-grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
-  .service-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-  .contact-cards {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-/* ── Reduced motion ────────────────────────────────────────── */
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    transition-delay: 0ms !important;
-  }
-  [data-reveal] {
-    opacity: 1;
-    transform: none;
-  }
-  .ticker {
-    overflow-x: auto;
-  }
-  .ticker-track {
-    animation: none !important;
-  }
-  .hero-hand-note svg {
-    animation: none !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }

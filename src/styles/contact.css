@@ -7,20 +7,20 @@
   font-weight: 700;
   letter-spacing: -0.045em;
   line-height: 0.92;
-  color: #fdf4e3;
+  color: #f3f7ef;
   max-width: 10ch;
 }
 .contact-title em {
   font-style: italic;
   font-weight: 550;
-  color: #f6c453;
+  color: #ffb38a;
 }
 .contact-hand {
   margin-top: 16px;
   font-family: var(--font-hand);
   font-size: clamp(1.5rem, 2.6vw, 1.9rem);
   font-weight: 600;
-  color: #7fd6c2;
+  color: #f3f7ef;
   transform: rotate(-2deg);
   display: inline-block;
 }
@@ -29,6 +29,39 @@
   max-width: 46ch;
   font-size: 17.5px;
   line-height: 1.65;
+  color: rgba(253, 244, 227, 0.84);
+}
+.contact-about {
+  margin-top: clamp(24px, 3.5vw, 36px);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.contact-portrait {
+  width: 120px;
+  height: 120px;
+  border-radius: 20px;
+  object-fit: cover;
+  border: 2px solid #f3f7ef;
+  box-shadow: 5px 5px 0 #ffb38a;
+  flex: none;
+}
+.contact-about-text {
+  max-width: 40ch;
+}
+.contact-about-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1;
+  color: #f3f7ef;
+  letter-spacing: -0.02em;
+}
+.contact-about-intro {
+  margin-top: 8px;
+  font-size: 15.5px;
+  line-height: 1.55;
   color: rgba(253, 244, 227, 0.84);
 }
 .contact-cards {
@@ -43,10 +76,10 @@
   flex-direction: column;
   gap: 5px;
   padding: 20px 20px 18px;
-  border: 2px solid #fdf4e3;
+  border: 2px solid #f3f7ef;
   border-radius: 18px;
   background: transparent;
-  color: #fdf4e3;
+  color: #f3f7ef;
   box-shadow: 4px 4px 0 #c14a22;
   transition:
     transform 0.35s var(--spring),
@@ -56,7 +89,7 @@
 }
 .contact-card:hover {
   transform: translate(-3px, -3px);
-  background: #fdf4e3;
+  background: #f3f7ef;
   color: #1b1a2e;
   box-shadow: 7px 7px 0 #2f9e8f;
 }
@@ -79,11 +112,11 @@
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #f6c453;
+  color: #ffb38a;
   transition: color 0.25s ease;
 }
 .contact-card:hover .ck-label {
-  color: #b8421e;
+  color: #0e3b40;
 }
 .ck-value {
   font-family: var(--font-display);
@@ -102,7 +135,7 @@
   transition: color 0.25s ease;
 }
 .contact-card:hover .ck-go {
-  color: #4a4860;
+  color: #cfe8dc;
 }
 .keys-hint {
   margin-top: 22px;
@@ -113,7 +146,7 @@
   font-family: var(--font-hand);
   font-size: 1.4rem;
   font-weight: 600;
-  color: #f6c453;
+  color: #ffb38a;
   transform: rotate(-1.5deg);
 }
 .keys-hint kbd {
@@ -122,12 +155,12 @@
   min-width: 28px;
   height: 28px;
   padding: 0 7px;
-  border: 2px solid #fdf4e3;
+  border: 2px solid #f3f7ef;
   border-radius: 7px;
   font-family: var(--font-body);
   font-size: 13px;
   font-weight: 700;
-  color: #fdf4e3;
+  color: #f3f7ef;
   background: rgba(253, 244, 227, 0.08);
 }
 .contact-foot {
@@ -143,19 +176,19 @@
   color: rgba(253, 244, 227, 0.7);
 }
 .contact-foot b {
-  color: #fdf4e3;
+  color: #f3f7ef;
   font-weight: 600;
 }
 .foot-hand {
   font-family: var(--font-hand);
   font-size: 1.3rem;
   font-weight: 600;
-  color: #7fd6c2;
+  color: #f3f7ef;
 }
 .to-top {
   font-size: 13.5px;
   font-weight: 600;
-  color: #fdf4e3;
+  color: #f3f7ef;
   border-bottom: 1px solid rgba(253, 244, 227, 0.4);
   padding-bottom: 1px;
   transition:
@@ -163,6 +196,6 @@
     border-color 0.2s ease;
 }
 .to-top:hover {
-  color: #f6c453;
-  border-color: #f6c453;
+  color: #ffb38a;
+  border-color: #ffb38a;
 }
