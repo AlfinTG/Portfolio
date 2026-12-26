@@ -11,7 +11,7 @@ export default function ClosingSlide() {
         <a
           className="closing-card"
           href={`mailto:${profile.email}`}
-          data-reveam
+          data-reveal
           style={{ ['--d' as string]: '160ms' }}
           aria-label={`Let’s talk — email ${profile.email}`}
         >

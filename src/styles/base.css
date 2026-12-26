@@ -1,32 +1,32 @@
 /* ============================================================
-   Alfin's colour rooms
-   Cream #FBF2DD · Indigo #1D2A6B · Teal #0F3D3B · Mustard #F0B93A
-   Rust #B8421E · Plum #3D1F55 · Navy #111731 · Sage #CFE8DC
-   Lilac #E3D8F8 · Peach #FFD08A · Sky #BCD8F0 · Rose #F6C4CF
+   Alfin's palette: three colours only.
+   paper #FBFAF6 · ink #0D1A15 · rust #B0451E
+   Every room below is one of these three. No fourth colour.
    ============================================================ */
 
 :root {
-  --cream: #fbf3e4;
-  --cream-2: #fffaf0;
-  --paper: #fbf3e4;
-  --paper-2: #fffaf0;
-  --ink: #1b1838;
-  --ink-soft: #4a4860;
-  --orange: #b83a12;
-  --rust: #b83a12;
-  --indigo: #1d2a6b;
-  --teal: #0f3d3b;
-  --mustard: #f0b93a;
-  --plum: #3d1f55;
-  --navy: #111731;
-  --peach: #ffd08a;
-  --mint: #bfe0c8;
-  --sky: #bcd8f0;
-  --rose: #f6c4cf;
-  --lilac: #d9c9f6;
-  --coral: #f2906e;
-  --sage: #cfe8dc;
-  --line: rgba(27, 26, 46, 0.16);
+  --paper: #FBFAF6;
+  --paper-2: #FBFAF6;
+  --cream: #FBFAF6;
+  --cream-2: #FBFAF6;
+  --ink: #0D1A15;
+  --ink-soft: color-mix(in srgb, #0D1A15 74%, #FBFAF6);
+  --rust: #B0451E;
+  --orange: #B0451E;
+  --accent: #B0451E;
+  --indigo: #0D1A15;
+  --teal: #0D1A15;
+  --mustard: #B0451E;
+  --plum: #0D1A15;
+  --navy: #0D1A15;
+  --peach: #B0451E;
+  --mint: #FBFAF6;
+  --sky: #FBFAF6;
+  --rose: #FBFAF6;
+  --lilac: #FBFAF6;
+  --coral: #B0451E;
+  --sage: #FBFAF6;
+  --line: rgba(13, 26, 21, 0.16);
   --gutter: clamp(20px, 4.2vw, 56px);
   --max: 1200px;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -36,83 +36,29 @@
   --font-hand: 'Caveat', 'Segoe Script', 'Comic Sans MS', cursive;
 }
 
-/* Tone kits: one colour, one readable ink, one accent */
-.tone-mustard {
-  --tone: #f0b93a;
-  --tone-ink: #1b1a2e;
-  --tone-soft: rgba(27, 26, 46, 0.82);
-  --tone-line: rgba(27, 26, 46, 0.28);
-  --tone-star: #7c2a10;
-}
-.tone-rust {
-  --tone: #b8421e;
-  --tone-ink: #fff6e8;
-  --tone-soft: rgba(255, 246, 232, 0.95);
-  --tone-line: rgba(255, 246, 232, 0.34);
-  --tone-star: #fff6e8;
-}
-.tone-indigo {
-  --tone: #24348a;
-  --tone-ink: #fff6e8;
-  --tone-soft: rgba(255, 246, 232, 0.95);
-  --tone-line: rgba(255, 246, 232, 0.34);
-  --tone-star: #fff6e8;
-}
-.tone-teal {
-  --tone: #0f6b63;
-  --tone-ink: #fff6e8;
-  --tone-soft: rgba(255, 246, 232, 0.95);
-  --tone-line: rgba(255, 246, 232, 0.34);
-  --tone-star: #fff6e8;
-}
-.tone-plum {
-  --tone: #5a2a73;
-  --tone-ink: #fff6e8;
-  --tone-soft: rgba(255, 246, 232, 0.95);
-  --tone-line: rgba(255, 246, 232, 0.34);
-  --tone-star: #ffd08a;
-}
+/* Tone kits: each card is either paper with ink type or rust with paper type. */
+.tone-mustard,
+.tone-mint,
+.tone-lilac,
+.tone-sky,
+.tone-rose,
+.tone-cream,
 .tone-coral {
-  --tone: #f2906e;
-  --tone-ink: #1b1a2e;
-  --tone-soft: rgba(27, 26, 46, 0.82);
-  --tone-line: rgba(27, 26, 46, 0.28);
-  --tone-star: #62200c;
+  --tone: #FBFAF6;
+  --tone-ink: #0D1A15;
+  --tone-soft: rgba(13, 26, 21, 0.78);
+  --tone-line: rgba(13, 26, 21, 0.26);
+  --tone-star: #B0451E;
 }
-.tone-mint {
-  --tone: #bfe0c8;
-  --tone-ink: #1b1a2e;
-  --tone-soft: rgba(27, 26, 46, 0.82);
-  --tone-line: rgba(27, 26, 46, 0.28);
-  --tone-star: #1f6b3a;
-}
-.tone-lilac {
-  --tone: #d9c9f6;
-  --tone-ink: #1b1a2e;
-  --tone-soft: rgba(27, 26, 46, 0.82);
-  --tone-line: rgba(27, 26, 46, 0.28);
-  --tone-star: #4a2a96;
-}
-.tone-sky {
-  --tone: #bcd8f0;
-  --tone-ink: #1b1a2e;
-  --tone-soft: rgba(27, 26, 46, 0.82);
-  --tone-line: rgba(27, 26, 46, 0.28);
-  --tone-star: #1d4f8f;
-}
-.tone-rose {
-  --tone: #f6c4cf;
-  --tone-ink: #1b1a2e;
-  --tone-soft: rgba(27, 26, 46, 0.82);
-  --tone-line: rgba(27, 26, 46, 0.28);
-  --tone-star: #86233b;
-}
-.tone-cream {
-  --tone: #fff6e4;
-  --tone-ink: #1b1a2e;
-  --tone-soft: rgba(27, 26, 46, 0.82);
-  --tone-line: rgba(27, 26, 46, 0.28);
-  --tone-star: #9c3514;
+.tone-rust,
+.tone-teal,
+.tone-indigo,
+.tone-plum {
+  --tone: #B0451E;
+  --tone-ink: #FBFAF6;
+  --tone-soft: rgba(251, 250, 246, 0.9);
+  --tone-line: rgba(251, 250, 246, 0.36);
+  --tone-star: #FBFAF6;
 }
 
 * {
@@ -152,7 +98,7 @@ body {
 
 ::selection {
   background: var(--rust);
-  color: #fff8ef;
+  color: #FBFAF6;
 }
 
 a {
@@ -199,7 +145,7 @@ ul {
 }
 
 :focus-visible {
-  outline: 3px solid #0e7c74;
+  outline: 3px solid #B0451E;
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -208,7 +154,7 @@ ul {
 .band-rust :focus-visible,
 .band-navy :focus-visible,
 .ticker :focus-visible {
-  outline-color: #f6c453;
+  outline-color: #B0451E;
 }
 
 .wrap {
@@ -245,47 +191,47 @@ ul {
   transform: none;
 }
 
-/* ── Bands: one colour room per section ────────────────────── */
+/* ── Bands: a paper room or an ink room. Nothing else. ─────── */
 .section {
   position: relative;
   padding: clamp(72px, 9vw, 124px) 0;
   scroll-margin-top: 72px;
 }
 .band-butter {
-  background: #fbf3e4;
-  color: #1b1838;
+  background: #FBFAF6;
+  color: #0D1A15;
 }
 .band-white {
-  background: #ffffff;
-  color: #1b1838;
+  background: #FBFAF6;
+  color: #0D1A15;
 }
 .band-teal {
-  background: #0e3b40;
-  color: #f3f7ef;
+  background: #0D1A15;
+  color: #FBFAF6;
 }
 .band-indigo {
-  background: #14183c;
-  color: #f6eee1;
+  background: #0D1A15;
+  color: #FBFAF6;
 }
 .band-mustard {
-  background: #f2c14e;
-  color: #2b1b10;
+  background: #FBFAF6;
+  color: #0D1A15;
 }
 .band-rust {
-  background: #8c3a20;
-  color: #fff3e0;
+  background: #B0451E;
+  color: #FBFAF6;
 }
 .band-lilac {
-  background: #ede7fb;
-  color: #2a1840;
+  background: #FBFAF6;
+  color: #0D1A15;
 }
 .band-navy {
-  background: #111731;
-  color: #fdf4e3;
+  background: #0D1A15;
+  color: #FBFAF6;
 }
 .band-forest {
-  background: #123b2a;
-  color: #f1f6e9;
+  background: #0D1A15;
+  color: #FBFAF6;
 }
 
 .sec-head {
@@ -293,46 +239,45 @@ ul {
   gap: 14px;
   margin-bottom: clamp(32px, 4.6vw, 52px);
 }
+/* A quiet line above a heading, in normal sentence case. */
 .kicker {
   font-family: var(--font-body);
-  font-size: 12.5px;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: #b83a12;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--rust);
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-}
-.kicker::before {
-  content: '';
-  width: 26px;
-  height: 2px;
-  background: currentColor;
+  gap: 2px;
 }
 .band-teal .kicker {
-  color: #ffb38a;
+  color: #B0451E;
 }
 .band-indigo .kicker {
-  color: #f6d78b;
+  color: #B0451E;
 }
 .band-forest .kicker {
-  color: #d9b45b;
+  color: #B0451E;
 }
 .band-navy .kicker {
-  color: #ffb38a;
+  color: #B0451E;
 }
 .band-mustard .kicker {
-  color: #8a2a12;
+  color: #B0451E;
 }
 .band-lilac .kicker {
-  color: #5b21b6;
+  color: #B0451E;
 }
 .band-white .kicker {
-  color: #0e6b5c;
+  color: #B0451E;
 }
-.band-forest .kicker {
-  color: #d9b45b;
+/* On an ink room the quiet line goes paper, not rust: keep it readable. */
+.band-teal .kicker,
+.band-indigo .kicker,
+.band-forest .kicker,
+.band-navy .kicker {
+  color: rgba(251, 250, 246, 0.78);
 }
 
 .sec-title {
@@ -344,33 +289,33 @@ ul {
   text-wrap: balance;
 }
 .sec-title em {
-  font-style: italic;
-  font-weight: 550;
-  color: #b83a12;
+  font-style: normal;
+  font-weight: 650;
+  color: var(--rust);
 }
 .band-teal .sec-title em {
-  color: #ffb38a;
+  color: #B0451E;
 }
 .band-indigo .sec-title em {
-  color: #f6d78b;
+  color: #B0451E;
 }
 .band-forest .sec-title em {
-  color: #d9b45b;
+  color: #B0451E;
 }
 .band-navy .sec-title em {
-  color: #ffb38a;
+  color: #B0451E;
 }
 .band-rust .sec-title em {
-  color: #ffd08a;
+  color: #B0451E;
 }
 .band-mustard .sec-title em {
-  color: #8a2a12;
+  color: #B0451E;
 }
 .band-lilac .sec-title em {
-  color: #5b21b6;
+  color: #B0451E;
 }
 .band-white .sec-title em {
-  color: #0e6b5c;
+  color: #B0451E;
 }
 .sec-note {
   font-size: 17.5px;
@@ -382,7 +327,7 @@ ul {
   color: rgba(243, 247, 239, 0.86);
 }
 .band-indigo .sec-note {
-  color: rgba(246, 238, 225, 0.86);
+  color: rgba(251, 250, 246, 0.86);
 }
 .band-forest .sec-note {
   color: rgba(241, 246, 233, 0.86);
@@ -397,10 +342,10 @@ ul {
   color: rgba(43, 27, 16, 0.84);
 }
 .band-lilac .sec-note {
-  color: #3a2a50;
+  color: #0D1A15;
 }
 .band-white .sec-note {
-  color: #3a3a50;
+  color: var(--ink-soft);
 }
 
 .hand {
@@ -422,7 +367,7 @@ ul {
   font-weight: 700;
   letter-spacing: 0.005em;
   white-space: nowrap;
-  background: #fffaf0;
+  background: #FBFAF6;
   color: var(--ink);
   box-shadow: 3px 3px 0 var(--ink);
   transition:
@@ -446,17 +391,17 @@ ul {
   transform: translate(2px, -2px);
 }
 .btn-ink {
-  background: #1b1838;
-  color: #fbf3e4;
+  background: #0D1A15;
+  color: #FBFAF6;
   border-color: var(--ink);
-  box-shadow: 3px 3px 0 #b83a12;
+  box-shadow: 3px 3px 0 #B0451E;
 }
 .btn-ink:hover {
-  box-shadow: 6px 6px 0 #b83a12;
+  box-shadow: 6px 6px 0 #B0451E;
 }
 .btn-orange {
-  background: #b83a12;
-  color: #fff8ef;
+  background: #B0451E;
+  color: #FBFAF6;
   border-color: var(--ink);
 }
 .btn-sm {
@@ -476,7 +421,7 @@ ul {
   font-weight: 700;
   letter-spacing: 0.06em;
   line-height: 1.4;
-  background: #fffaf0;
+  background: #FBFAF6;
   color: var(--ink);
 }
 
@@ -488,7 +433,7 @@ ul {
   border: 2px solid var(--ink);
   border-radius: 999px;
   background: var(--ink);
-  color: #fbf2dd;
+  color: #FBFAF6;
   font-size: 13.5px;
   font-weight: 700;
   line-height: 1.3;
@@ -506,16 +451,16 @@ ul {
 }
 .plink-ghost:hover {
   background: var(--ink);
-  color: #fbf2dd;
+  color: #FBFAF6;
 }
 
 /* ── Ticker: plum strip between hero and writing ───────────── */
 .ticker {
-  background: #14183c;
-  color: #f6eee1;
+  background: #0D1A15;
+  color: #FBFAF6;
   overflow: hidden;
-  border-top: 2px solid #1b1a2e;
-  border-bottom: 2px solid #1b1a2e;
+  border-top: 2px solid #0D1A15;
+  border-bottom: 2px solid #0D1A15;
 }
 .ticker-track {
   display: flex;
@@ -541,10 +486,10 @@ ul {
   white-space: nowrap;
 }
 .ticker-item::after {
-  content: '✦';
-  color: #f6d78b;
+  content: '·';
+  color: #B0451E;
   margin: 0 22px;
-  font-size: 12px;
+  font-size: 18px;
 }
 @keyframes ticker {
   to {

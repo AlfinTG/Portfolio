@@ -2,14 +2,6 @@ import { useEffect, useState } from 'react';
 import { navItems, profile } from '../data/portfolio';
 import { useSmoothScroll, useScrollLock } from '../hooks/smoothScroll';
 
-function ArrowUpRight() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -75,7 +67,7 @@ export default function Header() {
 
           <div className="header-right">
             <a className="btn btn-ink btn-sm header-cta" href={`mailto:${profile.email}`}>
-              Say hi <ArrowUpRight />
+              Say hi
             </a>
             <button
               type="button"
@@ -110,7 +102,7 @@ export default function Header() {
           </a>
         ))}
         <a className="btn btn-ink" href={`mailto:${profile.email}`} tabIndex={open ? 0 : -1} onClick={() => setOpen(false)}>
-          Say hi <ArrowUpRight />
+          Say hi
         </a>
       </div>
     </>

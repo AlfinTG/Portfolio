@@ -122,7 +122,7 @@
   }
 }
 @supports (corner-shape: notch) {
-  .tool-pill, .plink, .r-pill, .event-tag, .ck-key, .note-n {
+  .tool-pill, .plink, .r-pill, .ck-key, .note-n {
     corner-shape: notch;
   }
 }
@@ -135,14 +135,14 @@
 /* Organic blob portrait */
 .hero-portrait {
   border-radius: 58% 42% 33% 67% / 47% 55% 45% 53% !important;
-  box-shadow: 6px 6px 0 #1b1838;
+  box-shadow: 6px 6px 0 #0D1A15;
 }
 
 /* Instant-print stat card + pixel-stair stat cells */
 .stat-card {
   border-radius: 12px 12px 4px 4px !important;
-  border-bottom: 10px solid #1b1838;
-  box-shadow: 6px 6px 0 #1b1838;
+  border-bottom: 10px solid #0D1A15;
+  box-shadow: 6px 6px 0 #0D1A15;
 }
 .stat {
   border-radius: 0 !important;
@@ -213,7 +213,7 @@
   width: 104px;
   height: 12px;
   background: inherit;
-  border: 2px solid #1b1838;
+  border: 2px solid #0D1A15;
   border-bottom: none;
   border-radius: 10px 10px 0 0;
 }
@@ -231,7 +231,7 @@
 
 /* Notebook record card */
 .record-card {
-  border-left: 12px solid #1b1838;
+  border-left: 12px solid #0D1A15;
   border-radius: 4px 18px 18px 4px !important;
   position: relative;
 }
@@ -242,7 +242,7 @@
   right: 20px;
   width: 12px;
   height: 42px;
-  background: #b83a12;
+  background: #B0451E;
   clip-path: polygon(0 0, 100% 0, 100% 84%, 50% 100%, 0 84%);
 }
 
@@ -274,7 +274,7 @@
   height: 8px;
   border-radius: 50%;
   background: transparent;
-  box-shadow: 0 0 0 2px #f3f7ef;
+  box-shadow: 0 0 0 2px #FBFAF6;
 }
 .contact-card { position: relative; }
 

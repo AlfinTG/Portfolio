@@ -2,19 +2,11 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { categories, profile, type CategoryId } from '../data/portfolio';
 import { moreProjects, projects, type Project } from '../data/projects';
 import { projectDetails, type ProjectDetail } from '../data/projectDetails';
-import { CircledNum, StrokeDraw } from './DrawOnScroll';
-import { TypeText } from './TypeText';
-
-function ArrowUpRight() {
-  return (
-    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
+import { CircledNum } from './DrawOnScroll';
 
 function ProjectCard({ project, delay, onOpen }: { project: Project; delay: number; onOpen: (id: string) => void }) {
   const shot = project.screenshots?.[0];
+  const [shotOk, setShotOk] = useState(true);
   return (
     <article
       className={`pcard tilt-card tone-${project.tone}`}
@@ -30,7 +22,7 @@ function ProjectCard({ project, delay, onOpen }: { project: Project; delay: numb
         }
       }}
     >
-      {shot && (
+      {shot && shotOk && (
         <div className="pcard-shot-frame">
           <img
             className="pcard-shot"
@@ -40,6 +32,7 @@ function ProjectCard({ project, delay, onOpen }: { project: Project; delay: numb
             height={720}
             loading="lazy"
             decoding="async"
+            onError={() => setShotOk(false)}
           />
         </div>
       )}
@@ -62,11 +55,11 @@ function ProjectCard({ project, delay, onOpen }: { project: Project; delay: numb
         <div className="pcard-links" onClick={(e) => e.stopPropagation()}>
           {project.demo && (
             <a className="plink" href={project.demo} target="_blank" rel="noreferrer" aria-label={`${project.title} live demo`}>
-              Live <ArrowUpRight />
+              Live
             </a>
           )}
           <a className="plink plink-ghost" href={project.repo} target="_blank" rel="noreferrer" aria-label={`${project.title} on GitHub`}>
-            GitHub <ArrowUpRight />
+            GitHub
           </a>
         </div>
       </div>
@@ -204,11 +197,11 @@ function ProjectModal({ detail, onClose }: { detail: ProjectDetail; onClose: () 
 
         <div className="modal-links">
           <a className="plink" href={projects.find((p) => p.id === detail.id)?.repo ?? moreProjects.find((p) => p.id === detail.id)?.repo ?? '#'} target="_blank" rel="noreferrer">
-            GitHub <ArrowUpRight />
+            GitHub
           </a>
           {(projects.find((p) => p.id === detail.id)?.demo || moreProjects.find((p) => p.id === detail.id)?.repo) && projects.find((p) => p.id === detail.id)?.demo && (
             <a className="plink plink-ghost" href={projects.find((p) => p.id === detail.id)?.demo} target="_blank" rel="noreferrer">
-              Live app <ArrowUpRight />
+              Live app
             </a>
           )}
         </div>
@@ -259,12 +252,12 @@ export default function Work() {
           <p className="kicker" data-reveal>
             <CircledNum n="02" /> Things I built
           </p>
-          <h2 id="work-title" className="sec-title" style={{ ['--d' as string]: '60ms' }}>
-            <TypeText text="Made to be used, not just demoed." speed={58} pointer />
+          <h2 id="work-title" className="sec-title" data-reveal style={{ ['--d' as string]: '60ms' }}>
+            Made to be used, not just demoed.
           </h2>
-          <StrokeDraw className="sec-draw" viewBox="0 0 240 24" path="M4 14 C 44 4, 84 22, 124 12 S 184 4, 236 14" duration={900} />
-          <p className="sec-note" style={{ ['--d' as string]: '120ms' }}>
-            <TypeText text="Nine projects, all public on GitHub. Click any card for the problem, what I built, how it works, and the evidence. Links go to the live app or the code." speed={24} mode="lines" />
+          <p className="sec-note" data-reveal style={{ ['--d' as string]: '120ms' }}>
+            Nine projects, all public on GitHub. Click any card for the problem, what I built, how it works, and the
+            evidence. Links go to the live app or the code.
           </p>
         </div>
 
@@ -319,13 +312,13 @@ export default function Work() {
                   <span className="note">{p.note}</span>
                 </span>
                 <span className="go">
-                  details <ArrowUpRight />
+                  details
                 </span>
               </button>
             ))}
           </div>
           <a className="more-all" href={profile.links.github} target="_blank" rel="noreferrer">
-            Every repository on GitHub <ArrowUpRight />
+            Every repository on GitHub
           </a>
         </div>
       </div>

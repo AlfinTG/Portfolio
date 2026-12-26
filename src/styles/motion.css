@@ -108,22 +108,22 @@
   width: min(240px, 58vw);
   height: 24px;
   margin: 10px 0 4px;
-  color: #b83a12;
+  color: #B0451E;
 }
 
-.band-teal .sec-draw { color: #ffb38a; }
-.band-indigo .sec-draw { color: #f6d78b; }
-.band-forest .sec-draw { color: #d9b45b; }
-.band-navy .sec-draw { color: #ffb38a; }
-.band-mustard .sec-draw { color: #8a2a12; }
-.band-lilac .sec-draw { color: #5b21b6; }
-.band-white .sec-draw { color: #0e6b5c; }
+.band-teal .sec-draw { color: #B0451E; }
+.band-indigo .sec-draw { color: #B0451E; }
+.band-forest .sec-draw { color: #B0451E; }
+.band-navy .sec-draw { color: #B0451E; }
+.band-mustard .sec-draw { color: #B0451E; }
+.band-lilac .sec-draw { color: #B0451E; }
+.band-white .sec-draw { color: #B0451E; }
 
 .connector {
   width: 100%;
   height: 60px;
   margin: -16px 0 -12px;
-  color: #b83a12;
+  color: #B0451E;
 }
 
 .closing-draw {
@@ -132,7 +132,7 @@
   right: var(--gutter);
   width: min(420px, 46vw);
   height: 160px;
-  color: #ffb38a;
+  color: #B0451E;
   pointer-events: none;
 }
 

@@ -1,110 +1,85 @@
 import { useEffect, useRef, useState } from 'react';
-import { useReducedMotionPref } from '../hooks/useMedia';
 
-const BOOT_LINES = [
-  'loading writing…',
-  'compiling projects…',
-  'mounting events…',
-  'starting cursor…',
-];
+const WORD_A = 'Alfin';
+const WORD_B = 'Tom George';
 
-export default function StartScreen({ onStart }: { onStart: () => void }) {
-  const reduced = useReducedMotionPref();
-  const [phase, setPhase] = useState<'idle' | 'boot' | 'done'>('idle');
-  const [lines, setLines] = useState<string[]>([]);
+type Phase = 'dot' | 'flood' | 'melt';
+
+/**
+ * Opening: paper, one rust dot, the dot grows into a small mark,
+ * the name builds letter by letter with a spring, then a rust circle
+ * floods the screen and melts away into the hero.
+ */
+export default function StartScreen({ onReveal, onDone }: { onReveal: () => void; onDone: () => void }) {
+  const [phase, setPhase] = useState<Phase>('dot');
   const timers = useRef<number[]>([]);
 
-  const finish = () => {
+  const clear = () => {
     timers.current.forEach((t) => window.clearTimeout(t));
     timers.current = [];
-    setPhase('done');
-    const t = window.setTimeout(() => onStart(), reduced ? 80 : 260);
-    timers.current.push(t);
   };
 
-  const runBoot = () => {
-    if (phase !== 'idle') return;
-    if (reduced) {
-      finish();
-      return;
-    }
-    setPhase('boot');
-    let delay = 120;
-    BOOT_LINES.forEach((line) => {
-      const t1 = window.setTimeout(() => {
-        setLines((prev) => [...prev, line]);
-      }, delay);
-      timers.current.push(t1);
-      const t2 = window.setTimeout(() => {
-        setLines((prev) => {
-          const next = [...prev];
-          next[next.length - 1] = `${line.replace('…', '')}  ✓`;
-          return next;
-        });
-      }, delay + 260);
-      timers.current.push(t2);
-      delay += 320;
-    });
-    const tEnd = window.setTimeout(() => finish(), delay + 180);
-    timers.current.push(tEnd);
+  // Full timeline. Runs once on mount.
+  useEffect(() => {
+    const at = (ms: number, fn: () => void) => timers.current.push(window.setTimeout(fn, ms));
+    at(1560, () => setPhase('flood'));
+    at(1900, onReveal);
+    at(2060, () => setPhase('melt'));
+    at(2620, onDone);
+    return () => {
+      clear();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const skip = () => {
+    if (phase !== 'dot') return;
+    clear();
+    setPhase('flood');
+    timers.current.push(window.setTimeout(onReveal, 260));
+    timers.current.push(window.setTimeout(() => setPhase('melt'), 420));
+    timers.current.push(window.setTimeout(onDone, 960));
   };
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Enter' && phase === 'idle') {
+      if (e.key === 'Escape' || e.key === 'Enter') {
         e.preventDefault();
-        runBoot();
-      }
-      if (e.key === 'Escape' && phase === 'boot') {
-        finish();
+        skip();
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [phase, reduced]);
+  });
 
-  useEffect(() => {
-    return () => {
-      timers.current.forEach((t) => window.clearTimeout(t));
-    };
-  }, []);
+  const letters = (word: string, offset: number) =>
+    Array.from(word).map((ch, i) => (
+      <span className="intro-letter" key={i} style={{ ['--i' as string]: String(offset + i) }}>
+        {ch === ' ' ? '\u00A0' : ch}
+      </span>
+    ));
 
   return (
-    <div className={`start-screen${phase === 'done' ? ' is-done' : ''}`} role="dialog" aria-modal="true" aria-label="Start portfolio">
-      <div className="start-terminal" onClick={() => phase === 'boot' && finish()}>
-        <div className="start-titlebar">
-          <span className="start-dots" aria-hidden="true">
-            <i /><i /><i />
-          </span>
-          <span className="start-title">~ portfolio</span>
-        </div>
-        <div className="start-body">
-          <p className="start-prompt">
-            <span className="start-user">alfin@indore</span>
-            <span className="start-colon">:</span>
-            <span className="start-path">~</span>
-            <span className="start-dollar">$</span>
-            <span className="start-cmd"> ./start</span>
+    <div className={`intro phase-${phase}`} onClick={skip}>
+      <div className="intro-paper" aria-hidden="true">
+        <div className="intro-stage">
+          <svg className="intro-mark" viewBox="0 0 72 72" aria-hidden="true" focusable="false">
+            <circle className="intro-ring" cx="36" cy="36" r="30" />
+            <circle className="intro-core" cx="36" cy="36" r="8" />
+          </svg>
+          <p className="intro-word" aria-label="Alfin Tom George">
+            <span className="intro-line" aria-hidden="true">
+              {letters(WORD_A, 0)}
+            </span>
+            <span className="intro-line intro-line-two" aria-hidden="true">
+              {letters(WORD_B, WORD_A.length + 1.6)}
+            </span>
           </p>
-          <p className="start-label">writer / builder · B.Tech CSE</p>
-          {lines.map((line, i) => (
-            <p key={i} className="start-line">
-              {line}
-            </p>
-          ))}
-          {phase === 'idle' && (
-            <button type="button" className="start-btn" onClick={runBoot} autoFocus>
-              <span className="start-play" aria-hidden="true">▶</span>
-              Run portfolio
-            </button>
-          )}
-          {phase === 'boot' && (
-            <p className="start-skip">Click anywhere or press Esc to skip</p>
-          )}
         </div>
       </div>
-      <button type="button" className="start-skip-link" onClick={finish}>
-        Skip and view the site
+      <div className="intro-flood" aria-hidden="true" />
+      <button type="button" className="intro-skip" onClick={skip}>
+        Skip intro
       </button>
     </div>
   );

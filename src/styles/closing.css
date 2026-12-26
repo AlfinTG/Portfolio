@@ -1,0 +1,65 @@
+/* ── Closing slide: full rust, one plain question ──────────── */
+.closing {
+  position: relative;
+  background: var(--rust);
+  color: var(--paper);
+  padding: clamp(96px, 15vw, 190px) 0 clamp(80px, 12vw, 150px);
+  overflow: hidden;
+}
+.closing-inner {
+  display: grid;
+  gap: clamp(30px, 5vw, 54px);
+  justify-items: start;
+}
+.closing-q {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 9vw, 7.6rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  max-width: 16ch;
+  text-wrap: balance;
+  color: var(--paper);
+}
+
+.closing-card {
+  display: inline-grid;
+  gap: 4px;
+  padding: 16px 24px 18px;
+  margin-left: clamp(4px, 4vw, 48px);
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 16px 6px 16px 6px;
+  box-shadow: 6px 6px 0 var(--ink);
+  transform: rotate(-4deg);
+  transition:
+    transform 0.4s var(--spring),
+    box-shadow 0.4s var(--spring);
+}
+.closing-card:hover {
+  transform: rotate(-1.5deg) translate(-2px, -3px);
+  box-shadow: 9px 9px 0 var(--ink);
+}
+.closing-card-big {
+  font-family: var(--font-hand);
+  font-size: clamp(1.9rem, 4.2vw, 2.7rem);
+  font-weight: 700;
+  line-height: 1;
+}
+.closing-card-small {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+  color: var(--ink-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .closing-card {
+    transform: rotate(-4deg);
+  }
+  .closing-card:hover {
+    transform: rotate(-4deg);
+  }
+}

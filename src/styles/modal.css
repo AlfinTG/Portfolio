@@ -21,11 +21,11 @@
   max-width: 720px;
   max-height: 88vh;
   overflow-y: auto;
-  background: #fbf3e4;
-  color: #1b1838;
-  border: 2px solid #1b1838;
+  background: #FBFAF6;
+  color: #0D1A15;
+  border: 2px solid #0D1A15;
   border-radius: 22px;
-  box-shadow: 8px 8px 0 #14183c;
+  box-shadow: 8px 8px 0 #0D1A15;
   padding: clamp(20px, 3vw, 32px);
   position: relative;
   animation: modalIn 0.35s var(--spring);
@@ -37,11 +37,11 @@
 
 .modal-shot-frame {
   margin-bottom: 18px;
-  border: 2px solid #1b1838;
+  border: 2px solid #0D1A15;
   border-radius: 16px 4px 16px 4px;
   overflow: hidden;
-  background: #1b1838;
-  box-shadow: 4px 4px 0 #14183c;
+  background: #0D1A15;
+  box-shadow: 4px 4px 0 #0D1A15;
 }
 .modal-shot {
   display: block;
@@ -56,8 +56,8 @@
   padding: 8px 12px;
   font-size: 12.5px;
   font-weight: 600;
-  color: #fbf3e4;
-  background: #1b1838;
+  color: #FBFAF6;
+  background: #0D1A15;
 }
 .modal-shot-gallery {
   display: grid;
@@ -67,17 +67,17 @@
 }
 .modal-shot-figure {
   margin: 0;
-  border: 2px solid #1b1838;
+  border: 2px solid #0D1A15;
   border-radius: 14px 4px 14px 4px;
   overflow: hidden;
-  background: #1b1838;
+  background: #0D1A15;
 }
 .modal-shot-figure figcaption {
   padding: 6px 10px;
   font-size: 12px;
   font-weight: 600;
-  color: #fbf3e4;
-  background: #1b1838;
+  color: #FBFAF6;
+  background: #0D1A15;
 }
 
 @media (min-width: 640px) {
@@ -98,7 +98,7 @@
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #b83a12;
+  color: #B0451E;
   margin-bottom: 6px;
 }
 .modal-panel h3 {
@@ -106,45 +106,45 @@
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.05;
-  color: #1b1838;
+  color: #0D1A15;
 }
 .modal-one {
   margin-top: 8px;
   font-size: 16px;
   line-height: 1.55;
-  color: #3a3a50;
+  color: var(--ink-soft);
   max-width: 58ch;
 }
 
 .modal-close {
   flex: none;
   padding: 9px 14px;
-  border: 2px solid #1b1838;
+  border: 2px solid #0D1A15;
   border-radius: 999px;
-  background: #1b1838;
-  color: #fbf3e4;
+  background: #0D1A15;
+  color: #FBFAF6;
   font-size: 13.5px;
   font-weight: 700;
   cursor: pointer;
   transition: transform 0.3s var(--spring), box-shadow 0.3s var(--spring);
-  box-shadow: 3px 3px 0 #b83a12;
+  box-shadow: 3px 3px 0 #B0451E;
 }
 .modal-close:hover {
   transform: translate(-2px, -2px);
-  box-shadow: 5px 5px 0 #b83a12;
+  box-shadow: 5px 5px 0 #B0451E;
 }
 
 .modal-meta {
   display: grid;
   grid-template-columns: 1fr;
   gap: 0;
-  border-top: 2px dashed rgba(27, 24, 56, 0.22);
-  border-bottom: 2px dashed rgba(27, 24, 56, 0.22);
+  border-top: 2px dashed rgba(13, 26, 21, 0.22);
+  border-bottom: 2px dashed rgba(13, 26, 21, 0.22);
   margin-bottom: 18px;
 }
 .modal-meta div {
   padding: 10px 0;
-  border-bottom: 1px dashed rgba(27, 24, 56, 0.18);
+  border-bottom: 1px dashed rgba(13, 26, 21, 0.18);
 }
 .modal-meta div:last-child { border-bottom: 0; }
 .modal-meta dt {
@@ -152,32 +152,32 @@
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #4a4860;
+  color: var(--ink-soft);
 }
 .modal-meta dd {
   margin-top: 3px;
   font-size: 14.5px;
   font-weight: 600;
   line-height: 1.45;
-  color: #1b1838;
+  color: #0D1A15;
 }
 
 .detail-section {
   padding: 14px 0;
-  border-bottom: 1px dashed rgba(27, 24, 56, 0.18);
+  border-bottom: 1px dashed rgba(13, 26, 21, 0.18);
 }
 .detail-section:last-of-type { border-bottom: 0; }
 .detail-section h4 {
   font-size: 1.15rem;
   font-weight: 700;
   letter-spacing: -0.01em;
-  color: #b83a12;
+  color: #B0451E;
   margin-bottom: 6px;
 }
 .detail-section p {
   font-size: 15px;
   line-height: 1.62;
-  color: #2a2a40;
+  color: #0D1A15;
   max-width: 62ch;
 }
 
@@ -187,20 +187,20 @@
   gap: 10px;
   margin-top: 18px;
   padding-top: 16px;
-  border-top: 2px dashed rgba(27, 24, 56, 0.22);
+  border-top: 2px dashed rgba(13, 26, 21, 0.22);
 }
 .modal-links .plink {
-  background: #1b1838;
-  color: #fbf3e4;
-  border-color: #1b1838;
+  background: #0D1A15;
+  color: #FBFAF6;
+  border-color: #0D1A15;
 }
 .modal-links .plink-ghost {
   background: transparent;
-  color: #1b1838;
+  color: #0D1A15;
 }
 .modal-links .plink-ghost:hover {
-  background: #1b1838;
-  color: #fbf3e4;
+  background: #0D1A15;
+  color: #FBFAF6;
 }
 
 .more-row-btn {
@@ -211,9 +211,9 @@
   background: none;
   border: 0;
   cursor: pointer;
-  border-top: 1px solid rgba(246, 238, 225, 0.2);
+  border-top: 1px solid rgba(251, 250, 246, 0.2);
 }
-.more-row-btn:last-child { border-bottom: 1px solid rgba(246, 238, 225, 0.2); }
+.more-row-btn:last-child { border-bottom: 1px solid rgba(251, 250, 246, 0.2); }
 
 @media (min-width: 640px) {
   .modal-meta {

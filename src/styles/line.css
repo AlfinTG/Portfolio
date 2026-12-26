@@ -1,0 +1,58 @@
+/* ── The scroll line: one thin path in the right gutter ────── */
+.scroll-line {
+  position: fixed;
+  top: 0;
+  right: max(0px, env(safe-area-inset-right));
+  z-index: 4;
+  width: var(--gutter);
+  height: 100vh;
+  height: 100svh;
+  pointer-events: none;
+  color: var(--rust);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.scroll-line.is-live {
+  opacity: 1;
+}
+.scroll-line svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.scroll-line path {
+  opacity: 0.75;
+}
+.scroll-line-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  will-change: transform;
+}
+
+/* On a phone the line hugs the very edge, clear of the text column */
+@media (max-width: 640px) {
+  .scroll-line {
+    width: 14px;
+    right: 2px;
+  }
+  .scroll-line path {
+    opacity: 0.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-line {
+    opacity: 1;
+  }
+  .scroll-line-dot {
+    display: none;
+  }
+}

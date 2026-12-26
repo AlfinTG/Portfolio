@@ -1,23 +1,7 @@
 import { profile } from '../data/portfolio';
 import { useSmoothScroll } from '../hooks/smoothScroll';
 import { StrokeDraw } from './DrawOnScroll';
-import { TypeText } from './TypeText';
-
-function ArrowUpRight() {
-  return (
-    <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-function ArrowDown() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <path d="M8 3v10M4 9l4 4 4-4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
+import WordBuild from './WordBuild';
 
 function PinIcon() {
   return (
@@ -36,10 +20,8 @@ export default function Hero() {
       <div className="hero-dots" aria-hidden="true" />
       <div className="wrap hero-inner">
         <div>
-          <span className="hero-hey">
-            <TypeText text="B.Tech CSE · Indore" speed={48} />
-          </span>
-          <div className="hero-name-row" data-reveal style={{ ['--d' as string]: '40ms' }}>
+          <span className="hero-hey">B.Tech CSE · Indore</span>
+          <div className="hero-name-row">
             <img
               className="hero-portrait"
               src={`${import.meta.env.BASE_URL}alfin-portrait.jpg`}
@@ -49,9 +31,7 @@ export default function Hero() {
               loading="eager"
               decoding="async"
             />
-            <h1>
-              <TypeText text="Alfin Tom George." speed={78} pointer />
-            </h1>
+            <WordBuild text="Alfin Tom George." />
           </div>
           <StrokeDraw
             className="squiggle"
@@ -62,19 +42,19 @@ export default function Hero() {
             style={{ ['--d' as string]: '120ms' }}
           />
 
-          <p className="hero-intro" style={{ ['--d' as string]: '170ms' }}>
-            <TypeText text="I am a second-year Computer Science student in Indore. I write first, then build: a first-author research paper, articles about AI and teaching, and civic tools made late at night at my desk. I keep the evidence visible and the facts honest." speed={26} mode="lines" />
+          <p className="hero-intro">
+            I am a second-year Computer Science student in Indore. I write first, then build: a first-author research
+            paper, articles about AI and teaching, and civic tools made late at night at my desk. I keep the evidence
+            visible and the facts honest.
           </p>
 
-          <ul className="hero-lines" style={{ ['--d' as string]: '230ms' }} aria-label="In short">
+          <ul className="hero-lines" aria-label="In short">
             {profile.lines.map((line) => (
-              <li key={line}>
-                <TypeText text={line} speed={42} />
-              </li>
+              <li key={line}>{line}</li>
             ))}
           </ul>
 
-          <div className="hero-actions" data-reveal style={{ ['--d' as string]: '290ms' }}>
+          <div className="hero-actions" data-reveal style={{ ['--d' as string]: '220ms' }}>
             <a
               className="btn btn-ink"
               href="#writing"
@@ -83,15 +63,15 @@ export default function Hero() {
                 scrollTo('#writing', { offset: -70 });
               }}
             >
-              Read the paper <ArrowDown />
+              Read the paper
             </a>
             <a className="btn" href={`mailto:${profile.email}`}>
-              Email me <ArrowUpRight />
+              Email me
             </a>
           </div>
 
-          <p className="hero-hand-note" data-reveal style={{ ['--d' as string]: '340ms' }}>
-            scroll on — the work is below <ArrowDown />
+          <p className="hero-hand-note" data-reveal style={{ ['--d' as string]: '300ms' }}>
+            scroll on — the work is below
           </p>
         </div>
 

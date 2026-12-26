@@ -17,7 +17,7 @@ main#content {
 }
 .tilt-card:hover {
   transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(6px);
-  box-shadow: 10px 10px 0 #0b0d1f;
+  box-shadow: 10px 10px 0 #0D1A15;
 }
 
 .hero-inner {
