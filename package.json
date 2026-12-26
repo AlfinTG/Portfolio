@@ -2,7 +2,7 @@
   "name": "alfin-portfolio",
   "private": true,
   "version": "1.0.0",
-  "description": "Personal developer portfolio of Alfin Tom George — AI Engineering & Software Prototyping",
+  "description": "Personal developer portfolio of Alfin Tom George \u2014 AI Engineering & Software Prototyping",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -10,7 +10,6 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "framer-motion": "11.18.2",
     "lenis": "1.1.20",
     "react": "18.3.1",
     "react-dom": "18.3.1"
